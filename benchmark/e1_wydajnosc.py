@@ -112,8 +112,8 @@ def zbuduj_prompt(rozmiar: str) -> str:
 # Monitor GPU: nvidia-smi w osobnym procesie, próbki zbierane w wątku.
 # ---------------------------------------------------------------------------
 class MonitorGPU:
-    POLA = ["power.draw", "memory.used", "utilization.gpu", "temperature.gpu", "clocks.sm"]
-    KLUCZE = ["moc_w", "vram_mib", "util_proc", "temp_c", "zegar_mhz"]
+    POLA = ["power.draw", "memory.used", "utilization.gpu", "temperature.gpu", "clocks.sm", "power.limit"]
+    KLUCZE = ["moc_w", "vram_mib", "util_proc", "temp_c", "zegar_mhz", "limit_mocy_w"]
 
     def __init__(self, interwal_ms: int = 200):
         self.probki = []  # lista (czas_perf_counter, dict)
@@ -158,8 +158,42 @@ class MonitorGPU:
         v = [p[klucz] for p in probki if p.get(klucz) is not None]
         return max(v) if v else None
 
+    @staticmethod
+    def mini(probki, klucz):
+        v = [p[klucz] for p in probki if p.get(klucz) is not None]
+        return min(v) if v else None
+
     def stop(self):
         self.proc.terminate()
+
+
+# ---------------------------------------------------------------------------
+# Stan zasilania GPU. W laptopie limit mocy GPU ustawia platforma (tryb zasilania
+# Windows, aplikacja producenta, praca na baterii). Kalibracja 2026-11-23 wykazała
+# spadek limitu z 60 W do 40 W i generowania z ~64 do ~37 tok/s przy tej samej temperaturze.
+# ---------------------------------------------------------------------------
+def stan_zasilania_gpu():
+    pola = ["power.limit", "power.default_limit", "power.max_limit", "temperature.gpu", "pstate"]
+    try:
+        wynik = subprocess.run(["nvidia-smi", f"--query-gpu={','.join(pola)}",
+                                "--format=csv,noheader,nounits"],
+                               capture_output=True, text=True, timeout=15).stdout.strip()
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    wartosci = [w.strip() for w in wynik.splitlines()[0].split(",")] if wynik else []
+    if len(wartosci) != len(pola):
+        return None
+    stan = {}
+    for k, w in zip(["limit_w", "limit_domyslny_w", "limit_max_w", "temp_c", "pstate"], wartosci):
+        try:
+            stan[k] = float(w)
+        except ValueError:
+            stan[k] = w
+    return stan
+
+
+def limit_obnizony(limit, domyslny):
+    return isinstance(limit, float) and isinstance(domyslny, float) and limit < 0.95 * domyslny
 
 
 # ---------------------------------------------------------------------------
@@ -261,7 +295,7 @@ KOLUMNY = ["czas", "konfiguracja", "model", "rodzina", "kwantyzacja", "rozmiar",
            "ttft_ms_klient", "calkowity_ms_klient", "calkowity_ms_serwer",
            "udzial_gpu_proc", "vram_max_mib", "moc_srednia_w", "moc_generowanie_w",
            "energia_generowanie_j", "j_na_token", "util_srednie_proc", "temp_max_c", "zegar_sredni_mhz",
-           "uwagi"]
+           "limit_mocy_min_w", "uwagi"]
 
 
 def main():
@@ -272,6 +306,8 @@ def main():
     p.add_argument("--rozgrzewka", type=int, default=2, help="liczba odrzucanych zapytań na start")
     p.add_argument("--przerwa", type=float, default=1.0, help="przerwa między zapytaniami [s]")
     p.add_argument("--test", action="store_true", help="szybki test: rozmiar S, 2 powtórzenia, 1 rozgrzewka")
+    p.add_argument("--ignoruj-limit-mocy", action="store_true",
+                   help="uruchom mimo obniżonego limitu mocy GPU (np. celowy test trybu oszczędnego)")
     args = p.parse_args()
     if args.test:
         args.rozmiary, args.powtorzenia, args.rozgrzewka = ["S"], 2, 1
@@ -287,8 +323,19 @@ def main():
         meta = metadane(args)
     except requests.ConnectionError:
         sys.exit("BŁĄD: Ollama nie odpowiada na http://localhost:11434 - uruchom Ollamę i spróbuj ponownie.")
+    zasilanie = stan_zasilania_gpu()
+    meta["zasilanie_start"] = zasilanie
     plik_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Ollama {meta['ollama']} | GPU: {meta['gpu']}")
+    if zasilanie:
+        print(f"Limit mocy GPU: {zasilanie['limit_w']} W (domyślny {zasilanie['limit_domyslny_w']} W, "
+              f"maks. {zasilanie['limit_max_w']} W)")
+        if limit_obnizony(zasilanie["limit_w"], zasilanie["limit_domyslny_w"]):
+            print("\nUWAGA: limit mocy GPU jest OBNIŻONY względem domyślnego!\n"
+                  "Sprawdź: zasilacz podłączony, tryb zasilania Windows 'Najlepsza wydajność',\n"
+                  "tryb wydajności w aplikacji producenta laptopa.")
+            if not args.ignoruj_limit_mocy:
+                sys.exit("Przerwano. Aby mimo to uruchomić pomiar, dodaj --ignoruj-limit-mocy.")
     print(f"Wyniki: {plik_csv}\n")
 
     monitor = MonitorGPU(interwal_ms=200)
@@ -339,6 +386,9 @@ def main():
                         uwagi.append("prompt+odpowiedz>num_ctx")
                     if tok_odp < 0.5 * OPCJE["num_predict"]:
                         uwagi.append("krotka_odpowiedz")
+                    limit_min = MonitorGPU.mini(probki_calosc, "limit_mocy_w")
+                    if zasilanie and limit_obnizony(limit_min, zasilanie["limit_domyslny_w"]):
+                        uwagi.append("limit_mocy_obnizony")
 
                     w = {
                         "czas": datetime.now().isoformat(timespec="seconds"),
@@ -363,6 +413,7 @@ def main():
                         "util_srednie_proc": MonitorGPU.srednia(probki_calosc, "util_proc"),
                         "temp_max_c": MonitorGPU.maks(probki_calosc, "temp_c"),
                         "zegar_sredni_mhz": MonitorGPU.srednia(probki_calosc, "zegar_mhz"),
+                        "limit_mocy_min_w": limit_min,
                         "uwagi": ";".join(uwagi),
                     }
                     zapis.writerow(w)
@@ -381,8 +432,14 @@ def main():
         print("\nPrzerwano - dotychczasowe pomiary są zapisane.")
     finally:
         monitor.stop()
+        meta["zasilanie_koniec"] = stan_zasilania_gpu()
+        meta["data_konca"] = datetime.now().isoformat(timespec="seconds")
+        plik_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
     podsumowanie(wiersze)
+    obnizone = [w for w in wiersze if "limit_mocy_obnizony" in w["uwagi"]]
+    if obnizone:
+        print(f"\nUWAGA: {len(obnizone)} z {len(wiersze)} pomiarów wykonano przy obniżonym limicie mocy GPU.")
     print(f"\nZapisano: {plik_csv.name}, {plik_jsonl.name}, {plik_meta.name}")
 
 

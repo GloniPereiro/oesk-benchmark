@@ -1,0 +1,38 @@
+{
+  "data_startu": "2026-11-23T18:58:27",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 256,
+    "num_gpu": 99
+  },
+  "rozmiary_wpisy": {
+    "S": 3,
+    "M": 30,
+    "L": 70
+  },
+  "seed_tresci": 2026,
+  "powtorzenia": 1,
+  "rozgrzewka": 1,
+  "przerwa_s": 1.0,
+  "konfiguracje": {
+    "Q4": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": false
+    },
+    "B4": {
+      "model": "bielik-4.5b-v3:q4_K_M",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q4_K_M",
+      "think": null
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]"
+}

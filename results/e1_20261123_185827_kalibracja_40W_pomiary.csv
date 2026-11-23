@@ -1,0 +1,7 @@
+czas,konfiguracja,model,rodzina,kwantyzacja,rozmiar,powtorzenie,tokeny_promptu,tokeny_odpowiedzi,done_reason,load_ms,prefill_ms,prefill_tps,generowanie_ms,generowanie_tps,ttft_ms_klient,calkowity_ms_klient,calkowity_ms_serwer,udzial_gpu_proc,vram_max_mib,moc_srednia_w,moc_generowanie_w,energia_generowanie_j,j_na_token,util_srednie_proc,temp_max_c,zegar_sredni_mhz,uwagi
+2026-11-23T18:58:48,Q4,qwen3.5:4b,Qwen,Q4_K_M,M,1,1482,256,length,8.1,879.6,1684.95,6951.8,36.82,939.3,7894.9,7873.3,100.0,4464.0,39.52,40.02,278.21,1.0868,93.42,60.0,613.92,
+2026-11-23T18:58:56,Q4,qwen3.5:4b,Qwen,Q4_K_M,S,1,265,256,length,7.9,194.7,1360.98,6814.2,37.57,248.7,7065.3,7048.6,100.0,4528.0,37.94,38.6,263.03,1.0275,89.34,62.0,600.31,
+2026-11-23T18:59:06,Q4,qwen3.5:4b,Qwen,Q4_K_M,L,1,3348,256,length,4.2,2026.7,1651.92,7044.2,36.34,2088.9,9137.2,9112.3,100.0,4518.0,38.54,39.93,281.28,1.0987,91.36,63.0,660.18,
+2026-11-23T18:59:27,B4,bielik-4.5b-v3:q4_K_M,Bielik,Q4_K_M,M,1,1337,256,length,6.6,1133.6,1179.41,7492.8,34.17,1198.4,8694.5,8666.6,100.0,3865.0,38.74,40.28,301.81,1.1789,92.31,66.0,624.36,
+2026-11-23T18:59:35,B4,bielik-4.5b-v3:q4_K_M,Bielik,Q4_K_M,S,1,236,256,length,3.7,175.3,1346.11,7306.1,35.04,223.7,7531.9,7517.4,100.0,3874.0,39.05,39.59,289.25,1.1299,93.24,67.0,616.73,
+2026-11-23T18:59:47,B4,bielik-4.5b-v3:q4_K_M,Bielik,Q4_K_M,L,1,2998,256,length,8.1,2579.8,1162.09,7717.0,33.17,2628.4,10350.2,10324.6,100.0,3875.0,39.17,39.96,308.37,1.2046,95.29,68.0,625.57,

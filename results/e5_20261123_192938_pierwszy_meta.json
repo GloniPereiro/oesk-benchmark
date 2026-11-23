@@ -1,0 +1,79 @@
+{
+  "data_startu": "2026-11-23T19:29:38",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
+  "eksperyment": "E5",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 1024
+  },
+  "czas_s": 300,
+  "temp_start_c": 50,
+  "konfiguracje": {
+    "Q4": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": false
+    },
+    "B4": {
+      "model": "bielik-4.5b-v3:q4_K_M",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q4_K_M",
+      "think": null
+    }
+  },
+  "chlodzenie": {
+    "Q4": {
+      "temp_startowa_c": 50.0,
+      "czas_oczekiwania_s": 5
+    },
+    "B4": {
+      "temp_startowa_c": 50.0,
+      "czas_oczekiwania_s": 240
+    }
+  },
+  "fazy": {
+    "Q4": {
+      "boost_tok_s": 62.9,
+      "boost_moc_w": 57.9,
+      "boost_temp_c": 60.15,
+      "ustalony_tok_s": 32.63,
+      "ustalony_moc_w": 39.92,
+      "ustalony_temp_c": 74.01,
+      "spadek_wydajnosci_proc": 48.1,
+      "moment_spadku_s": 35
+    },
+    "B4": {
+      "boost_tok_s": 36.2,
+      "boost_moc_w": 38.08,
+      "boost_temp_c": 57.29,
+      "ustalony_tok_s": 30.62,
+      "ustalony_moc_w": 39.98,
+      "ustalony_temp_c": 75.02,
+      "spadek_wydajnosci_proc": 15.4,
+      "moment_spadku_s": 80
+    }
+  },
+  "zasilanie_start": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 48.0,
+    "pstate": "P8"
+  },
+  "zasilanie_koniec": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 75.0,
+    "pstate": "P3"
+  },
+  "data_konca": "2026-11-23T19:44:12"
+}

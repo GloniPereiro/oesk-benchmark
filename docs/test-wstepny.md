@@ -155,6 +155,26 @@ Ten sam tekst: Qwen ~45 tokenów na wpis, Bielik ~41 (ok. 10% mniej). Bielik prz
 - Prefill rośnie z długością promptu (Q4: 717 → 1907 → 2011 tok/s), bo krótkie prompty nie wykorzystują w pełni równoległości GPU.
 - Bielik przy ~4000 tokenach kontekstu: generowanie spada z ~61 do 45,6 tok/s (koszt uwagi na długim kontekście, dodatkowo przekroczenie `num_ctx` w trakcie generowania). Do zweryfikowania w pełnym pomiarze z L=70.
 
+### W16. Obniżony limit mocy GPU (40 W zamiast 60 W)
+Drugi przebieg kalibracji (`results/e1_20261123_185827_kalibracja_40W_*`): generowanie ~36 tok/s zamiast ~64, moc ~40 W, obciążenie GPU 89–95%, temperatura bez zmian. `nvidia-smi -q -d POWER`: `Current Power Limit 40.00 W`, `Default 60.00 W`, `Max 65.00 W`. Liczniki `Clocks Event Reasons Counters`: SW Power Capping ~556 s, SW Thermal Slowdown ~477 s od startu systemu. Przy tej samej pracy zużycie energii było wyższe: 1,03–1,20 J/tok przy 40 W vs 0,89–0,99 J/tok przy ~58 W.
+
+**Poprawki w skrypcie:** kontrola limitu mocy przed startem, limit próbkowany w trakcie pomiaru (kolumna `limit_mocy_min_w`), stan zasilania na początku i na końcu w `_meta.json`. Uwaga: po przełączeniu trybu zasilania na „Najlepsza wydajność” sterownik raportuje `power.limit = [N/A]`, więc weryfikacja odbywa się na podstawie zmierzonej mocy.
+
+### W17. Boost i stan ustalony: GPU laptopa utrzymuje pełną moc tylko ~30 s
+Przebieg `results/e1_20261123_191333_przerwany_boost_*` (Dell Inspiron 16 Plus 7610, zasilacz, tryb „Najlepsza wydajność”):
+
+| Pomiary | Czas | Moc przy generowaniu | Temp. | Taktowanie | Generowanie |
+|---|---|---|---|---|---|
+| 1–4 | 0–~20 s | 58–60 W | 62→67°C | ~1300 MHz | ~64 tok/s |
+| 5 | ~25 s | 58 W | 68°C | 1219 MHz | 57 tok/s |
+| 6–8 | od ~30 s | ~40 W | 66–68°C | ~590 MHz | ~36 tok/s |
+
+Platforma laptopa pozwala na boost ~60 W przez ~30 s obciążenia (do ~68°C), potem utrzymuje limit ~40 W. Wydajność w stanie ustalonym jest o ~44% niższa niż w boost. Pomiary mieszające oba stany są bezwartościowe.
+
+**Decyzje:**
+1. E1 mierzony w **stanie ustalonym**: przed pomiarami każda konfiguracja jest rozgrzewana ciągłym obciążeniem (min. 90 s), aż 3 kolejne zapytania mieszczą się w ±5% tok/s. Przebieg rozgrzewki jest zapisywany w `_meta.json`, a pomiary z mocą >15% powyżej stanu ustalonego oznaczane.
+2. Nowy eksperyment **E5 „boost vs stan ustalony”**: start z ostygniętego GPU (≤50°C), 300 s ciągłej generacji, szereg czasowy 1 s (tok/s, W, °C, MHz).
+
 ## 5. Konsekwencje dla projektu benchmarku
 
 1. Rozgrzewka przed każdą serią pomiarów; zimny, ciepły i gorący start jako osobny eksperyment.

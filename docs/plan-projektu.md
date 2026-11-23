@@ -79,6 +79,12 @@ Czas wczytania modelu w trzech stanach (W3 z testu wstępnego): po restarcie sys
 
 Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile traci użytkownik, który niczego nie stroi (W8–W9).
 
+### E5. Boost vs stan ustalony
+
+GPU laptopa utrzymuje ~60 W tylko przez ~30 s, potem ~40 W (W17). E5 zaczyna od ostygniętego GPU (≤50°C), prowadzi 300 s ciągłej generacji i rejestruje szereg czasowy z rozdzielczością 1 s: tok/s, moc, temperaturę i taktowanie. Wynik: wydajność w fazie boost, w stanie ustalonym, procentowy spadek i moment spadku. Skrypt: `benchmark/e5_boost_vs_ustalony.py`.
+
+**Konsekwencja dla E1:** pomiary E1 wykonywane są w stanie ustalonym, po rozgrzewce ciągłym obciążeniem (min. 90 s, stabilizacja ±5%).
+
 ## 5. Analiza i prezentacja
 
 - Tabele zbiorcze dla każdej konfiguracji i metryki.
@@ -94,8 +100,8 @@ Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile 
 |---|---|---|
 | 0 | Środowisko, modele, kwantyzacja, test wstępny | ✅ zrobione |
 | 1 | Plan i projekt benchmarku (ten dokument) | ✅ zrobione |
-| 2 | Struktura repozytorium i środowisko Python (venv) | ⏳ następny |
-| 3 | Skrypt E1 (wydajność) i monitor GPU, pierwsze wyniki | |
+| 2 | Struktura repozytorium i środowisko Python (venv) | ✅ zrobione |
+| 3 | Skrypty E1 (wydajność, stan ustalony) i E5 (boost vs stan ustalony), monitor GPU, pierwsze wyniki | ⏳ w toku: skrypty gotowe, kalibracja zrobiona |
 | 4 | Zestaw zadań E2 (K1–K5) | |
 | 5 | Skrypt E2 i automatyczna ocena | |
 | 6 | Ślepa ocena ekspercka K5 | |

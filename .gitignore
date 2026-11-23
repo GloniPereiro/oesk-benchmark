@@ -1,0 +1,9 @@
+# Środowisko Python
+.venv/
+__pycache__/
+
+# Pliki modeli (duże, odtwarzalne procedurą z docs)
+models/*.gguf
+
+# Wyniki testowych przebiegów (pełne wyniki są wersjonowane)
+results/*_test_*

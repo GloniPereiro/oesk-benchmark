@@ -28,15 +28,39 @@ KONFIGURACJE = {
 }
 
 # Parametry wspólne dla wszystkich konfiguracji (plan-projektu.md, sekcja 2).
-OPCJE_BAZOWE = {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_gpu": 99}
+# Wszystkie parametry próbkowania podane JAWNIE: inaczej Ollama bierze je z Modelfile,
+# a te różnią się między modelami (Qwen: presence_penalty 1.5, Bielik: brak kary) - wniosek W19.
+OPCJE_BAZOWE = {
+    "temperature": 0, "seed": 42, "num_ctx": 4096, "num_gpu": 99,
+    "top_k": 40, "top_p": 0.95, "min_p": 0.0,
+    "repeat_penalty": 1.1, "repeat_last_n": 64,
+    "presence_penalty": 0.0, "frequency_penalty": 0.0,
+}
+
+
+class BladGenerowania(RuntimeError):
+    """Błąd zapytania (np. 'token repeat limit reached', zerwane połączenie).
+    Przechowuje tekst wygenerowany do momentu błędu i czasy (t_start, t_pierwszy, t_koniec)."""
+
+    def __init__(self, komunikat, tekst="", czasy=(0.0, 0.0, 0.0)):
+        super().__init__(komunikat)
+        self.tekst = tekst
+        self.czasy = czasy
+
+
+def sprawdz_venv():
+    """Ostrzega, jeśli skrypt nie działa w wirtualnym środowisku projektu (.venv)."""
+    if sys.prefix == sys.base_prefix:
+        print("UWAGA: skrypt nie działa w .venv - aktywuj środowisko: .venv\\Scripts\\activate")
 
 
 # ---------------------------------------------------------------------------
 # Monitor GPU: nvidia-smi w osobnym procesie, próbki zbierane w wątku.
 # ---------------------------------------------------------------------------
 class MonitorGPU:
-    POLA = ["power.draw", "memory.used", "utilization.gpu", "temperature.gpu", "clocks.sm", "power.limit"]
-    KLUCZE = ["moc_w", "vram_mib", "util_proc", "temp_c", "zegar_mhz", "limit_mocy_w"]
+    POLA = ["power.draw", "memory.used", "utilization.gpu", "temperature.gpu", "clocks.sm", "clocks.mem",
+            "power.limit"]
+    KLUCZE = ["moc_w", "vram_mib", "util_proc", "temp_c", "zegar_mhz", "zegar_pamieci_mhz", "limit_mocy_w"]
 
     def __init__(self, interwal_ms: int = 200):
         self.probki = []  # lista (czas_perf_counter, dict)
@@ -74,6 +98,23 @@ class MonitorGPU:
                 srodek = (t0 + t1) / 2
                 w = [min(self.probki, key=lambda tp: abs(tp[0] - srodek))[1]]
         return w
+
+    def zmiana_temp(self, okno_s: float = 120, usrednianie_s: float = 20):
+        """Trend temperatury: średnia z ostatnich `usrednianie_s` sekund minus średnia z takiego
+        samego odcinka sprzed `okno_s` sekund. Uśrednianie usuwa skoki czujnika o 1°C
+        (nvidia-smi podaje pełne stopnie), a długie okno wykrywa powolny dryf (~0,5°C/min, W20).
+        None, jeśli monitor nie zbiera jeszcze danych przez pełne okno."""
+        with self.blokada:
+            if not self.probki or self.probki[-1][0] - self.probki[0][0] < okno_s + usrednianie_s:
+                return None
+            teraz = self.probki[-1][0]
+            nowe = [p["temp_c"] for t, p in self.probki
+                    if t >= teraz - usrednianie_s and p.get("temp_c") is not None]
+            stare = [p["temp_c"] for t, p in self.probki
+                     if teraz - okno_s - usrednianie_s <= t < teraz - okno_s and p.get("temp_c") is not None]
+        if not nowe or not stare:
+            return None
+        return round(statistics.fmean(nowe) - statistics.fmean(stare), 2)
 
     def okno_z_czasem(self, t0: float, t1: float) -> list:
         with self.blokada:
@@ -191,23 +232,32 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
     t_pierwszy = None
     tekst = []
     koniec = {}
-    with requests.post(f"{OLLAMA}/api/generate", json=payload, stream=True, timeout=900) as r:
-        r.raise_for_status()
-        for linia in r.iter_lines():
-            if not linia:
-                continue
-            fragment = json.loads(linia)
-            if "error" in fragment:
-                raise RuntimeError(fragment["error"])
-            if fragment.get("response") or fragment.get("thinking"):
-                teraz = time.perf_counter()
-                if t_pierwszy is None:
-                    t_pierwszy = teraz
-                if na_token:
-                    na_token(teraz)
-                tekst.append(fragment.get("response", ""))
-            if fragment.get("done"):
-                koniec = fragment
+
+    def blad(komunikat):
+        t = time.perf_counter()
+        return BladGenerowania(komunikat, "".join(tekst), (t_start, t_pierwszy or t, t))
+
+    try:
+        with requests.post(f"{OLLAMA}/api/generate", json=payload, stream=True, timeout=900) as r:
+            if r.status_code >= 400:
+                raise blad(f"HTTP {r.status_code}: {r.text[:300]}")
+            for linia in r.iter_lines():
+                if not linia:
+                    continue
+                fragment = json.loads(linia)
+                if "error" in fragment:
+                    raise blad(fragment["error"])
+                if fragment.get("response") or fragment.get("thinking"):
+                    teraz = time.perf_counter()
+                    if t_pierwszy is None:
+                        t_pierwszy = teraz
+                    if na_token:
+                        na_token(teraz)
+                    tekst.append(fragment.get("response", ""))
+                if fragment.get("done"):
+                    koniec = fragment
+    except requests.RequestException as e:
+        raise blad(f"{type(e).__name__}: {e}") from e
     t_koniec = time.perf_counter()
     if t_pierwszy is None:
         t_pierwszy = t_koniec

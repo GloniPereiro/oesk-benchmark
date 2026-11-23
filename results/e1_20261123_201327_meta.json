@@ -1,0 +1,358 @@
+{
+  "data_startu": "2026-11-23T20:13:27",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
+  "eksperyment": "E1",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "num_predict": 256
+  },
+  "rozmiary_wpisy": {
+    "S": 3,
+    "M": 30,
+    "L": 70
+  },
+  "seed_tresci": 2026,
+  "powtorzenia": 10,
+  "przerwa_s": 1.0,
+  "rozgrzewka": {
+    "min_s": 90,
+    "max_s": 300,
+    "kryterium": "3 kolejne zapytania w granicach ±5% tok/s"
+  },
+  "konfiguracje": {
+    "Q4": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": false
+    },
+    "Q8": {
+      "model": "qwen3.5:4b-q8_0",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q8_0",
+      "think": false
+    },
+    "B4": {
+      "model": "bielik-4.5b-v3:q4_K_M",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q4_K_M",
+      "think": null
+    },
+    "B8": {
+      "model": "SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q8_0",
+      "think": null
+    }
+  },
+  "przebieg_rozgrzewki": {
+    "Q4": {
+      "stan_ustalony": true,
+      "zapytania": [
+        {
+          "t_s": 7.3,
+          "generowanie_tps": 64.92,
+          "moc_w": 58.61,
+          "temp_c": 60.0,
+          "zegar_mhz": 1274.32
+        },
+        {
+          "t_s": 12.0,
+          "generowanie_tps": 63.91,
+          "moc_w": 59.61,
+          "temp_c": 62.0,
+          "zegar_mhz": 1249.15
+        },
+        {
+          "t_s": 16.7,
+          "generowanie_tps": 64.51,
+          "moc_w": 59.71,
+          "temp_c": 64.0,
+          "zegar_mhz": 1232.25
+        },
+        {
+          "t_s": 21.4,
+          "generowanie_tps": 63.83,
+          "moc_w": 59.37,
+          "temp_c": 65.0,
+          "zegar_mhz": 1248.95
+        },
+        {
+          "t_s": 26.1,
+          "generowanie_tps": 64.29,
+          "moc_w": 59.62,
+          "temp_c": 67.0,
+          "zegar_mhz": 1200.89
+        },
+        {
+          "t_s": 30.8,
+          "generowanie_tps": 64.04,
+          "moc_w": 59.35,
+          "temp_c": 68.0,
+          "zegar_mhz": 1220.21
+        },
+        {
+          "t_s": 37.1,
+          "generowanie_tps": 46.14,
+          "moc_w": 47.65,
+          "temp_c": 69.0,
+          "zegar_mhz": 778.67
+        },
+        {
+          "t_s": 45.3,
+          "generowanie_tps": 35.48,
+          "moc_w": 39.95,
+          "temp_c": 67.0,
+          "zegar_mhz": 530.39
+        },
+        {
+          "t_s": 53.6,
+          "generowanie_tps": 35.1,
+          "moc_w": 39.91,
+          "temp_c": 68.0,
+          "zegar_mhz": 524.36
+        },
+        {
+          "t_s": 61.9,
+          "generowanie_tps": 34.85,
+          "moc_w": 39.95,
+          "temp_c": 69.0,
+          "zegar_mhz": 525.53
+        },
+        {
+          "t_s": 70.3,
+          "generowanie_tps": 34.43,
+          "moc_w": 39.92,
+          "temp_c": 70.0,
+          "zegar_mhz": 500.49
+        },
+        {
+          "t_s": 78.9,
+          "generowanie_tps": 34.14,
+          "moc_w": 39.88,
+          "temp_c": 70.0,
+          "zegar_mhz": 527.03
+        },
+        {
+          "t_s": 87.4,
+          "generowanie_tps": 33.84,
+          "moc_w": 39.84,
+          "temp_c": 71.0,
+          "zegar_mhz": 508.55
+        },
+        {
+          "t_s": 96.1,
+          "generowanie_tps": 33.59,
+          "moc_w": 39.92,
+          "temp_c": 72.0,
+          "zegar_mhz": 479.62
+        }
+      ]
+    },
+    "Q8": {
+      "stan_ustalony": true,
+      "zapytania": [
+        {
+          "t_s": 16.2,
+          "generowanie_tps": 25.13,
+          "moc_w": 40.01,
+          "temp_c": 75.0,
+          "zegar_mhz": 395.24
+        },
+        {
+          "t_s": 27.6,
+          "generowanie_tps": 24.93,
+          "moc_w": 39.87,
+          "temp_c": 75.0,
+          "zegar_mhz": 411.25
+        },
+        {
+          "t_s": 39.0,
+          "generowanie_tps": 24.85,
+          "moc_w": 40.06,
+          "temp_c": 75.0,
+          "zegar_mhz": 397.0
+        },
+        {
+          "t_s": 50.4,
+          "generowanie_tps": 24.73,
+          "moc_w": 39.97,
+          "temp_c": 76.0,
+          "zegar_mhz": 394.1
+        },
+        {
+          "t_s": 61.9,
+          "generowanie_tps": 24.69,
+          "moc_w": 39.89,
+          "temp_c": 76.0,
+          "zegar_mhz": 393.9
+        },
+        {
+          "t_s": 73.4,
+          "generowanie_tps": 24.66,
+          "moc_w": 40.1,
+          "temp_c": 76.0,
+          "zegar_mhz": 384.2
+        },
+        {
+          "t_s": 84.9,
+          "generowanie_tps": 24.53,
+          "moc_w": 39.97,
+          "temp_c": 76.0,
+          "zegar_mhz": 386.9
+        },
+        {
+          "t_s": 96.5,
+          "generowanie_tps": 24.47,
+          "moc_w": 40.08,
+          "temp_c": 76.0,
+          "zegar_mhz": 385.14
+        }
+      ]
+    },
+    "B4": {
+      "stan_ustalony": true,
+      "zapytania": [
+        {
+          "t_s": 13.1,
+          "generowanie_tps": 29.76,
+          "moc_w": 40.04,
+          "temp_c": 77.0,
+          "zegar_mhz": 506.07
+        },
+        {
+          "t_s": 23.1,
+          "generowanie_tps": 29.54,
+          "moc_w": 40.11,
+          "temp_c": 77.0,
+          "zegar_mhz": 472.0
+        },
+        {
+          "t_s": 33.1,
+          "generowanie_tps": 29.45,
+          "moc_w": 39.95,
+          "temp_c": 78.0,
+          "zegar_mhz": 471.33
+        },
+        {
+          "t_s": 43.2,
+          "generowanie_tps": 29.4,
+          "moc_w": 39.96,
+          "temp_c": 78.0,
+          "zegar_mhz": 476.58
+        },
+        {
+          "t_s": 53.2,
+          "generowanie_tps": 29.41,
+          "moc_w": 39.95,
+          "temp_c": 78.0,
+          "zegar_mhz": 479.12
+        },
+        {
+          "t_s": 63.2,
+          "generowanie_tps": 29.35,
+          "moc_w": 40.13,
+          "temp_c": 78.0,
+          "zegar_mhz": 488.02
+        },
+        {
+          "t_s": 73.3,
+          "generowanie_tps": 29.26,
+          "moc_w": 39.97,
+          "temp_c": 78.0,
+          "zegar_mhz": 486.19
+        },
+        {
+          "t_s": 83.4,
+          "generowanie_tps": 29.22,
+          "moc_w": 39.93,
+          "temp_c": 78.0,
+          "zegar_mhz": 497.33
+        },
+        {
+          "t_s": 93.5,
+          "generowanie_tps": 29.21,
+          "moc_w": 39.9,
+          "temp_c": 78.0,
+          "zegar_mhz": 487.42
+        }
+      ]
+    },
+    "B8": {
+      "stan_ustalony": true,
+      "zapytania": [
+        {
+          "t_s": 21.9,
+          "generowanie_tps": 23.26,
+          "moc_w": 40.03,
+          "temp_c": 77.0,
+          "zegar_mhz": 394.7
+        },
+        {
+          "t_s": 34.4,
+          "generowanie_tps": 22.98,
+          "moc_w": 39.93,
+          "temp_c": 77.0,
+          "zegar_mhz": 385.85
+        },
+        {
+          "t_s": 47.0,
+          "generowanie_tps": 22.87,
+          "moc_w": 40.04,
+          "temp_c": 78.0,
+          "zegar_mhz": 383.58
+        },
+        {
+          "t_s": 59.6,
+          "generowanie_tps": 22.76,
+          "moc_w": 39.96,
+          "temp_c": 78.0,
+          "zegar_mhz": 380.11
+        },
+        {
+          "t_s": 72.3,
+          "generowanie_tps": 22.7,
+          "moc_w": 39.89,
+          "temp_c": 78.0,
+          "zegar_mhz": 375.36
+        },
+        {
+          "t_s": 85.0,
+          "generowanie_tps": 22.59,
+          "moc_w": 39.83,
+          "temp_c": 78.0,
+          "zegar_mhz": 366.39
+        },
+        {
+          "t_s": 97.7,
+          "generowanie_tps": 22.56,
+          "moc_w": 40.0,
+          "temp_c": 78.0,
+          "zegar_mhz": 378.39
+        }
+      ]
+    }
+  },
+  "zasilanie_start": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 50.0,
+    "pstate": "P8"
+  },
+  "zasilanie_koniec": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 78.0,
+    "pstate": "P3"
+  },
+  "data_konca": "2026-11-23T20:43:56"
+}

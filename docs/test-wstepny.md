@@ -175,6 +175,30 @@ Platforma laptopa pozwala na boost ~60 W przez ~30 s obciążenia (do ~68°C), p
 1. E1 mierzony w **stanie ustalonym**: przed pomiarami każda konfiguracja jest rozgrzewana ciągłym obciążeniem (min. 90 s), aż 3 kolejne zapytania mieszczą się w ±5% tok/s. Przebieg rozgrzewki jest zapisywany w `_meta.json`, a pomiary z mocą >15% powyżej stanu ustalonego oznaczane.
 2. Nowy eksperyment **E5 „boost vs stan ustalony”**: start z ostygniętego GPU (≤50°C), 300 s ciągłej generacji, szereg czasowy 1 s (tok/s, W, °C, MHz).
 
+### W18. Pierwszy przebieg E5: boost zależy od „pamięci” platformy, a stan ustalony dryfuje z temperaturą
+Pliki: `results/e5_20261123_192938_pierwszy_*` (szereg 1 s, 300 s na konfigurację).
+
+| | Boost (pierwsze 20 s) | Stan ustalony (ostatnie 60 s) | Spadek | Moment spadku |
+|---|---|---|---|---|
+| Q4 (start 50°C, po 5 s oczekiwania) | 62,9 tok/s, 57,9 W, 60°C | 32,6 tok/s, 39,9 W, 74°C | 48,1% | 35 s |
+| B4 (start 50°C, po 240 s chłodzenia, bezpośrednio po Q4) | 36,2 tok/s, 38,1 W, 57°C | 30,6 tok/s, 40,0 W, 75°C | 15,4% | brak boostu |
+
+Wnioski:
+- Q4 dostał boost ~60 W przez 35 s. B4, mimo ochłodzenia GPU do 50°C, od pierwszej sekundy pracował przy 40 W. **O boost decyduje coś więcej niż temperatura GPU** (prawdopodobnie temperatura obudowy lub budżet energii z ostatnich minut). **Decyzja:** E5 uruchamiany osobno dla każdego modelu, z min. 10 min bezczynności przed startem.
+- Przy stałej mocy 40 W szybkość nadal spada wraz z temperaturą: Q4 ~36 → ~33 tok/s, B4 ~37 → ~31 tok/s w ciągu 5 min (GPU 57 → 75°C). Konfiguracja mierzona później pracuje na cieplejszym GPU, więc pomiary blokowe (najpierw cały Q4, potem cały B4) faworyzują model mierzony jako pierwszy.
+- **Decyzja dla E1:** (1) rozgrzewka do równowagi termicznej (zmiana temp. ≤1°C w 60 s oraz 3 zapytania w ±5% tok/s, min. 180 s); (2) konfiguracje przeplatane w rundach z rotacją kolejności (runda 1: Q4→B4→Q8→B8, runda 2: B4→Q8→B8→Q4, …).
+
+### W19. Pętla powtórzeń Bielika i niejednakowe parametry próbkowania
+Przebieg E1 `results/e1_20261123_194414_przerwany_petla_*` zakończył Q4 i Q8 (po 30 pomiarów, stan ustalony: Q4 ~31,5 tok/s, Q8 ~24,1 tok/s przy 40 W i ~77°C), po czym przerwał się przy B4: `RuntimeError: prediction aborted, token repeat limit reached`. Bielik przy `temperature 0` wpadł w pętlę powtórzeń, a Ollama przerwała generowanie.
+
+Przyczyna: skrypt ustawiał jawnie tylko `temperature`, `seed`, `num_ctx`, `num_gpu` i `num_predict`, więc pozostałe parametry brały się z Modelfile. **Qwen miał `presence_penalty 1.5`** (kara za powtórzenia), a **Bielik nie miał żadnej kary**. Parametry nie były więc identyczne, wbrew założeniu.
+
+**Poprawki:**
+- wszystkie parametry próbkowania podawane jawnie i identycznie: `top_k 40`, `top_p 0.95`, `min_p 0`, `repeat_penalty 1.1`, `repeat_last_n 64`, `presence_penalty 0`, `frequency_penalty 0`,
+- błąd generowania nie przerywa skryptu: pomiar jest zapisywany z kolumną `blad`, liczony osobno i pomijany w średnich.
+
+Wyniki Q4 i Q8 z tego przebiegu są nieporównywalne z nowymi: inne parametry próbkowania i brak równowagi termicznej.
+
 ## 5. Konsekwencje dla projektu benchmarku
 
 1. Rozgrzewka przed każdą serią pomiarów; zimny, ciepły i gorący start jako osobny eksperyment.

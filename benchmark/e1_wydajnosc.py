@@ -37,7 +37,9 @@ from pathlib import Path
 
 import requests
 
-OLLAMA = "http://localhost:11434"
+# 127.0.0.1 zamiast "localhost": na Windows "localhost" najpierw próbuje IPv6 (::1),
+# na którym Ollama nie nasłuchuje - każde zapytanie traciło ~2 s (wykryte w kalibracji).
+OLLAMA = "http://127.0.0.1:11434"
 
 # ---------------------------------------------------------------------------
 # Konfiguracje testowe. think=None oznacza model bez trybu myślenia
@@ -63,7 +65,9 @@ OPCJE = {
 
 # Długość promptu = liczba wpisów w syntetycznym dzienniku zdarzeń.
 # Rzeczywistą liczbę tokenów zapisujemy z odpowiedzi API (każdy model ma inny tokenizer).
-ROZMIARY = {"S": 3, "M": 30, "L": 95}
+# Kalibracja (2026-11-23): Qwen ~45 tok/wpis, Bielik ~41 tok/wpis. Przy L=95 Qwen przekraczał
+# num_ctx i Ollama po cichu ucinała prompt (2050 tok zamiast ~4400). L=70 daje ~3300 / ~3000 tok.
+ROZMIARY = {"S": 3, "M": 30, "L": 70}
 
 SEED_TRESCI = 2026  # ziarno generatora treści promptów (ta sama treść dla wszystkich modeli)
 
@@ -407,6 +411,21 @@ def podsumowanie(wiersze):
               f"{ms([w['j_na_token'] * 1000 if w['j_na_token'] else None for w in g]):>12} "
               f"{vram:>9.0f}")
     print("(J/tok w tabeli podano w mJ/tok)")
+
+    # Kontrola ucinania promptu: liczba tokenów powinna rosnąć liniowo z liczbą wpisów.
+    # Jeśli tokeny na wpis dla M lub L odbiegają od wartości z pary S-M o >15%, prompt był ucięty.
+    for kid in sorted({w["konfiguracja"] for w in wiersze}):
+        tok = {}
+        for r in "SML":
+            v = [w["tokeny_promptu"] for w in wiersze
+                 if w["konfiguracja"] == kid and w["rozmiar"] == r and w["tokeny_promptu"]]
+            if v:
+                tok[r] = statistics.fmean(v)
+        if {"S", "M", "L"} <= tok.keys():
+            sm = (tok["M"] - tok["S"]) / (ROZMIARY["M"] - ROZMIARY["S"])
+            sl = (tok["L"] - tok["S"]) / (ROZMIARY["L"] - ROZMIARY["S"])
+            status = "OK" if abs(sl - sm) / sm <= 0.15 else "UWAGA: prompt L prawdopodobnie UCIĘTY!"
+            print(f"Kontrola liniowości {kid}: {sm:.1f} tok/wpis (S-M), {sl:.1f} tok/wpis (S-L) -> {status}")
 
 
 if __name__ == "__main__":

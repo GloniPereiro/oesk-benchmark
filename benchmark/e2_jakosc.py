@@ -3,8 +3,10 @@
 E2 - Jakość odpowiedzi lokalnych modeli LLM po polsku (projekt OESK).
 
 Zadania: pliki data/e2/k*.jsonl (jeden wiersz = jedno zadanie):
-  K1 wiedza ABCD (LLMzSzŁ, przygotowanie: e2_przygotuj_k1.py), K4 wykonywanie poleceń (reguły),
-  kolejne kategorie (K2, K3, K5) dochodzą jako kolejne pliki - skrypt bierze wszystkie obecne.
+  K1 wiedza ABCD (LLMzSzŁ, przygotowanie: e2_przygotuj_k1.py), K2 rozumowanie (e2_zadania_k2.py),
+  K3 praca na danych (generator:
+  e2_generuj_k3.py), K4 wykonywanie poleceń (reguły); kolejne kategorie dochodzą jako kolejne
+  pliki - skrypt bierze wszystkie obecne.
 
 Metodyka:
   - temperatura 0, seed 42 i jawne, identyczne parametry próbkowania (OPCJE_BAZOWE, W19),
@@ -143,6 +145,9 @@ def wykonaj(kid, zadanie):
         "generowanie_tps": na_tps(s.get("eval_count"), s.get("eval_duration")),
     })
     wpis["ucieta"] = wpis["done_reason"] == "length"
+    # Prompt + limit odpowiedzi > num_ctx: Ollama może po cichu uciąć prompt (W13).
+    wpis["ryzyko_kontekstu"] = bool(wpis["tokeny_promptu"] and
+                                    wpis["tokeny_promptu"] + opcje_dla(kid)["num_predict"] > OPCJE_BAZOWE["num_ctx"])
     wpis["ocena"] = ocen(zadanie, tekst) if wpis["blad"] is None else {"poprawna": False, "uwaga": "błąd"}
     return wpis
 
@@ -168,7 +173,7 @@ def ocen_ponownie(wpisy, zadania):
 
 def zapisz_wyniki(wpisy, plik_csv, plik_podsum):
     kolumny = ["czas", "konfiguracja", "model", "kategoria", "id", "poprawna", "poprawna_loose",
-               "reguly_strict_ok", "reguly_liczba", "odczytana", "format_ok", "ucieta", "done_reason",
+               "reguly_strict_ok", "reguly_liczba", "pola_ok_proc", "odczytana", "format_ok", "ucieta", "done_reason",
                "tokeny_promptu", "tokeny_wygenerowane", "tokeny_myslenia_przybl", "czas_s", "ttft_ms",
                "generowanie_tps", "blad"]
     with open(plik_csv, "w", newline="", encoding="utf-8") as f:
@@ -179,6 +184,7 @@ def zapisz_wyniki(wpisy, plik_csv, plik_podsum):
             pis.writerow({**w, "poprawna": o.get("poprawna"), "poprawna_loose": o.get("poprawna_loose"),
                           "reguly_strict_ok": sum(o["reguly_strict"]) if "reguly_strict" in o else None,
                           "reguly_liczba": len(o["reguly_strict"]) if "reguly_strict" in o else None,
+                          "pola_ok_proc": o.get("pola_ok_proc"),
                           "odczytana": o.get("odczytana"), "format_ok": o.get("format_ok")})
 
     grupy = defaultdict(list)
@@ -201,13 +207,17 @@ def zapisz_wyniki(wpisy, plik_csv, plik_podsum):
             wiersz["trafnosc_loose_proc"] = round(100 * sum(bool(w["ocena"].get("poprawna_loose")) for w in oceniane) / n, 1)
             reguly = [r for w in oceniane for r in w["ocena"].get("reguly_strict", [])]
             wiersz["reguly_strict_proc"] = round(100 * sum(reguly) / len(reguly), 1) if reguly else None
-        if kat == "K1" and n:
+        if kat == "K3" and n:
+            wiersz["pola_ok_proc"] = round(sum(w["ocena"].get("pola_ok_proc", 0) for w in oceniane) / n, 1)
+            wiersz["format_ok_proc"] = round(100 * sum(bool(w["ocena"].get("format_ok")) for w in oceniane) / n, 1)
+        if kat in ("K1", "K2") and n:
             wiersz["format_ok_proc"] = round(100 * sum(bool(w["ocena"].get("format_ok")) for w in oceniane) / n, 1)
             wiersz["nieodczytanych"] = sum(w["ocena"].get("odczytana") is None for w in oceniane)
         wiersze.append(wiersz)
 
     kolumny_p = ["konfiguracja", "kategoria", "n", "poprawne", "trafnosc_proc", "ci95_dol", "ci95_gora",
-                 "trafnosc_loose_proc", "reguly_strict_proc", "format_ok_proc", "nieodczytanych", "ucietych",
+                 "trafnosc_loose_proc", "reguly_strict_proc", "pola_ok_proc", "format_ok_proc", "nieodczytanych",
+                 "ucietych",
                  "bledow", "sr_tokeny", "sr_tokeny_myslenia", "sr_czas_s", "suma_czas_s"]
     with open(plik_podsum, "w", newline="", encoding="utf-8") as f:
         pis = csv.DictWriter(f, fieldnames=kolumny_p)
@@ -218,16 +228,18 @@ def zapisz_wyniki(wpisy, plik_csv, plik_podsum):
 
 def drukuj_podsumowanie(wiersze):
     print("\n" + "=" * 96)
-    print(f"{'Konf.':6}{'Kat.':6}{'n':>4}{'Trafność':>10}{'95% CI':>15}{'Loose':>8}{'Reguły':>8}"
+    print(f"{'Konf.':6}{'Kat.':6}{'n':>4}{'Trafność':>10}{'95% CI':>15}{'Loose':>8}{'Częśc.':>8}"
           f"{'Ucięte':>8}{'Śr. tok.':>10}{'Myśl.':>8}{'Śr. czas':>10}")
     for w in wiersze:
         ci = f"{w['ci95_dol']}–{w['ci95_gora']}" if w["ci95_dol"] is not None else "-"
         print(f"{w['konfiguracja']:6}{w['kategoria']:6}{w['n']:>4}{w['trafnosc_proc'] or 0:>9.1f}%{ci:>15}"
-              f"{w.get('trafnosc_loose_proc', ''):>8}{w.get('reguly_strict_proc', ''):>8}{w['ucietych']:>8}"
+              f"{w.get('trafnosc_loose_proc', ''):>8}{w.get('reguly_strict_proc', w.get('pola_ok_proc', '')):>8}"
+              f"{w['ucietych']:>8}"
               f"{w['sr_tokeny']:>10}{w['sr_tokeny_myslenia']:>8}{w['sr_czas_s']:>9.1f}s")
     print("=" * 96)
     print("Trafność K4 = wszystkie reguły zadania spełnione (strict); Loose = po usunięciu formatowania")
-    print("Markdown; Reguły = odsetek spełnionych pojedynczych reguł. Myśl. = śr. tokeny myślenia (przybliż.).")
+    print("Markdown; Częśc. = K4: odsetek spełnionych pojedynczych reguł, K3: odsetek poprawnych pól JSON.")
+    print("Myśl. = śr. tokeny myślenia (przybliżenie).")
 
 
 def commit_git():
@@ -334,6 +346,8 @@ def main():
                     wykonane += 1
                     znak = "✓" if w["ocena"].get("poprawna") else ("?" if w["ocena"].get("poprawna") is None else "✗")
                     dopisek = " UCIĘTA" if w["ucieta"] else ""
+                    if w["ryzyko_kontekstu"]:
+                        dopisek += f" UWAGA: prompt {w['tokeny_promptu']} tok + limit > num_ctx"
                     if w["blad"]:
                         dopisek += f" BŁĄD: {w['blad'][:80]}"
                         meta["bledy"].append({"konfiguracja": kid, "id": z["id"], "blad": w["blad"]})

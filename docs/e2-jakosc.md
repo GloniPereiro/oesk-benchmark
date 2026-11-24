@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-24. Stan: **K1 i K4 gotowe do uruchomienia**, K2, K3 i K5 w przygotowaniu.
+Wersja: 2026-11-24. Stan: **K1 i K4 zmierzone** (`wyniki-e2.md`), **K2 i K3 gotowe do uruchomienia**, K5 i K6 w przygotowaniu.
 
 ## Pliki
 
@@ -10,7 +10,11 @@ Wersja: 2026-11-24. Stan: **K1 i K4 gotowe do uruchomienia**, K2, K3 i K5 w przy
 | `data/e2/k1.jsonl` | zadania K1 z treścią — **poza repozytorium** (README zbioru nie podaje licencji) |
 | `data/e2/k1_wybor.json` | identyfikatory i SHA-1 wylosowanych pytań — w repozytorium, do weryfikacji odtworzenia |
 | `data/e2/k4.jsonl` | 20 poleceń z 35 regułami weryfikowalnymi |
-| `benchmark/ocena.py` | automatyczna ocena (K1: litera, K4: reguły strict i loose) |
+| `benchmark/e2_zadania_k2.py` | 20 zadań K2; poprawne wyniki liczone w kodzie obok treści |
+| `data/e2/k2.jsonl` | zadania K2 (w repozytorium) |
+| `benchmark/e2_generuj_k3.py` | generator 20 zadań K3: dane syntetyczne i poprawne odpowiedzi liczone kodem |
+| `data/e2/k3.jsonl` | zadania K3 (w repozytorium; odtwarzalne generatorem) |
+| `benchmark/ocena.py` | automatyczna ocena (K1: litera, K2: liczba, K3: pola JSON, K4: reguły strict i loose) |
 | `benchmark/test_ocena.py` | testy oceny: dla każdego zadania K4 odpowiedź poprawna i błędna, 11 przypadków odczytu litery |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
@@ -25,6 +29,29 @@ Zmiana w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`)
 - Odczyt litery: (1) litera na początku odpowiedzi, (2) jawne „odpowiedź: X”, (3) jedyna samodzielna wielka litera A–D w tekście. Tylko wielkie litery (małe „a” to spójnik). „A lub B” = brak odpowiedzi. Nieodczytana = błędna.
 - Dodatkowa metryka `format_ok`: odpowiedź to sama litera (≤3 znaki).
 - **Ograniczenie porównania z leaderboardem LLMzSzŁ:** autorzy oceniali log-prawdopodobieństwo odpowiedzi (LM Evaluation Harness), my — wygenerowaną literę. Wynik porównujemy tylko orientacyjnie.
+
+## K2. Rozumowanie
+
+20 zadań tekstowych z odpowiedzią liczbową: procenty (obniżka i podwyżka, VAT), proporcje, wspólna praca, prędkość średnia i ruch naprzeciw, wiek, geometria, procent składany, mieszaniny, czas, ułamki, ciąg geometryczny, kombinatoryka (uściski dłoni), prawdopodobieństwo, zbiory (włączania–wyłączania) oraz trzy zadania z realiów CCTV (GB nagrań na dobę, ile dób zmieści dysk). Treści napisane ręcznie, **wyniki liczone w kodzie** obok treści (`e2_zadania_k2.py`).
+
+- Model może rozumować; polecenie: ostatnia linia „Odpowiedź: <liczba>”. Odczyt: ostatnie „Odpowiedź: X”, potem `\boxed{X}`, na końcu ostatnia liczba w tekście. Liczby z przecinkiem i spacją tysięcy („11 025,00”) rozpoznawane.
+- Tolerancja 0,01 (K2-15, wynik zaokrąglony do 0,1: tolerancja 0,051). `format_ok`: ostatnia linia to dokładnie „Odpowiedź: <liczba>” (pogrubienie dopuszczalne).
+- K2 jest jedyną kategorią, w której rozumowanie na głos jest wprost dozwolone dla wszystkich konfiguracji, więc porównanie Qwen bez myślenia vs Bielik jest tu uczciwsze niż w K1.
+
+## K3. Praca na danych
+
+20 zadań, każde z **własnym zestawem danych** (osobny seed), żeby błąd na jednym zbiorze nie przenosił się na kolejne zadania. Poprawną odpowiedź liczy generator z tych samych danych; jeśli wylosowane dane nie dają jednoznacznej odpowiedzi (np. remis przy „najwięcej”), losuje ponownie.
+
+| Dane | Zadania |
+|---|---|
+| Inwentarz kamer (CSV, `;`, przecinek dziesiętny) | K3-01–08: liczenie wg producenta, suma poboru PoE w lokalizacji, zduplikowany IP, kamery offline, maksimum poboru, firmware starszy niż wersja (porównanie liczbowe V5.7.10 > V5.7.3), IP spoza podsieci, średnia rozdzielczość |
+| Dziennik zdarzeń rejestratora | K3-09–13: liczba utrat sygnału kanału, kanał z największą liczbą detekcji, łączny czas bez sygnału [min], zdarzenia nocne 22:00–05:59, pierwsza detekcja po zasłonięciu obiektywu |
+| Konfiguracja switcha (składnia Cisco IOS) | K3-14–17: porty w VLAN 20, porty wyłączone, port/VLAN/PoE/stan urządzenia o danym opisie, kamery bez PoE |
+| Łączenie źródeł i inne | K3-18: inwentarz + dziennik (kamera z największą liczbą utrat, przez kanał NVR); K3-19: tablica ARP (konflikt IP, dwa MAC); K3-20: budżet PoE switcha (suma, zapas, czy wystarcza) |
+
+- Odpowiedź: obiekt JSON z podanymi polami. **Ocena wartości**, nie formatu: JSON wyciągany także z bloku ```json lub spośród tekstu (format bada K4). Liczby z tolerancją 0,006 (także zapis z przecinkiem), napisy bez wielkości liter (Gi1/0/3 = GigabitEthernet1/0/3, 5:23 = 05:23), listy jako zbiory (bez duplikatów), bool także jako „tak/nie”.
+- Metryki: **wszystkie pola poprawne** (wynik główny), odsetek poprawnych pól (częściowe), `format_ok` (sam czysty JSON z dokładnie tymi kluczami).
+- Długość promptów 458–1713 znaków. Limit 1900 znaków, bo Q4T potrzebuje 3072 tokenów na myślenie i odpowiedź w `num_ctx 4096`, a Qwen koduje cyfry pojedynczo (dane liczbowe ≈ 2 znaki/token). `e2_jakosc.py` zapisuje `ryzyko_kontekstu`, gdy prompt + limit odpowiedzi przekracza `num_ctx`.
 
 ## K4. Wykonywanie poleceń
 
@@ -46,6 +73,7 @@ Test na atrapie Ollamy (2026-11-24): zapis, wznowienie po błędzie HTTP 500, my
 
 ## Kolejne kroki
 
-1. `python benchmark/test_ocena.py`, potem `python benchmark/e2_przygotuj_k1.py` (sprawdzić rozpoznany format zbioru i przykładowe zadanie).
-2. `python benchmark/e2_jakosc.py --test`, potem pełny przebieg K1 + K4 (szac. 40–70 min, najdłużej Q4T).
-3. K3 (generator danych CCTV), K2 (zadania liczbowe do przejrzenia), K5 (pytania eksperckie Bracie + skrypt ślepej oceny).
+1. ~~Przebieg K1 + K4~~ — zrobione 2026-11-24.
+2. ~~K2 i K3~~ — gotowe 2026-11-24, przebieg `--wznow` tego samego wieczoru.
+3. K5 (wybór pytań przez Bracie + skrypt ślepej oceny), K6 (MT-Bench PL + porównanie parami).
+4. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` dla K5 i K6.

@@ -1,12 +1,12 @@
 {
-  "data_startu": "2026-11-24T19:00:51",
+  "data_startu": "2026-11-24T21:23:36",
   "ollama": "0.40.16",
   "python": "3.13.14",
   "system": "Windows-11-10.0.26200-SP0",
   "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
   "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
   "eksperyment": "E2",
-  "commit_git": "971eba3",
+  "commit_git": "2e0ee38",
   "opis_warunkow": "dom, biurko",
   "opcje_modelu": {
     "temperature": 0,
@@ -56,19 +56,23 @@
     }
   },
   "pliki_zadan_sha1": {
-    "k1.jsonl": "a5fbc151b4a1cb3406313d768fd9d57f1b4cdd72",
+    "k1.jsonl": "5023f50493c842708d4f0585698f35b3ee90e4aa",
+    "k2.jsonl": "316a7c3c75c50150335891a063a2387f4da50adf",
+    "k3.jsonl": "c428991b10c501752ea1a49aeaa2d82f3490cc5d",
     "k4.jsonl": "4883688fbe946dd687ba6b8e07f1f6894d78310a"
   },
-  "liczba_zadan": 70,
+  "liczba_zadan": 110,
   "seed_kolejnosci": 42,
   "zasilanie_start": {
     "limit_w": "[N/A]",
     "limit_domyslny_w": 60.0,
     "limit_max_w": 65.0,
-    "temp_c": 52.0,
+    "temp_c": 48.0,
     "pstate": "P8"
   },
-  "wznowienia": [],
+  "wznowienia": [
+    "2026-11-24T21:23:36"
+  ],
   "udzial_gpu": {
     "Q4": 100.0,
     "Q4T": 100.0,
@@ -77,6 +81,6 @@
     "B8": 100.0
   },
   "bledy": [],
-  "data_konca": "2026-11-24T20:20:05",
-  "czas_przebiegu_s": 4754.9
+  "data_konca": "2026-11-24T22:08:32",
+  "czas_przebiegu_s": 7450.7
 }

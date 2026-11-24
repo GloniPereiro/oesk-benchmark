@@ -72,6 +72,70 @@ LITERY = [
 ]
 
 
+def testy_k2():
+    z = {"ocena": {"typ": "liczba", "poprawna": 11025.0, "tolerancja": 0.01}}
+    przypadki = [  # (odpowiedź, poprawna, format_ok)
+        ("10000 · 1,05² = 11025\nOdpowiedź: 11025", True, True),
+        ("Po roku 10 500 zł, po dwóch 11 025,00 zł.\n\n**Odpowiedź:** 11 025", True, True),  # pogrubienie OK
+        ("Odpowiedź: 11025 zł", True, False),
+        ("Obliczenia...\n\\[\\boxed{11025}\\]", True, False),
+        ("Najpierw 10500, potem 11025.", True, False),
+        ("Odpowiedź: 10500\n...poprawka: Odpowiedź: 11025", True, False),  # liczy się ostatnie
+        ("Odpowiedź: 11000", False, True),
+        ("Nie wiem.", False, False),
+    ]
+    bledy = 0
+    for tekst, poprawna, format_ok in przypadki:
+        w = ocen(z, tekst)
+        if w["poprawna"] != poprawna or w["format_ok"] != format_ok:
+            print(f"BŁĄD K2: {tekst[:60]!r} -> {w}")
+            bledy += 1
+    plik = KATALOG / "k2.jsonl"
+    if plik.exists():
+        for z2 in map(json.loads, plik.read_text(encoding="utf-8").splitlines()):
+            wynik = f"{z2['ocena']['poprawna']:g}".replace(".", ",")
+            if not ocen(z2, f"Rozwiązanie...\nOdpowiedź: {wynik}")["poprawna"]:
+                print(f"BŁĄD K2: {z2['id']} - poprawny wynik {wynik} oceniony jako zły")
+                bledy += 1
+    return bledy
+
+
+def testy_k3():
+    """Ocena pól JSON (K3): przykładowe zadanie z każdym typem pola."""
+    z = {"ocena": {"typ": "json_pola",
+                   "oczekiwane": {"suma_w": 22.4, "port": "Gi1/0/3", "godzina": "05:23",
+                                  "kamery": ["K04", "K08"], "wystarcza": False},
+                   "typy": {"suma_w": "liczba", "port": "napis", "godzina": "napis",
+                            "kamery": "zbior", "wystarcza": "bool"}}}
+    przypadki = [  # (odpowiedź, poprawna, format_ok)
+        ('{"suma_w": 22.4, "port": "Gi1/0/3", "godzina": "05:23", "kamery": ["K04", "K08"], "wystarcza": false}',
+         True, True),
+        ('```json\n{"suma_w": "22,40", "port": "GigabitEthernet1/0/3", "godzina": "5:23", '
+         '"kamery": ["k08", "K04"], "wystarcza": "nie"}\n```', True, False),
+        ('Wynik: {"suma_w": 22.4, "port": "Gi1/0/3", "godzina": "05:23", "kamery": ["K04"], "wystarcza": false}',
+         False, False),
+        ('{"suma_w": 22.5, "port": "Gi1/0/3", "godzina": "05:23", "kamery": ["K04", "K08"], "wystarcza": false}',
+         False, True),
+        ('{"suma_w": 22.4, "port": "Gi1/0/3", "godzina": "05:23", "kamery": ["K04", "K08", "K04"], "wystarcza": false}',
+         False, True),
+        ("Nie potrafię odpowiedzieć.", False, False),
+    ]
+    bledy = 0
+    for tekst, poprawna, format_ok in przypadki:
+        w = ocen(z, tekst)
+        if w["poprawna"] != poprawna or w["format_ok"] != format_ok:
+            print(f"BŁĄD K3: {tekst[:60]!r} -> {w}")
+            bledy += 1
+    # Zadania z generatora: oczekiwana odpowiedź podana jako JSON musi być oceniona jako poprawna
+    plik = KATALOG / "k3.jsonl"
+    if plik.exists():
+        for z3 in map(json.loads, plik.read_text(encoding="utf-8").splitlines()):
+            if not ocen(z3, json.dumps(z3["ocena"]["oczekiwane"], ensure_ascii=False))["poprawna"]:
+                print(f"BŁĄD K3: {z3['id']} - oczekiwana odpowiedź oceniona jako zła")
+                bledy += 1
+    return bledy
+
+
 def main():
     bledy = 0
     zadania = {z["id"]: z for z in map(json.loads, (KATALOG / "k4.jsonl").read_text(encoding="utf-8").splitlines())}
@@ -100,11 +164,13 @@ def main():
     if pusta["poprawna"] or any(pusta["reguly_strict"]) or any(pusta["reguly_loose"]):
         print(f"BŁĄD: pusta odpowiedź spełnia reguły: {pusta}")
         bledy += 1
+    bledy += testy_k2()
+    bledy += testy_k3()
     if ocen({**zadania["K4-01"], "wykluczone": "test"}, "- a")["poprawna"] is not None:
         print("BŁĄD: zadanie wykluczone zostało ocenione")
         bledy += 1
     print(f"Testy oceny: {'OK' if not bledy else f'{bledy} błędów'} "
-          f"({len(PRZYKLADY_K4)} zadań K4 × 2 odpowiedzi, {len(LITERY)} przypadków K1)")
+          f"({len(PRZYKLADY_K4)} zadań K4 × 2 odpowiedzi, {len(LITERY)} przypadków K1, K2: 8, K3: 6 przypadków + zadania z plików)")
     return 1 if bledy else 0
 
 

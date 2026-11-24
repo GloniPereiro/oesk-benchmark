@@ -4,7 +4,9 @@ Automatyczna ocena odpowiedzi w E2 (projekt OESK).
 Każde zadanie ma pole "ocena" z polem "typ":
   - "litera"  (K1): odpowiedź ABCD, porównanie z "poprawna"
   - "reguly"  (K4): lista weryfikowalnych reguł (na wzór IFEval, Zhou i in. 2023)
-  - kolejne typy (K2 "liczba", K3 "json_pola", K5 "ekspercka") dochodzą w następnych etapach
+  - "liczba"   (K2): wynik liczbowy z linii „Odpowiedź: X”, z tolerancją
+  - "json_pola" (K3): wartości pól obiektu JSON (liczby z tolerancją, napisy, zbiory, bool)
+  - kolejne typy (K5 "ekspercka", K6 "pary") dochodzą w następnych etapach
 
 Funkcja główna: ocen(zadanie, tekst) -> dict z wynikiem.
 
@@ -292,7 +294,140 @@ def ocen_reguly(zadanie, tekst):
 
 
 # ---------------------------------------------------------------------------
-OCENIAJACE = {"litera": ocen_litere, "reguly": ocen_reguly}
+# K2: odpowiedź liczbowa
+# ---------------------------------------------------------------------------
+LICZBA = r"-?\d{1,3}(?:[ \u00a0]\d{3})+(?:[.,]\d+)?|-?\d+(?:[.,]\d+)?"
+
+
+def na_liczbe(t: str):
+    """'11 025,00' -> 11025.0; '129.6' -> 129.6. Spacja (także twarda) = separator tysięcy."""
+    t = t.replace("\u00a0", "").replace(" ", "").replace(",", ".")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def wyciagnij_liczbe(tekst: str):
+    """Zwraca (liczba | None, sposob). Pierwszeństwo: ostatnie „Odpowiedź: X” (polecenie),
+    potem \boxed{X}, na końcu ostatnia liczba w tekście."""
+    t = tekst.replace("*", "")
+    wskazania = list(re.finditer(rf"odpowied\w*\W{{0,5}}(?:to\s+|wynosi\s+|jest\s+)?(?:\$|\\\(|\\\[)?\s*({LICZBA})",
+                                 t, re.IGNORECASE))
+    if wskazania:
+        return na_liczbe(wskazania[-1].group(1)), "odpowiedz"
+    ramki = re.findall(rf"\\boxed\{{\s*({LICZBA})", t)
+    if ramki:
+        return na_liczbe(ramki[-1]), "boxed"
+    wszystkie = re.findall(LICZBA, t)
+    if wszystkie:
+        return na_liczbe(wszystkie[-1]), "ostatnia"
+    return None, "brak"
+
+
+def ocen_liczbe(zadanie, tekst):
+    x, sposob = wyciagnij_liczbe(tekst)
+    oczekiwana, tol = zadanie["ocena"]["poprawna"], zadanie["ocena"].get("tolerancja", 0.01)
+    ostatnia = tekst.strip().splitlines()[-1] if tekst.strip() else ""
+    return {
+        "poprawna": x is not None and abs(x - oczekiwana) <= tol,
+        "odczytana": x,
+        "sposob_odczytu": sposob,
+        "format_ok": re.fullmatch(rf"\s*Odpowiedź:\s*({LICZBA})\s*", ostatnia.replace("*", "")) is not None,
+    }
+
+
+# ---------------------------------------------------------------------------
+# K3: pola JSON (praca na danych)
+# ---------------------------------------------------------------------------
+TOLERANCJA_LICZB = 0.006  # dane mają co najwyżej 2 miejsca po przecinku
+
+
+def wyciagnij_json(tekst: str):
+    """Pierwszy obiekt JSON w odpowiedzi: cała odpowiedź, blok ```json albo obiekt wśród tekstu.
+    K3 bada pracę na danych, nie formatowanie (to K4), więc JSON jest wyciągany łagodnie."""
+    try:
+        obj = json.loads(tekst.strip())
+        if isinstance(obj, dict):
+            return obj
+    except (json.JSONDecodeError, ValueError):
+        pass
+    dekoder = json.JSONDecoder()
+    for m in re.finditer(r"\{", tekst):
+        try:
+            obj, _ = dekoder.raw_decode(tekst[m.start():])
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if isinstance(obj, dict):
+            return obj
+    return None
+
+
+def _liczba(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(v.strip().replace(",", ".").replace(" ", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def _napis(v):
+    t = str(v).strip().casefold()
+    t = re.sub(r"^gigabitethernet", "gi", t)  # Gi1/0/3 = GigabitEthernet1/0/3
+    if re.fullmatch(r"\d{1,2}:\d{2}", t):  # 5:23 = 05:23
+        t = t.zfill(5)
+    return t
+
+
+def _bool(v):
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str) and v.strip().casefold() in ("true", "tak", "yes", "prawda"):
+        return True
+    if isinstance(v, str) and v.strip().casefold() in ("false", "nie", "no", "fałsz"):
+        return False
+    return None
+
+
+def pole_ok(oczekiwana, podana, typ):
+    if typ == "liczba":
+        x = _liczba(podana)
+        return x is not None and abs(x - float(oczekiwana)) <= TOLERANCJA_LICZB
+    if typ == "napis":
+        return podana is not None and _napis(podana) == _napis(oczekiwana)
+    if typ == "zbior":
+        return isinstance(podana, list) and {_napis(e) for e in podana} == {_napis(e) for e in oczekiwana} \
+            and len(podana) == len(oczekiwana)
+    if typ == "bool":
+        return _bool(podana) is not None and _bool(podana) == oczekiwana
+    raise ValueError(f"nieznany typ pola: {typ}")
+
+
+def ocen_json_pola(zadanie, tekst):
+    oczekiwane, typy = zadanie["ocena"]["oczekiwane"], zadanie["ocena"]["typy"]
+    obj = wyciagnij_json(tekst)
+    pola = {k: bool(obj is not None and k in obj and pole_ok(v, obj[k], typy[k])) for k, v in oczekiwane.items()}
+    try:
+        czysty = json.loads(tekst.strip())
+        format_ok = isinstance(czysty, dict) and set(czysty) == set(oczekiwane)
+    except (json.JSONDecodeError, ValueError):
+        format_ok = False
+    return {
+        "poprawna": all(pola.values()),
+        "pola": pola,
+        "pola_ok_proc": round(100 * sum(pola.values()) / len(pola), 1),
+        "json_znaleziony": obj is not None,
+        "format_ok": format_ok,
+    }
+
+
+# ---------------------------------------------------------------------------
+OCENIAJACE = {"litera": ocen_litere, "liczba": ocen_liczbe, "reguly": ocen_reguly, "json_pola": ocen_json_pola}
 
 
 def ocen(zadanie: dict, tekst: str) -> dict:

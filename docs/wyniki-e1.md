@@ -2,7 +2,7 @@
 
 Pliki: `results/e1_20261123_201327_*`. 4 konfiguracje × 3 rozmiary × 10 pomiarów = 120. Wszystkie odpowiedzi doszły do 256 tokenów (`done_reason=length`), błędów nie było, GPU w 100%, moc ~40 W (stan ustalony).
 
-**Status: przebieg pilotażowy, nie wynik końcowy.** Został uruchomiony starszą wersją skryptu, bez poprawek W18 i W19 (patrz W20). Przyczyna: poprawiony skrypt został zapisany w `Claude outputs/e1_wydajnosc.py` i nie trafił do `benchmark/`.
+**Status: przebieg pilotażowy, nie wynik końcowy.** Został uruchomiony starszą wersją skryptu, bez poprawek W18 i W19 (patrz W20). Przyczyna: poprawiony skrypt został zapisany w `Claude outputs/e1_wydajnosc.py` i nie trafił do `benchmark/`. **Wynik końcowy: przebieg 2 (na końcu dokumentu).**
 
 ## Wyniki (średnia; generowanie z 95% CI)
 
@@ -67,3 +67,66 @@ Skrypt przetestowany na atrapie Ollamy i `nvidia-smi` (rotacja rund, zapis błę
 6. Nie używać laptopa do innych zadań w trakcie pomiaru.
 
 Inne miejsce niż przebieg 1 oznacza inną temperaturę otoczenia, więc wyników przebiegu 1 i 2 nie porównujemy wprost: przebieg 2 jest pomiarem końcowym, a przebieg 1 tylko ilustracją W20.
+
+---
+
+# Wyniki E1: przebieg 2, skrypt v2 (2026-11-24 08:58–09:37, praca)
+
+Pliki: `results/e1_20261124_085842_*`. 10 rund × 4 konfiguracje × 3 rozmiary = 120 pomiarów. Wszystkie odpowiedzi doszły do 256 tokenów (`length`), 0 błędów, GPU w 100%, każda zmiana modelu wymagała 1 dogrzewania. Moc w trakcie generowania 39,9 ± 0,2 W, zegar pamięci stały 5501 MHz. Rozgrzewka (Q4) trwała 504 s i zakończyła się przy 75°C.
+
+Uwaga do meta: pole `opis_warunkow` zostało z placeholderem `~XX°C`, więc temperatura otoczenia nie została zapisana.
+
+## Wyniki (średnia ze 10 rund; generowanie z 95% CI)
+
+| Konf. | Rozmiar | Tokeny promptu | Prefill [tok/s] | Generowanie [tok/s] | TTFT [ms] | Całkowity [s] | VRAM [MiB] | J/tok | Temp. [°C] |
+|---|---|---|---|---|---|---|---|---|---|
+| Q4 | S | 262 | 1146 | 29,88 ± 0,98 | 297 | 8,9 | 4020 | 1,34 | 74–83 |
+| Q4 | M | 1482 | 1380 | 29,74 ± 1,07 | 1132 | 9,8 | 4020 | 1,35 | 74–83 |
+| Q4 | L | 3353 | 1416 | 29,31 ± 0,91 | 2430 | 11,2 | 4020 | 1,37 | 75–83 |
+| Q8 | S | 262 | 1095 | 23,30 ± 0,73 | 303 | 11,3 | 5772 | 1,71 | 76–82 |
+| Q8 | M | 1483 | 1355 | 23,16 ± 0,77 | 1154 | 12,2 | 5776 | 1,73 | 75–82 |
+| Q8 | L | 3354 | 1378 | 22,94 ± 0,72 | 2498 | 13,7 | 5776 | 1,74 | 75–83 |
+| B4 | S | 237 | 1111 | 28,90 ± 0,89 | 270 | 9,1 | 3418 | 1,38 | 75–82 |
+| B4 | M | 1336 | 1039 | 28,46 ± 0,89 | 1347 | 10,4 | 3418 | 1,41 | 75–82 |
+| B4 | L | 2998 | 1010 | 27,87 ± 0,86 | 3020 | 12,2 | 3418 | 1,44 | 75–83 |
+| B8 | S | 234 | 1124 | 22,27 ± 0,63 | 269 | 11,8 | 5468 | 1,79 | 76–82 |
+| B8 | M | 1333 | 990 | 22,07 ± 0,67 | 1388 | 13,0 | 5468 | 1,81 | 75–82 |
+| B8 | L | 2994 | 962 | 21,66 ± 0,64 | 3171 | 15,0 | 5468 | 1,85 | 76–83 |
+
+Średnia temperatura każdej konfiguracji: 79,6–80,1°C (rozrzut 0,5°C, próg 2°C spełniony). Średnie odpowiadają więc pracy przy ~80°C i są porównywalne między konfiguracjami.
+
+## Porównania sparowane (iloraz w tej samej rundzie, 95% CI z 30 par)
+
+| Porównanie | S | M | L | Łącznie |
+|---|---|---|---|---|
+| Q4 / B4 (generowanie) | 1,034 ± 0,010 | 1,045 ± 0,011 | 1,052 ± 0,006 | **1,043 ± 0,005** |
+| Q8 / B8 | 1,046 ± 0,007 | 1,049 ± 0,007 | 1,059 ± 0,006 | **1,051 ± 0,004** |
+| Q4 / Q8 | 1,283 ± 0,012 | 1,284 ± 0,012 | 1,278 ± 0,009 | **1,282 ± 0,006** |
+| B4 / B8 | 1,298 ± 0,010 | 1,290 ± 0,006 | 1,287 ± 0,006 | **1,291 ± 0,004** |
+
+Układ 2² (średnia geometryczna efektów):
+- **Efekt modelu** (Qwen / Bielik): ×1,047 ± 0,004.
+- **Efekt kwantyzacji** (Q4 / Q8): ×1,286 ± 0,003.
+- **Interakcja**: 0,993 ± 0,006, czyli praktycznie brak. Przewaga Qwena przy Q8 jest o ~0,7 p.p. większa niż przy Q4.
+
+W skali logarytmicznej kwantyzacja waży ~5,5× więcej niż wybór modelu.
+
+## Wnioski
+
+- **W20 potwierdzone:** przewaga Q4 nad B4 spadła z +12% (pilotaż, kolejność blokowa) do **+4,3%** (przeplatanie). Około 2/3 różnicy z przebiegu 1 było efektem temperatury.
+- Przewaga Qwena rośnie z długością kontekstu (S +3,4% → L +5,2%), bo generowanie Bielika spada szybciej (B4: S→L −3,6%, Q4: −1,9%).
+- Prefill: na S bez znaczącej różnicy, na M i L Qwen szybszy o ~33–40% (np. L: 1416 vs 1010 tok/s). TTFT na L: 2,43 s (Q4) vs 3,02 s (B4), mimo że Bielik ma ~11% mniej tokenów (W14).
+- VRAM: Bielik zajmuje mniej (B4 3418 vs Q4 4020 MiB; B8 5468 vs Q8 5776 MiB). Zapas Q8 przy 6 GB: Qwen ~370 MiB, Bielik ~680 MiB.
+- Energia: Q4 1,34–1,37 J/tok, najlepsza ze wszystkich konfiguracji. Przy stałej mocy ~40 W J/tok jest po prostu odwrotnością szybkości generowania.
+- Spadek Q4 → Q8 (×1,28 Qwen, ×1,29 Bielik) jest mniejszy niż w pilotażu (1,35 / 1,30). Przyczyna niepewna: inne miejsce i temperatura, a w pilotażu Q4 był uprzywilejowany termicznie (W20), co zawyżało iloraz Qwena.
+
+## W22. Kryterium równowagi termicznej było za słabe: dryf wspólny dla wszystkich konfiguracji
+
+- Rozgrzewka uznała stan ustalony przy 75°C (trend 0,97°C/120 s). W trakcie pomiaru GPU dalej się nagrzewało: runda 1 ~75°C → runda 10 ~82–83°C (koniec przebiegu 82°C). Tempo ~0,25°C/min, czyli ~0,5°C na 120 s, więc mieściło się w kryterium.
+- Skutek: generowanie spadało w każdej konfiguracji o **1,3–1,4% na rundę** (próg 0,3%), łącznie ~12% między rundą 1 a 10. Korelacja średniej rundy z temperaturą r = −1,0 dla wszystkich czterech konfiguracji. Czułość: −1,7…−1,9% tok/s na °C (Q4 −0,52 tok/s/°C).
+- Mechanizm: moc stała (~40 W, limit), zegar pamięci stały (5501 MHz), a zegar rdzenia spadał (Q4: 540 → 440 MHz). Przy stałym budżecie mocy wyższa temperatura zwiększa prądy upływu, więc na taktowanie zostaje mniej mocy.
+- Dlaczego wynik i tak jest ważny: dzięki przeplataniu z rotacją dryf jest wspólny dla wszystkich konfiguracji (średnie temperatury 79,6–80,1°C), a ilorazy liczone w tej samej rundzie go znoszą. Wąskie CI ilorazów (±0,4–1,2%) przy szerokich CI wartości bezwzględnych (±3%) pokazują to wprost.
+- Szerokie CI wartości bezwzględnych (±0,6–1,1 tok/s, w pilotażu ±0,02–0,4) to głównie dryf, czyli błąd systematyczny ujawniony przez projekt eksperymentu, a nie większy szum.
+- Dla raportu: wartości bezwzględne podawać jako „średnio przy ~80°C, zakres 75–83°C” plus czułość %/°C. Rankingi i ilorazy są wynikiem głównym.
+
+**Decyzja:** przebieg 2 to końcowy wynik E1 dla porównań. Powtórka nie jest potrzebna. Jeśli potrzebne będą lepsze wartości bezwzględne (np. stan w pełni ustalony ~82°C), kolejny przebieg z kryterium: trend ≤1°C w 600 s albo stała rozgrzewka 20 min, oraz z wpisaną temperaturą otoczenia w `--opis`.

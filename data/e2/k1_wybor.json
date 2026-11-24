@@ -1,0 +1,512 @@
+{
+  "zbior": "amu-cai/llmzszl-dataset",
+  "seed": 42,
+  "liczba_kandydatow": 18551,
+  "odrzucone": {
+    "odwołanie do rysunku/tabeli": 262,
+    "nie 4 odpowiedzi": 7,
+    "brak pytania lub poprawnej": 1
+  },
+  "pytania": [
+    {
+      "id": "K1-01",
+      "rid": "llmzszl-test.jsonl:13311",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "209deb0eb08b374fb9241e9bb6f8d051cbfbb98a",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.06"
+    },
+    {
+      "id": "K1-02",
+      "rid": "llmzszl-test.jsonl:1074",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "f3dca97ff8f73cee6cba0bbdb47a7647a5a238cd",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.10"
+    },
+    {
+      "id": "K1-03",
+      "rid": "llmzszl-test.jsonl:18222",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "cf39df5631be788329c1b4ef0fd072064736d5dd",
+      "year": 2014,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.12"
+    },
+    {
+      "id": "K1-04",
+      "rid": "llmzszl-test.jsonl:17305",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "6d898df66871b967e63468dc9ea0527f534f3b80",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.27"
+    },
+    {
+      "id": "K1-05",
+      "rid": "llmzszl-test.jsonl:16663",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "0ad31373ad3a211486239800f42bf1a155b017f2",
+      "year": 2017,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.09"
+    },
+    {
+      "id": "K1-06",
+      "rid": "llmzszl-test.jsonl:14153",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "c38161df5a38cc0e84b6f8f2d963b84dc96dde76",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.10"
+    },
+    {
+      "id": "K1-07",
+      "rid": "llmzszl-test.jsonl:1305",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "b4a75cb4caa4bb93abcd79aeac75def6d9fa85b2",
+      "year": 2019,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.43"
+    },
+    {
+      "id": "K1-08",
+      "rid": "llmzszl-test.jsonl:9380",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "50630cf2bad53c7ada8e06bf0ad49b4af3877c92",
+      "year": 2017,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.17"
+    },
+    {
+      "id": "K1-09",
+      "rid": "llmzszl-test.jsonl:12588",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "f84b7611a900e9717aa5d56dc9180789db2dc329",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.36"
+    },
+    {
+      "id": "K1-10",
+      "rid": "llmzszl-test.jsonl:5711",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "59a90e5732ddaae771b1a3d8036da631ab891001",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.04"
+    },
+    {
+      "id": "K1-11",
+      "rid": "llmzszl-test.jsonl:10941",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "5ac40ce4c98788410ad029f89feadc37b855a3d6",
+      "year": 2017,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.11"
+    },
+    {
+      "id": "K1-12",
+      "rid": "llmzszl-test.jsonl:10883",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "9cbef6c8b194ae463cd038346042cd2b9504d771",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.11"
+    },
+    {
+      "id": "K1-13",
+      "rid": "llmzszl-test.jsonl:1279",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "eef47213d3321f046931f0561bb0ff8805061fed",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.24"
+    },
+    {
+      "id": "K1-14",
+      "rid": "llmzszl-test.jsonl:16528",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "7b235a7cd4693d4b44e2cf55a60034e2e300bf05",
+      "year": 2023,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.09"
+    },
+    {
+      "id": "K1-15",
+      "rid": "llmzszl-test.jsonl:16943",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "80a1c1a682f3ab885ee0ef22bf7b71173e766eec",
+      "year": 2023,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.13"
+    },
+    {
+      "id": "K1-16",
+      "rid": "llmzszl-test.jsonl:8186",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "cda374a274568b7024c12a0ee98f0b96510c29d2",
+      "year": 2019,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.01"
+    },
+    {
+      "id": "K1-17",
+      "rid": "llmzszl-test.jsonl:10786",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "5ce35f80fc57a53ee1a1eb2030af256b4f7fd9b8",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.20"
+    },
+    {
+      "id": "K1-18",
+      "rid": "llmzszl-test.jsonl:9849",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "966263f49b261cd897dfdbb76895f0972c51e37d",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.41"
+    },
+    {
+      "id": "K1-19",
+      "rid": "llmzszl-test.jsonl:15936",
+      "poprawna": "A",
+      "wykluczone": "pytanie o azymut z punktu B do A wymaga mapy, której nie ma w treści",
+      "sha1_pytania": "ce886f7a5cb38b14ce522c0b12e736f3b57b1af4",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.25"
+    },
+    {
+      "id": "K1-20",
+      "rid": "llmzszl-test.jsonl:9368",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "bb3b0ad58d59dd89ba010b1fd2e1693db3fa8c85",
+      "year": 2014,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.17"
+    },
+    {
+      "id": "K1-21",
+      "rid": "llmzszl-test.jsonl:5640",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "b580991b22c4af0330a58b0e897d75ac9b5d03ae",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.04"
+    },
+    {
+      "id": "K1-22",
+      "rid": "llmzszl-test.jsonl:16581",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "ffac338bb2794f3b8a44b042828699d35c877db2",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.09"
+    },
+    {
+      "id": "K1-23",
+      "rid": "llmzszl-test.jsonl:6518",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "e4188cb2127303f108de578e85f4db0b547b55a1",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.19"
+    },
+    {
+      "id": "K1-24",
+      "rid": "llmzszl-test.jsonl:18315",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "47b2745f3c89ad6c0ad57d997c8970a6551b7276",
+      "year": 2013,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.12"
+    },
+    {
+      "id": "K1-25",
+      "rid": "llmzszl-test.jsonl:1019",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "00f7d60d045e1dd0df612e7adb3825c657fc8ee5",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.10"
+    },
+    {
+      "id": "K1-26",
+      "rid": "llmzszl-test.jsonl:14760",
+      "poprawna": "C",
+      "wykluczone": "„przedstawiony symbol graficzny” - brak rysunku symbolu",
+      "sha1_pytania": "a91623f8a391e60eb1b17a8ecafadb3d151656cc",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.14"
+    },
+    {
+      "id": "K1-27",
+      "rid": "llmzszl-test.jsonl:5732",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "8aa28394ac2067cd96d23e6c09f9221287bf1295",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.04"
+    },
+    {
+      "id": "K1-28",
+      "rid": "llmzszl-test.jsonl:3241",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "3fd9ec48bbe78ce5d1b3f9fd98fa92cacd0d6a0d",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.28"
+    },
+    {
+      "id": "K1-29",
+      "rid": "llmzszl-test.jsonl:18306",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "0c08facb79f434641878a9c3b762e8e2ad96d0c3",
+      "year": 2013,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.12"
+    },
+    {
+      "id": "K1-30",
+      "rid": "llmzszl-test.jsonl:14625",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "ebca5fb67a8ddef4f6e62b2606987318986a4e79",
+      "year": 2023,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.05"
+    },
+    {
+      "id": "K1-31",
+      "rid": "llmzszl-test.jsonl:1643",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "b4782ec7e544fe3cf3312160cca292678c140483",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.24"
+    },
+    {
+      "id": "K1-32",
+      "rid": "llmzszl-test.jsonl:3133",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "80c934064f1b1ee93e4025541668c7c586036920",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "S.07"
+    },
+    {
+      "id": "K1-33",
+      "rid": "llmzszl-test.jsonl:13041",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "18cf452fd0cab9e17766f5b4f13953d9997dda19",
+      "year": 2023,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.18"
+    },
+    {
+      "id": "K1-34",
+      "rid": "llmzszl-test.jsonl:12760",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "5967fc9cc2b590e970266bf7c7f87c88ee1b7d38",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.01"
+    },
+    {
+      "id": "K1-35",
+      "rid": "llmzszl-test.jsonl:4463",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "c600f4a263023f848ee3a29a496f403a2a821ec5",
+      "year": 2019,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.04"
+    },
+    {
+      "id": "K1-36",
+      "rid": "llmzszl-test.jsonl:1288",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "c4e90ed15093031b66a9f3e1b237a1e993f572d3",
+      "year": 2020,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.23"
+    },
+    {
+      "id": "K1-37",
+      "rid": "llmzszl-test.jsonl:384",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "4a6d32ba79bdcd05d3e5a98c68aa3d4186e7ed9c",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.09"
+    },
+    {
+      "id": "K1-38",
+      "rid": "llmzszl-test.jsonl:3355",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "e9344698107c6ae3e69a64a61b4e843f1bb834f6",
+      "year": 2019,
+      "type": "Egzaminy Zawodowe",
+      "name": "S.09"
+    },
+    {
+      "id": "K1-39",
+      "rid": "llmzszl-test.jsonl:179",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "6618984acb93e1384ff8f92f69eb745ca779cf50",
+      "year": 2019,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.03"
+    },
+    {
+      "id": "K1-40",
+      "rid": "llmzszl-test.jsonl:11287",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "0d387f73a40e47c52c28380dd3b58891a7331829",
+      "year": 2021,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.30"
+    },
+    {
+      "id": "K1-41",
+      "rid": "llmzszl-test.jsonl:6827",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "6848613b0a73a3ae7b229db26c0cbb187e053bc2",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "ST.02"
+    },
+    {
+      "id": "K1-42",
+      "rid": "llmzszl-test.jsonl:9107",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "39ed876ae9e6c3d0e6ea6c5bf2f139f022dcf987",
+      "year": 2017,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.31"
+    },
+    {
+      "id": "K1-43",
+      "rid": "llmzszl-test.jsonl:13715",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "abf9872527fcf8be359ae9d773e0d53462c9a69c",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.44"
+    },
+    {
+      "id": "K1-44",
+      "rid": "llmzszl-test.jsonl:4420",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "06821804bb057e9bbd00996ad86e4c88ef878504",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "M.04"
+    },
+    {
+      "id": "K1-45",
+      "rid": "llmzszl-test.jsonl:12346",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "e53812fdcecb4f33301a579fd6cb1ca614965713",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.14"
+    },
+    {
+      "id": "K1-46",
+      "rid": "llmzszl-test.jsonl:9578",
+      "poprawna": "A",
+      "wykluczone": null,
+      "sha1_pytania": "1f6b92a66f97d39a0aa14539485284df748c9222",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "MG.12"
+    },
+    {
+      "id": "K1-47",
+      "rid": "llmzszl-test.jsonl:18778",
+      "poprawna": "B",
+      "wykluczone": null,
+      "sha1_pytania": "2a80407095865788b98029cd0e4dac03aef08a9c",
+      "year": 2021,
+      "type": "Egzaminy Ósmoklasisty",
+      "name": "Matematyka"
+    },
+    {
+      "id": "K1-48",
+      "rid": "llmzszl-test.jsonl:3918",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "f5b916b9cef2983e688ac05373a23002e7a572f1",
+      "year": 2022,
+      "type": "Egzaminy Zawodowe",
+      "name": "RL.11"
+    },
+    {
+      "id": "K1-49",
+      "rid": "llmzszl-test.jsonl:15736",
+      "poprawna": "C",
+      "wykluczone": null,
+      "sha1_pytania": "68fd2b350be68fe0f022770e9df97bed429f661a",
+      "year": 2018,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.25"
+    },
+    {
+      "id": "K1-50",
+      "rid": "llmzszl-test.jsonl:12071",
+      "poprawna": "D",
+      "wykluczone": null,
+      "sha1_pytania": "1b5a5afc253d83eb63a9134ad4f90d3b903b5c01",
+      "year": 2017,
+      "type": "Egzaminy Zawodowe",
+      "name": "R.03"
+    }
+  ]
+}

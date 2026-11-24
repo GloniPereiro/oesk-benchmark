@@ -1,0 +1,768 @@
+{
+  "data_startu": "2026-11-24T08:58:42",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
+  "eksperyment": "E1",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "top_k": 40,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "repeat_penalty": 1.1,
+    "repeat_last_n": 64,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_predict": 256
+  },
+  "rozmiary_wpisy": {
+    "S": 3,
+    "M": 30,
+    "L": 70
+  },
+  "seed_tresci": 2026,
+  "rundy": 10,
+  "opis_warunkow": "praca, biurko, otoczenie ~XX°C",
+  "rozgrzewka": {
+    "min_s": 180,
+    "max_s": 900,
+    "kryterium": "trend temp. ≤1°C w 120 s (średnie 20 s) oraz 3 kolejne zapytania w ±5% tok/s"
+  },
+  "konfiguracje": {
+    "Q4": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": false
+    },
+    "B4": {
+      "model": "bielik-4.5b-v3:q4_K_M",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q4_K_M",
+      "think": null
+    },
+    "Q8": {
+      "model": "qwen3.5:4b-q8_0",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q8_0",
+      "think": false
+    },
+    "B8": {
+      "model": "SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q8_0",
+      "think": null
+    }
+  },
+  "kolejnosc_rund": {
+    "1": [
+      "Q4",
+      "B4",
+      "Q8",
+      "B8"
+    ],
+    "2": [
+      "B4",
+      "Q8",
+      "B8",
+      "Q4"
+    ],
+    "3": [
+      "Q8",
+      "B8",
+      "Q4",
+      "B4"
+    ],
+    "4": [
+      "B8",
+      "Q4",
+      "B4",
+      "Q8"
+    ],
+    "5": [
+      "Q4",
+      "B4",
+      "Q8",
+      "B8"
+    ],
+    "6": [
+      "B4",
+      "Q8",
+      "B8",
+      "Q4"
+    ],
+    "7": [
+      "Q8",
+      "B8",
+      "Q4",
+      "B4"
+    ],
+    "8": [
+      "B8",
+      "Q4",
+      "B4",
+      "Q8"
+    ],
+    "9": [
+      "Q4",
+      "B4",
+      "Q8",
+      "B8"
+    ],
+    "10": [
+      "B4",
+      "Q8",
+      "B8",
+      "Q4"
+    ]
+  },
+  "bledy": [],
+  "zasilanie_start": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 47.0,
+    "pstate": "P8"
+  },
+  "przebieg_rozgrzewki": {
+    "konfiguracja": "Q4",
+    "stan_ustalony": true,
+    "zapytania": [
+      {
+        "t_s": 7.5,
+        "generowanie_tps": 65.25,
+        "moc_w": 57.67,
+        "temp_c": 57.0,
+        "zegar_mhz": 1263.0,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 12.2,
+        "generowanie_tps": 64.93,
+        "moc_w": 59.9,
+        "temp_c": 59.0,
+        "zegar_mhz": 1244.74,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 16.8,
+        "generowanie_tps": 64.83,
+        "moc_w": 59.49,
+        "temp_c": 61.0,
+        "zegar_mhz": 1243.21,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 21.5,
+        "generowanie_tps": 64.55,
+        "moc_w": 59.71,
+        "temp_c": 62.0,
+        "zegar_mhz": 1222.0,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 26.2,
+        "generowanie_tps": 64.31,
+        "moc_w": 59.77,
+        "temp_c": 63.0,
+        "zegar_mhz": 1231.16,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 30.9,
+        "generowanie_tps": 64.47,
+        "moc_w": 59.78,
+        "temp_c": 64.0,
+        "zegar_mhz": 1177.74,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 35.6,
+        "generowanie_tps": 64.38,
+        "moc_w": 59.75,
+        "temp_c": 65.0,
+        "zegar_mhz": 1257.84,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 40.3,
+        "generowanie_tps": 64.12,
+        "moc_w": 59.7,
+        "temp_c": 67.0,
+        "zegar_mhz": 1201.58,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 45.0,
+        "generowanie_tps": 64.18,
+        "moc_w": 59.82,
+        "temp_c": 68.0,
+        "zegar_mhz": 1198.21,
+        "zegar_pamieci_mhz": 6001.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 52.5,
+        "generowanie_tps": 37.69,
+        "moc_w": 40.66,
+        "temp_c": 68.0,
+        "zegar_mhz": 645.61,
+        "zegar_pamieci_mhz": 5576.76,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 60.6,
+        "generowanie_tps": 36.11,
+        "moc_w": 39.94,
+        "temp_c": 66.0,
+        "zegar_mhz": 563.29,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 68.7,
+        "generowanie_tps": 35.94,
+        "moc_w": 39.89,
+        "temp_c": 66.0,
+        "zegar_mhz": 537.43,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 76.8,
+        "generowanie_tps": 35.8,
+        "moc_w": 39.87,
+        "temp_c": 66.0,
+        "zegar_mhz": 542.06,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 85.0,
+        "generowanie_tps": 35.64,
+        "moc_w": 39.94,
+        "temp_c": 67.0,
+        "zegar_mhz": 534.97,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 93.2,
+        "generowanie_tps": 35.41,
+        "moc_w": 39.92,
+        "temp_c": 67.0,
+        "zegar_mhz": 545.11,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 101.5,
+        "generowanie_tps": 35.25,
+        "moc_w": 39.91,
+        "temp_c": 68.0,
+        "zegar_mhz": 504.14,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 109.8,
+        "generowanie_tps": 35.18,
+        "moc_w": 39.99,
+        "temp_c": 68.0,
+        "zegar_mhz": 528.94,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 118.1,
+        "generowanie_tps": 34.91,
+        "moc_w": 39.92,
+        "temp_c": 69.0,
+        "zegar_mhz": 512.61,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 126.5,
+        "generowanie_tps": 34.77,
+        "moc_w": 39.86,
+        "temp_c": 69.0,
+        "zegar_mhz": 518.31,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 134.9,
+        "generowanie_tps": 34.61,
+        "moc_w": 39.92,
+        "temp_c": 69.0,
+        "zegar_mhz": 541.81,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 143.4,
+        "generowanie_tps": 34.58,
+        "moc_w": 39.99,
+        "temp_c": 70.0,
+        "zegar_mhz": 518.0,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 10.07,
+        "blad": null
+      },
+      {
+        "t_s": 151.8,
+        "generowanie_tps": 34.43,
+        "moc_w": 40.01,
+        "temp_c": 70.0,
+        "zegar_mhz": 527.51,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 7.51,
+        "blad": null
+      },
+      {
+        "t_s": 160.3,
+        "generowanie_tps": 34.25,
+        "moc_w": 40.06,
+        "temp_c": 70.0,
+        "zegar_mhz": 524.97,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 5.68,
+        "blad": null
+      },
+      {
+        "t_s": 168.9,
+        "generowanie_tps": 34.17,
+        "moc_w": 39.91,
+        "temp_c": 70.0,
+        "zegar_mhz": 515.3,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.15,
+        "blad": null
+      },
+      {
+        "t_s": 177.4,
+        "generowanie_tps": 34.12,
+        "moc_w": 40.23,
+        "temp_c": 71.0,
+        "zegar_mhz": 513.42,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.03,
+        "blad": null
+      },
+      {
+        "t_s": 185.9,
+        "generowanie_tps": 33.99,
+        "moc_w": 39.98,
+        "temp_c": 71.0,
+        "zegar_mhz": 527.46,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.52,
+        "blad": null
+      },
+      {
+        "t_s": 194.5,
+        "generowanie_tps": 34.0,
+        "moc_w": 39.34,
+        "temp_c": 71.0,
+        "zegar_mhz": 512.14,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.66,
+        "blad": null
+      },
+      {
+        "t_s": 203.1,
+        "generowanie_tps": 33.82,
+        "moc_w": 39.79,
+        "temp_c": 71.0,
+        "zegar_mhz": 494.73,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.61,
+        "blad": null
+      },
+      {
+        "t_s": 211.7,
+        "generowanie_tps": 33.82,
+        "moc_w": 39.59,
+        "temp_c": 71.0,
+        "zegar_mhz": 506.11,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 4.4,
+        "blad": null
+      },
+      {
+        "t_s": 220.4,
+        "generowanie_tps": 33.66,
+        "moc_w": 40.3,
+        "temp_c": 71.0,
+        "zegar_mhz": 523.34,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 3.92,
+        "blad": null
+      },
+      {
+        "t_s": 229.0,
+        "generowanie_tps": 33.65,
+        "moc_w": 40.12,
+        "temp_c": 71.0,
+        "zegar_mhz": 510.57,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 3.44,
+        "blad": null
+      },
+      {
+        "t_s": 237.7,
+        "generowanie_tps": 33.62,
+        "moc_w": 39.84,
+        "temp_c": 72.0,
+        "zegar_mhz": 515.82,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 3.1,
+        "blad": null
+      },
+      {
+        "t_s": 246.4,
+        "generowanie_tps": 33.47,
+        "moc_w": 39.94,
+        "temp_c": 72.0,
+        "zegar_mhz": 488.95,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 3.03,
+        "blad": null
+      },
+      {
+        "t_s": 255.1,
+        "generowanie_tps": 33.41,
+        "moc_w": 40.17,
+        "temp_c": 72.0,
+        "zegar_mhz": 500.21,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.96,
+        "blad": null
+      },
+      {
+        "t_s": 263.9,
+        "generowanie_tps": 33.35,
+        "moc_w": 39.73,
+        "temp_c": 72.0,
+        "zegar_mhz": 505.68,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.9,
+        "blad": null
+      },
+      {
+        "t_s": 272.6,
+        "generowanie_tps": 33.28,
+        "moc_w": 40.08,
+        "temp_c": 73.0,
+        "zegar_mhz": 503.18,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.55,
+        "blad": null
+      },
+      {
+        "t_s": 281.4,
+        "generowanie_tps": 33.29,
+        "moc_w": 39.88,
+        "temp_c": 72.0,
+        "zegar_mhz": 514.71,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.17,
+        "blad": null
+      },
+      {
+        "t_s": 290.2,
+        "generowanie_tps": 33.28,
+        "moc_w": 40.06,
+        "temp_c": 73.0,
+        "zegar_mhz": 507.97,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.13,
+        "blad": null
+      },
+      {
+        "t_s": 299.0,
+        "generowanie_tps": 33.08,
+        "moc_w": 39.85,
+        "temp_c": 73.0,
+        "zegar_mhz": 485.26,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.44,
+        "blad": null
+      },
+      {
+        "t_s": 307.8,
+        "generowanie_tps": 33.0,
+        "moc_w": 39.99,
+        "temp_c": 73.0,
+        "zegar_mhz": 495.44,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.69,
+        "blad": null
+      },
+      {
+        "t_s": 316.6,
+        "generowanie_tps": 32.87,
+        "moc_w": 40.1,
+        "temp_c": 73.0,
+        "zegar_mhz": 482.42,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.52,
+        "blad": null
+      },
+      {
+        "t_s": 325.5,
+        "generowanie_tps": 32.82,
+        "moc_w": 39.66,
+        "temp_c": 73.0,
+        "zegar_mhz": 492.87,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.13,
+        "blad": null
+      },
+      {
+        "t_s": 334.3,
+        "generowanie_tps": 32.91,
+        "moc_w": 40.14,
+        "temp_c": 74.0,
+        "zegar_mhz": 493.74,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.06,
+        "blad": null
+      },
+      {
+        "t_s": 343.2,
+        "generowanie_tps": 32.74,
+        "moc_w": 40.03,
+        "temp_c": 74.0,
+        "zegar_mhz": 493.92,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.08,
+        "blad": null
+      },
+      {
+        "t_s": 352.1,
+        "generowanie_tps": 32.7,
+        "moc_w": 39.79,
+        "temp_c": 74.0,
+        "zegar_mhz": 477.58,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.18,
+        "blad": null
+      },
+      {
+        "t_s": 361.0,
+        "generowanie_tps": 32.62,
+        "moc_w": 39.93,
+        "temp_c": 74.0,
+        "zegar_mhz": 482.62,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.3,
+        "blad": null
+      },
+      {
+        "t_s": 369.9,
+        "generowanie_tps": 32.55,
+        "moc_w": 39.9,
+        "temp_c": 74.0,
+        "zegar_mhz": 506.38,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.2,
+        "blad": null
+      },
+      {
+        "t_s": 378.8,
+        "generowanie_tps": 32.5,
+        "moc_w": 39.88,
+        "temp_c": 74.0,
+        "zegar_mhz": 501.23,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.07,
+        "blad": null
+      },
+      {
+        "t_s": 387.8,
+        "generowanie_tps": 32.45,
+        "moc_w": 39.92,
+        "temp_c": 74.0,
+        "zegar_mhz": 486.0,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.98,
+        "blad": null
+      },
+      {
+        "t_s": 396.8,
+        "generowanie_tps": 32.46,
+        "moc_w": 40.04,
+        "temp_c": 74.0,
+        "zegar_mhz": 489.56,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.98,
+        "blad": null
+      },
+      {
+        "t_s": 405.8,
+        "generowanie_tps": 32.31,
+        "moc_w": 39.95,
+        "temp_c": 75.0,
+        "zegar_mhz": 465.59,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.96,
+        "blad": null
+      },
+      {
+        "t_s": 414.8,
+        "generowanie_tps": 32.27,
+        "moc_w": 40.22,
+        "temp_c": 75.0,
+        "zegar_mhz": 453.74,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.79,
+        "blad": null
+      },
+      {
+        "t_s": 423.6,
+        "generowanie_tps": 33.18,
+        "moc_w": 40.26,
+        "temp_c": 75.0,
+        "zegar_mhz": 518.74,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.62,
+        "blad": null
+      },
+      {
+        "t_s": 432.6,
+        "generowanie_tps": 32.25,
+        "moc_w": 39.24,
+        "temp_c": 75.0,
+        "zegar_mhz": 500.97,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.44,
+        "blad": null
+      },
+      {
+        "t_s": 441.6,
+        "generowanie_tps": 32.73,
+        "moc_w": 39.34,
+        "temp_c": 75.0,
+        "zegar_mhz": 541.23,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.52,
+        "blad": null
+      },
+      {
+        "t_s": 450.5,
+        "generowanie_tps": 32.74,
+        "moc_w": 39.83,
+        "temp_c": 75.0,
+        "zegar_mhz": 518.77,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.75,
+        "blad": null
+      },
+      {
+        "t_s": 459.5,
+        "generowanie_tps": 32.73,
+        "moc_w": 40.01,
+        "temp_c": 75.0,
+        "zegar_mhz": 513.51,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.83,
+        "blad": null
+      },
+      {
+        "t_s": 468.4,
+        "generowanie_tps": 32.91,
+        "moc_w": 39.57,
+        "temp_c": 75.0,
+        "zegar_mhz": 524.92,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.77,
+        "blad": null
+      },
+      {
+        "t_s": 477.4,
+        "generowanie_tps": 32.74,
+        "moc_w": 39.92,
+        "temp_c": 75.0,
+        "zegar_mhz": 504.63,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.58,
+        "blad": null
+      },
+      {
+        "t_s": 486.5,
+        "generowanie_tps": 32.07,
+        "moc_w": 39.92,
+        "temp_c": 75.0,
+        "zegar_mhz": 500.62,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.29,
+        "blad": null
+      },
+      {
+        "t_s": 495.4,
+        "generowanie_tps": 32.69,
+        "moc_w": 39.74,
+        "temp_c": 75.0,
+        "zegar_mhz": 551.92,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.03,
+        "blad": null
+      },
+      {
+        "t_s": 504.4,
+        "generowanie_tps": 33.38,
+        "moc_w": 39.24,
+        "temp_c": 75.0,
+        "zegar_mhz": 588.87,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 0.97,
+        "blad": null
+      }
+    ],
+    "moc_ustalona_w": 39.63333333333333,
+    "temp_rownowagi_c": 75.0
+  },
+  "zasilanie_koniec": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 82.0,
+    "pstate": "P3"
+  },
+  "data_konca": "2026-11-24T09:36:53"
+}

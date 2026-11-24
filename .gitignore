@@ -7,3 +7,8 @@ models/*.gguf
 
 # Wyniki testowych przebiegów (pełne wyniki są wersjonowane)
 results/*_test_*
+
+# Zbiór LLMzSzŁ (pobierany przez e2_przygotuj_k1.py; README zbioru nie podaje licencji,
+# więc treści pytań nie redystrybuujemy - w repozytorium jest tylko data/e2/k1_wybor.json)
+data/llmzszl/
+data/e2/k1.jsonl

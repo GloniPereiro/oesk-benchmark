@@ -222,6 +222,10 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
     Wysyła zapytanie w trybie strumieniowym.
     na_token(czas_perf_counter) - opcjonalna funkcja wywoływana dla każdego fragmentu odpowiedzi.
     Zwraca (statystyki_serwera, tekst, (t_start, t_pierwszy_token, t_koniec)).
+    Przy trybie myślenia (think=True) statystyki_serwera zawierają dodatkowo:
+      "_myslenie" - tekst myślenia, "_fragmenty_myslenia" - liczba fragmentów strumienia
+      (Ollama wysyła ~1 token na fragment, więc to przybliżona liczba tokenów myślenia;
+      eval_count obejmuje myślenie i odpowiedź razem).
     """
     payload = {"model": konf["model"], "prompt": prompt, "stream": True,
                "options": opcje, "keep_alive": "15m"}
@@ -231,6 +235,7 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
     t_start = time.perf_counter()
     t_pierwszy = None
     tekst = []
+    myslenie = []
     koniec = {}
 
     def blad(komunikat):
@@ -254,6 +259,8 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
                     if na_token:
                         na_token(teraz)
                     tekst.append(fragment.get("response", ""))
+                    if fragment.get("thinking"):
+                        myslenie.append(fragment["thinking"])
                 if fragment.get("done"):
                     koniec = fragment
     except requests.RequestException as e:
@@ -261,6 +268,9 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
     t_koniec = time.perf_counter()
     if t_pierwszy is None:
         t_pierwszy = t_koniec
+    if myslenie:
+        koniec["_myslenie"] = "".join(myslenie)
+        koniec["_fragmenty_myslenia"] = len(myslenie)
     return koniec, "".join(tekst), (t_start, t_pierwszy, t_koniec)
 
 

@@ -2,7 +2,7 @@
 
 Projekt OESK: Qwen 3.5 4B vs Bielik v3 4.5B w Ollamie, laptop z RTX 3060 6 GB.
 
-Wersja planu: 2026-11-23
+Wersja planu: 2026-11-24. **Zakres zamrożony** (sekcja 7): nowe pomysły trafiają do „Perspektyw rozwoju” (sekcja 8), nie do projektu.
 
 ## 1. Pytanie badawcze
 
@@ -41,36 +41,41 @@ Benchmark składa się z dwóch rodzajów testów, bo wydajność i jakość wym
 
 ### E1. Wydajność (syntetyczne obciążenie)
 
-Cel: czyste, powtarzalne liczby dotyczące szybkości i zasobów.
+Cel: czyste, powtarzalne liczby dotyczące szybkości i zasobów. **Zrobione** (przebieg 2, 2026-11-24, `wyniki-e1.md`).
 
 | Element | Ustalenie |
 |---|---|
-| Obciążenie | prompty o kontrolowanej długości: ~128, ~1024, ~3072 tokenów; generowanie ok. 256 tokenów |
-| Powtórzenia | rozgrzewka (odrzucana) + 10 pomiarów na wariant |
+| Obciążenie | prompty o kontrolowanej długości: ~250, ~1400, ~3200 tokenów (S/M/L); generowanie 256 tokenów |
+| Powtórzenia | rozgrzewka do równowagi termicznej + 10 rund przeplatanych z rotacją kolejności konfiguracji |
 | Unikanie cache | każdy prompt z unikalnym prefiksem (W4 z testu wstępnego) |
 | Metryki | prefill [tok/s], generowanie [tok/s], czas do pierwszego tokenu [ms], całkowity czas [s], VRAM [MiB], pobór mocy GPU [W], **energia na token [J/tok]** |
-| Źródło danych | pola odpowiedzi API (`prompt_eval_count`, `prompt_eval_duration`, `eval_count`, `eval_duration`, `load_duration`), `nvidia-smi` próbkowane w tle co 200–500 ms |
-| Statystyka | średnia, odchylenie standardowe, mediana, przedział ufności 95% |
+| Źródło danych | pola odpowiedzi API (`prompt_eval_count`, `prompt_eval_duration`, `eval_count`, `eval_duration`, `load_duration`), `nvidia-smi` próbkowane w tle co 200 ms |
+| Statystyka | średnia, 95% CI (t-Studenta), ilorazy sparowane w rundach, efekty układu 2², dryf na rundę |
 
 ### E2. Jakość (zestaw zadań po polsku)
 
-Cel: czy model robi to, o co go proszono, i czy robi to poprawnie. Większość ocen jest automatyczna, żeby wynik był obiektywny i powtarzalny.
+Cel: czy model robi to, o co go proszono, i czy robi to poprawnie, oraz jak się z nim rozmawia. Większość ocen jest automatyczna, żeby wynik był obiektywny i powtarzalny. Szczegóły: `e2-jakosc.md`.
 
-| Kategoria | Liczba zadań | Na czym polega | Ocena |
-|---|---|---|---|
-| K1. Wiedza ogólna | 50 | pytania testowe ABCD z polskich egzaminów państwowych, podzbiór benchmarku **LLMzSzŁ** (losowany ze stałym seedem) | automatyczna (zgodność litery) |
-| K2. Rozumowanie | 20 | zadania tekstowe z odpowiedzią liczbową | automatyczna (zgodność liczby) |
-| K3. **Praca na danych** | 20 | model dostaje dane (tabela CSV z inwentarzem kamer, log zdarzeń NVR, fragment konfiguracji sieci) i ma wyciągnąć informacje, policzyć, znaleźć anomalię, zwrócić JSON | automatyczna (porównanie pól JSON) |
-| K4. Wykonywanie poleceń | 20 | polecenia z weryfikowalnymi ograniczeniami (dokładnie N punktów, limit słów, format JSON, zakazane słowa) | automatyczna (reguły w skrypcie) |
-| K5. CCTV i sieci (dziedzinowe) | 15 | pytania otwarte z dziedziny monitoringu i sieci lokalnych, jednoznacznie sformułowane (W11) | **ślepa ocena ekspercka** 0–3 wg rubryki, bez wiedzy, który model odpowiadał |
+| Kategoria | Liczba zadań | Na czym polega | Ocena | Stan |
+|---|---|---|---|---|
+| K1. Wiedza (egzaminy CKE) | 50 | pytania ABCD z **LLMzSzŁ** (losowane ze stałym seedem). W praktyce wiedza zawodowa: 49/50 pytań z egzaminów zawodowych, bo stanowią one 97% zbioru | automatyczna (zgodność litery) | ✅ gotowe |
+| K2. Rozumowanie | 20 | zadania tekstowe z odpowiedzią liczbową | automatyczna (zgodność liczby) | |
+| K3. **Praca na danych** | 20 | model dostaje dane (CSV z inwentarzem kamer, log zdarzeń NVR, fragment konfiguracji sieci) i ma wyciągnąć informacje, policzyć, znaleźć anomalię, zwrócić JSON. Dane i poprawne odpowiedzi z generatora | automatyczna (porównanie pól JSON) | |
+| K4. Wykonywanie poleceń | 20 | polecenia z 35 regułami weryfikowalnymi (wzór IFEval) | automatyczna (strict i loose) | ✅ gotowe |
+| K5. CCTV i sieci (dziedzinowe) | 15 | pytania otwarte, jednoznacznie sformułowane (W11); wybór z 26 kandydatów (`data/e2/k5_kandydaci.md`) | **ślepa ocena ekspercka** 0–3 wg rubryki | ⏳ kandydaci do wyboru |
+| K6. Rozmowa | 16 | rozmowy dwuturowe z MT-Bench PL (`lightblue/mt_bench_polish`, Apache 2.0), kategorie „czatowe”: pisanie, odgrywanie ról, humanistyka, rozumowanie | **ślepe porównanie parami** (odsetek wygranych, remisy), opcjonalnie dodatkowi oceniający | |
 
-Łącznie ok. 125 zadań × 5 konfiguracji, czyli ok. 625 odpowiedzi. Szacowany czas: 1–2 h, z czego najdłużej potrwa Q4T.
+Dodatkowa metryka dla wszystkich odpowiedzi otwartych (K4, K5, K6): **liczba błędów językowych na 100 słów** (LanguageTool, reguły dla polskiego, uruchamiany lokalnie).
+
+Łącznie ok. 141 zadań × 5 konfiguracji, czyli ok. 700 odpowiedzi.
 
 Uwagi:
 - Przy `temperature 0` i stałym seedzie odpowiedzi są (prawie) deterministyczne. Dlatego w E2 zamiast powtórzeń stosujemy **więcej zadań**.
-- Q4T: limit `num_predict` (np. 2048), bo przy temperaturze 0 tryb myślenia może wpaść w pętlę. Ucięte odpowiedzi są zliczane jako osobna metryka.
-- Metryki E2: odsetek poprawnych odpowiedzi w kategorii i ogółem, liczba tokenów odpowiedzi, czas odpowiedzi, a dla Q4T dodatkowo tokeny myślenia.
-- Do sprawdzenia: licencja zbioru LLMzSzŁ (Hugging Face: `amu-cai/llmzszl-dataset`).
+- Q4T: `num_predict 3072` (myślenie + odpowiedź mieszczą się w `num_ctx 4096`). Pierwsze odpowiedzi: ~2260 tokenów myślenia, 55–90 s na zadanie, część uciętych limitem. Ucięte odpowiedzi są oceniane normalnie i zliczane jako osobna metryka.
+- Metryki E2: odsetek poprawnych odpowiedzi w kategorii z 95% CI Wilsona, liczba tokenów odpowiedzi, czas odpowiedzi, a dla Q4T dodatkowo tokeny myślenia. Porównania par konfiguracji: test McNemara na tych samych zadaniach.
+- Licencja LLMzSzŁ: README zbioru jej nie podaje, więc w repozytorium są tylko identyfikatory wylosowanych pytań (`k1_wybor.json`), a treść pobiera skrypt.
+- K1 a leaderboard LLMzSzŁ: autorzy oceniali log-prawdopodobieństwo, my generowaną literę. Porównanie tylko orientacyjne.
+- K6 a leaderboard Polish MT-Bench (SpeakLeash, sędzia GPT-4): inna metoda oceny (człowiek, porównanie parami), więc też tylko orientacyjnie.
 
 ### E3. Zimny, ciepły i gorący start
 
@@ -82,20 +87,21 @@ Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile 
 
 ### E5. Boost vs stan ustalony
 
-GPU laptopa utrzymuje ~60 W tylko przez ~30 s, potem ~40 W (W17). E5 zaczyna od ostygniętego GPU (≤50°C), prowadzi 300 s ciągłej generacji i rejestruje szereg czasowy z rozdzielczością 1 s: tok/s, moc, temperaturę i taktowanie. Wynik: wydajność w fazie boost, w stanie ustalonym, procentowy spadek i moment spadku. Skrypt: `benchmark/e5_boost_vs_ustalony.py`.
+GPU laptopa utrzymuje ~60 W tylko przez ~30 s, potem ~40 W (W17). E5 zaczyna od ostygniętego GPU (≤50°C), prowadzi 300 s ciągłej generacji i rejestruje szereg czasowy z rozdzielczością 1 s: tok/s, moc, temperaturę i taktowanie. Wynik: wydajność w fazie boost, w stanie ustalonym, procentowy spadek i moment spadku. Skrypt: `benchmark/e5_boost_vs_ustalony.py`. Jest przebieg z 2026-11-23 (`e5_20261123_192938_pierwszy_*`).
 
 E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygnięciu GPU do ≤50°C (W18).
 
-**Konsekwencja dla E1:** pomiary w równowadze termicznej (trend temp. ≤1°C w 120 s, liczony ze średnich 20 s, oraz ±5% tok/s; min. 180 s, maks. 900 s rozgrzewki), konfiguracje przeplatane w 10 rundach z rotacją kolejności (W18, W20–W21 w `wyniki-e1.md`).
+**Konsekwencja dla E1:** pomiary w równowadze termicznej, konfiguracje przeplatane w 10 rundach z rotacją kolejności (W18, W20–W22 w `wyniki-e1.md`).
 
 ## 5. Analiza i prezentacja
 
 - Tabele zbiorcze dla każdej konfiguracji i metryki.
-- Wykresy: generowanie tok/s, VRAM, J/tok, trafność w kategoriach.
+- Wykresy: generowanie tok/s, VRAM, J/tok, trafność w kategoriach, odsetek wygranych w K6.
 - **Wykres kompromisu**: jakość (oś Y) względem szybkości (oś X) dla 5 konfiguracji.
-- Analiza układu 2²: efekt modelu, efekt kwantyzacji, interakcja.
+- Analiza układu 2²: efekt modelu, efekt kwantyzacji, interakcja (wydajność i jakość).
 - Porównanie z teoretycznym limitem przepustowości pamięci (model typu roofline).
-- Kontrola wiarygodności: wynik K1 porównany z publicznym leaderboardem LLMzSzŁ (jeśli są tam te modele).
+- Kontrola wiarygodności: K1 vs leaderboard LLMzSzŁ, K6 vs Polish MT-Bench (orientacyjnie).
+- Rekomendacja dla zastosowań: która konfiguracja do czego (asystent wiedzy, przetwarzanie danych, chatbot).
 
 ## 6. Etapy
 
@@ -104,10 +110,30 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 | 0 | Środowisko, modele, kwantyzacja, test wstępny | ✅ zrobione |
 | 1 | Plan i projekt benchmarku (ten dokument) | ✅ zrobione |
 | 2 | Struktura repozytorium i środowisko Python (venv) | ✅ zrobione |
-| 3 | Skrypty E1 (wydajność, stan ustalony) i E5 (boost vs stan ustalony), monitor GPU, pierwsze wyniki | ⏳ w toku: skrypt E1 v2 gotowy (W21), przebieg 1 = pilotaż (W20), przebieg końcowy 2026-11-24 |
-| 4 | Zestaw zadań E2 (K1–K5) | |
-| 5 | Skrypt E2 i automatyczna ocena | |
-| 6 | Ślepa ocena ekspercka K5 | |
-| 7 | Eksperymenty E3 i E4 | |
-| 8 | Analiza statystyczna i wykresy | |
-| 9 | Raport końcowy, README z instrukcją odtworzenia, publikacja repozytorium (portfolio) | |
+| 3 | E1 (wydajność) i E5 (boost vs stan ustalony), monitor GPU | ✅ E1 końcowy: przebieg 2 (W22); E5: jeden przebieg |
+| 4 | E2: skrypt, ocena automatyczna, K1 i K4 | ⏳ skrypt gotowy, przebieg K1 + K4 2026-11-24 |
+| 5 | E2: K2 (zadania liczbowe) i K3 (generator danych) | |
+| 6 | E2: K5 (wybór 15 pytań przez Bracie) i narzędzie ślepej oceny | ⏳ 26 kandydatów do przejrzenia |
+| 7 | E2: K6 (MT-Bench PL, porównanie parami) i LanguageTool | |
+| 8 | Pełny przebieg E2 (K2, K3, K5, K6 dopisane do przebiegu `--wznow`), oceny ludzkie K5 i K6 | |
+| 9 | Eksperymenty E3 i E4 | |
+| 10 | Analiza statystyczna i wykresy | |
+| 11 | Raport końcowy, README z instrukcją odtworzenia, publikacja repozytorium (portfolio) | |
+
+## 7. Zakres (zamrożony 2026-11-24)
+
+Projekt obejmuje dokładnie: E1–E5 i K1–K6 opisane wyżej, analizę i raport. Nowe eksperymenty, kategorie, modele i poprawki metodyki, które nie są konieczne do poprawności istniejących wyników, **nie wchodzą do projektu**, tylko do sekcji 8. Poprawka jest konieczna, gdy bez niej wynik byłby błędny (np. W13, W20), a nie gdy byłby tylko lepszy.
+
+## 8. Perspektywy rozwoju
+
+Pomysły na rozwinięcie projektu (np. w pracę magisterską), poza obecnym zakresem:
+
+- **Q4T z większym budżetem myślenia** (`num_ctx 8192`, ~7000 tokenów): trafność w zależności od budżetu myślenia; czy myślenie pomaga, czy tylko brakuje mu miejsca.
+- **K1 losowany warstwowo** (egzaminy zawodowe vs matura, gimnazjum, ósma klasa), żeby mierzyć też wiedzę ogólną szkolną.
+- **Ocena K6 przez sędziego LLM** (jak w Polish MT-Bench), dla porównania z leaderboardem i zgodności z oceną ludzką.
+- **Wielu oceniających i zgodność ocen** (kappa Cohena) w K5 i K6.
+- **Więcej modeli** w tej samej klasie rozmiaru (np. Gemma 3 4B, PLLuM, Llama 3.2 3B) i inne kwantyzacje (Q5_K_M, Q6_K).
+- **Inny sprzęt**: drugie GPU, desktop bez limitu mocy laptopa, tryb tylko CPU; czy wnioski nie są specyficzne dla jednego laptopa.
+- **E1 w stanie w pełni ustalonym** (rozgrzewka ~20 min lub trend ≤1°C w 600 s) i z zapisem temperatury otoczenia.
+- **Dłuższy kontekst i RAG** (np. odpowiedzi na podstawie dokumentacji kamer).
+- **Praca magisterska**: przegląd literatury (benchmarki LLM, kwantyzacja, ewaluacja po polsku), testy statystyczne (model mieszany dla wydajności), publikacja polskiego zestawu zadań dziedzinowych CCTV/sieci jako wkład własny.

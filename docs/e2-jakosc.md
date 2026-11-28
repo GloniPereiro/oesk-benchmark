@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), K5 w przygotowaniu (wybór 15 pytań przez Bracie).
+Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5: zestaw 15 pytań gotowy do przebiegu** (`k5-pytania.md`).
 
 ## Pliki
 
@@ -20,6 +20,7 @@ Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone
 | `data/e2/k6.jsonl`, `data/e2/k6_wybor.json` | zadania K6 z treścią (Apache 2.0, w repozytorium) i identyfikatory MT-Bench z SHA-1 |
 | `benchmark/e2_k6_porownanie.py` | K6: `przygotuj` (strona HTML do ślepej oceny + klucz), `wyniki` (odsetek wygranych, test znaków, zgodność i kappa Cohena oceniających), `podzbior` (porównania do walidacji sędziego) |
 | `benchmark/e2_sedzia.py` | K6: sędzia LLM (Gemini API) na danych ze strony porównań, obie kolejności A/B, wznawianie (W24) |
+| `benchmark/e2_zadania_k5.py` | K5: 15 pytań z wzorcami i rubrykami 0–3 (jedno źródło) → `data/e2/k5.jsonl` i `docs/k5-pytania.md` |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
 Zmiany w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian. Dla K6 doszła osobna funkcja `zapytanie_czat_strumien` (`/api/chat` z historią rozmowy); `zapytanie_strumien` bez zmian.
@@ -63,6 +64,14 @@ Wzór: IFEval (Zhou i in. 2023), reguły sprawdzane programem, bez oceny przez c
 
 - Zakazane i wymagane słowa sprawdzane **rdzeniem** (np. `kamer` → kamera, kamery, kamerze), bo polski się odmienia.
 - Metryki: **strict** (wynik główny: wszystkie reguły zadania spełnione dokładnie), **loose** (po usunięciu formatowania Markdown: bloki ```, `**`, nagłówki `#`, punkty `*`/`•` → `-`, `1)` → `1.`), **reguły strict** (odsetek spełnionych pojedynczych reguł). Różnica strict − loose pokazuje, ile błędów to tylko nawyki formatowania.
+
+## K5. Pytania dziedzinowe CCTV i sieci
+
+- Zestaw: `docs/k5-pytania.md` (generowany przez `e2_zadania_k5.py`, wersja 2026-11-28). 15 pytań otwartych: 7 z listy 26 kandydatów (`data/e2/k5_kandydaci.md`) i 8 napisanych przez Bracie, w tym 6 wprost z jego pracy (zgłoszenia, naprawy, rozbudowa systemu). Obszary: obliczenia i projekt 2, obraz i nagrywanie 4, diagnostyka 4, sieć i bezpieczeństwo 4, prawo 1.
+- Kryterium wyboru: problemy najczęstsze w praktyce **i znane oceniającemu z własnej pracy**. Ocena ślepa 0–3 wymaga, żeby ekspert rozpoznał poprawną odpowiedź, dlatego odpadły tematy spoza jego doświadczenia (np. restart kamery PoE w nocy, odbicie IR od kopuły, WDR a BLC), choć były na liście kandydatów.
+- Każde pytanie: jednoznaczny kontekst CCTV w treści (W11), jedno polecenie na końcu, wzorzec obejmujący wszystkie poprawne odpowiedzi i rubryka 0–3 z konkretnymi elementami. Zasady wspólne (błąd merytoryczny −1 poziom, elementy wykluczone treścią bez punktów, liczy się treść, nie długość) są zapisane w polu `ocena` każdego zadania, więc wchodzą do SHA-1 zadania.
+- Poprawki przed zamrożeniem (2026-11-28): kontekst „kamery IP CCTV” wprost w pytaniach o uplink, strumienie, NTP, VLAN i zdalny dostęp; w pytaniu o uplink dopisane „Jeśli nie, co zaproponujesz?”, bo rubryka nagradza rozwiązanie; w wzorcu uplinku: rezygnacja ze strumienia pomocniczego nie wystarcza (192 Mb/s).
+- Prompt = samo pytanie, bez dodatkowych poleceń (jak w K6). Te same `OPCJE_BAZOWE` i limity tokenów co w K1–K4.
 
 ## K6. Rozmowa (MT-Bench PL)
 
@@ -132,6 +141,6 @@ Test K6 na atrapie Ollamy (2026-11-25): rozmowy dwuturowe (historia bez myśleni
 1. ~~Przebieg K1 + K4~~ — zrobione 2026-11-24.
 2. ~~K2 i K3~~ — gotowe 2026-11-24, przebieg `--wznow` tego samego wieczoru.
 3. ~~K6 (MT-Bench PL + porównanie parami)~~ — zrobione 2026-11-28: sędzia LLM (96 wywołań), ręczna walidacja 16 porównań, wyniki w `wyniki-e2.md`.
-4. K5: wybór 15 z 26 kandydatów przez Bracie (pytania najczęstsze w praktyce) + ślepa ocena 0–3.
+4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`). Do zrobienia: przebieg (punkt 5) i ślepa ocena 0–3 (narzędzie oceny do przygotowania).
 5. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` (bez `--kategorie`, żeby meta zachowała skróty wszystkich plików zadań).
 6. LanguageTool (błędy na 100 słów w K4, K5, K6).

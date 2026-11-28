@@ -1,0 +1,88 @@
+oceniajacy,para,x,y,zakres,podkategoria,n,wygrane_x,remisy,wygrane_y,odsetek_x_proc,rozstrzygniete_x_proc,ci95_dol,ci95_gora,p_test_znakow
+Karol,Q4:B4,Q4,B4,tura1,wszystkie,5,2,0,3,40.0,40.0,11.8,76.9,1.0
+Karol,Q4:B4,Q4,B4,tura1,humanistyka,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:B4,Q4,B4,tura1,pisanie,2,0,0,2,0.0,0.0,0.0,65.8,0.5
+Karol,Q4:B4,Q4,B4,tura1,rozumowanie,2,1,0,1,50.0,50.0,9.5,90.5,1.0
+Karol,Q4:B4,Q4,B4,tura2,wszystkie,5,0,2,3,20.0,0.0,0.0,56.2,0.25
+Karol,Q4:B4,Q4,B4,tura2,humanistyka,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q4:B4,Q4,B4,tura2,pisanie,2,0,1,1,25.0,0.0,0.0,79.3,1.0
+Karol,Q4:B4,Q4,B4,tura2,rozumowanie,2,0,1,1,25.0,0.0,0.0,79.3,1.0
+Karol,Q4:B4,Q4,B4,rozmowa,wszystkie,5,1,1,3,30.0,25.0,4.6,69.9,0.625
+Karol,Q4:B4,Q4,B4,rozmowa,humanistyka,1,0,1,0,50.0,,,,
+Karol,Q4:B4,Q4,B4,rozmowa,pisanie,2,0,0,2,0.0,0.0,0.0,65.8,0.5
+Karol,Q4:B4,Q4,B4,rozmowa,rozumowanie,2,1,0,1,50.0,50.0,9.5,90.5,1.0
+Karol,Q8:B8,Q8,B8,tura1,wszystkie,6,3,0,3,50.0,50.0,18.8,81.2,1.0
+Karol,Q8:B8,Q8,B8,tura1,humanistyka,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q8:B8,Q8,B8,tura1,odgrywanie ról,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q8:B8,Q8,B8,tura1,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q8:B8,Q8,B8,tura1,rozumowanie,3,1,0,2,33.3,33.3,6.1,79.2,1.0
+Karol,Q8:B8,Q8,B8,tura2,wszystkie,6,2,1,3,41.7,40.0,11.8,76.9,1.0
+Karol,Q8:B8,Q8,B8,tura2,humanistyka,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q8:B8,Q8,B8,tura2,odgrywanie ról,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q8:B8,Q8,B8,tura2,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q8:B8,Q8,B8,tura2,rozumowanie,3,1,1,1,50.0,50.0,9.5,90.5,1.0
+Karol,Q8:B8,Q8,B8,rozmowa,wszystkie,6,2,2,2,50.0,50.0,15.0,85.0,1.0
+Karol,Q8:B8,Q8,B8,rozmowa,humanistyka,1,0,1,0,50.0,,,,
+Karol,Q8:B8,Q8,B8,rozmowa,odgrywanie ról,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q8:B8,Q8,B8,rozmowa,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q8:B8,Q8,B8,rozmowa,rozumowanie,3,1,1,1,50.0,50.0,9.5,90.5,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura1,wszystkie,5,4,0,1,80.0,80.0,37.6,96.4,0.375
+Karol,Q4:Q4T,Q4,Q4T,tura1,humanistyka,2,2,0,0,100.0,100.0,34.2,100.0,0.5
+Karol,Q4:Q4T,Q4,Q4T,tura1,odgrywanie ról,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura1,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura1,rozumowanie,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura2,wszystkie,5,4,0,1,80.0,80.0,37.6,96.4,0.375
+Karol,Q4:Q4T,Q4,Q4T,tura2,humanistyka,2,2,0,0,100.0,100.0,34.2,100.0,0.5
+Karol,Q4:Q4T,Q4,Q4T,tura2,odgrywanie ról,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura2,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,tura2,rozumowanie,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+Karol,Q4:Q4T,Q4,Q4T,rozmowa,wszystkie,5,4,0,1,80.0,80.0,37.6,96.4,0.375
+Karol,Q4:Q4T,Q4,Q4T,rozmowa,humanistyka,2,2,0,0,100.0,100.0,34.2,100.0,0.5
+Karol,Q4:Q4T,Q4,Q4T,rozmowa,odgrywanie ról,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,rozmowa,pisanie,1,1,0,0,100.0,100.0,20.7,100.0,1.0
+Karol,Q4:Q4T,Q4,Q4T,rozmowa,rozumowanie,1,0,0,1,0.0,0.0,0.0,79.3,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura1,wszystkie,16,3,5,8,34.4,27.3,9.7,56.6,0.2266
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura1,humanistyka,4,0,1,3,12.5,0.0,0.0,56.2,0.25
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura1,odgrywanie ról,4,1,2,1,50.0,50.0,9.5,90.5,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura1,pisanie,4,2,0,2,50.0,50.0,15.0,85.0,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura1,rozumowanie,4,0,2,2,25.0,0.0,0.0,65.8,0.5
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura2,wszystkie,16,6,8,2,62.5,75.0,40.9,92.9,0.2891
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura2,humanistyka,4,0,3,1,37.5,0.0,0.0,79.3,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura2,odgrywanie ról,4,3,1,0,87.5,100.0,43.8,100.0,0.25
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura2,pisanie,4,2,1,1,62.5,66.7,20.8,93.9,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,tura2,rozumowanie,4,1,3,0,62.5,100.0,20.7,100.0,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,rozmowa,wszystkie,16,5,5,6,46.9,45.5,21.3,72.0,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,rozmowa,humanistyka,4,0,1,3,12.5,0.0,0.0,56.2,0.25
+gemini-4-hydrogen,Q4:B4,Q4,B4,rozmowa,odgrywanie ról,4,3,1,0,87.5,100.0,43.8,100.0,0.25
+gemini-4-hydrogen,Q4:B4,Q4,B4,rozmowa,pisanie,4,1,2,1,50.0,50.0,9.5,90.5,1.0
+gemini-4-hydrogen,Q4:B4,Q4,B4,rozmowa,rozumowanie,4,1,1,2,37.5,33.3,6.1,79.2,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura1,wszystkie,16,5,3,8,40.6,38.5,17.7,64.5,0.5811
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura1,humanistyka,4,1,0,3,25.0,25.0,4.6,69.9,0.625
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura1,odgrywanie ról,4,2,1,1,62.5,66.7,20.8,93.9,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura1,pisanie,4,1,2,1,50.0,50.0,9.5,90.5,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura1,rozumowanie,4,1,0,3,25.0,25.0,4.6,69.9,0.625
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura2,wszystkie,16,6,6,4,56.2,60.0,31.3,83.2,0.7539
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura2,humanistyka,4,1,3,0,62.5,100.0,20.7,100.0,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura2,odgrywanie ról,4,2,1,1,62.5,66.7,20.8,93.9,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura2,pisanie,4,3,1,0,87.5,100.0,43.8,100.0,0.25
+gemini-4-hydrogen,Q8:B8,Q8,B8,tura2,rozumowanie,4,0,1,3,12.5,0.0,0.0,56.2,0.25
+gemini-4-hydrogen,Q8:B8,Q8,B8,rozmowa,wszystkie,16,5,5,6,46.9,45.5,21.3,72.0,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,rozmowa,humanistyka,4,1,1,2,37.5,33.3,6.1,79.2,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,rozmowa,odgrywanie ról,4,1,3,0,62.5,100.0,20.7,100.0,1.0
+gemini-4-hydrogen,Q8:B8,Q8,B8,rozmowa,pisanie,4,3,0,1,75.0,75.0,30.1,95.4,0.625
+gemini-4-hydrogen,Q8:B8,Q8,B8,rozmowa,rozumowanie,4,0,1,3,12.5,0.0,0.0,56.2,0.25
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura1,wszystkie,16,7,1,8,46.9,46.7,24.8,69.9,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura1,humanistyka,4,1,0,3,25.0,25.0,4.6,69.9,0.625
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura1,odgrywanie ról,4,2,0,2,50.0,50.0,15.0,85.0,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura1,pisanie,4,3,1,0,87.5,100.0,43.8,100.0,0.25
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura1,rozumowanie,4,1,0,3,25.0,25.0,4.6,69.9,0.625
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura2,wszystkie,16,9,0,7,56.2,56.2,33.2,76.9,0.8036
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura2,humanistyka,4,2,0,2,50.0,50.0,15.0,85.0,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura2,odgrywanie ról,4,2,0,2,50.0,50.0,15.0,85.0,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura2,pisanie,4,4,0,0,100.0,100.0,51.0,100.0,0.125
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,tura2,rozumowanie,4,1,0,3,25.0,25.0,4.6,69.9,0.625
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,rozmowa,wszystkie,16,6,5,5,53.1,54.5,28.0,78.7,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,rozmowa,humanistyka,4,1,1,2,37.5,33.3,6.1,79.2,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,rozmowa,odgrywanie ról,4,1,2,1,50.0,50.0,9.5,90.5,1.0
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,rozmowa,pisanie,4,4,0,0,100.0,100.0,51.0,100.0,0.125
+gemini-4-hydrogen,Q4:Q4T,Q4,Q4T,rozmowa,rozumowanie,4,0,2,2,25.0,0.0,0.0,65.8,0.5

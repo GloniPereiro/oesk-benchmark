@@ -1,0 +1,129 @@
+oceniajacy,porownanie,para,zadanie,podkategoria,tura,A,B,werdykt,zwyciezca,sekundy,komentarz
+Karol,P01,Q8:B8,K6-13,rozumowanie,1,Q8,B8,B,B8,1278.0,Oba modele w drugiej turze słabo sobie poradziły. Lepsza jest odpowiedź A bo jest bliżej wzorcowej odpowiedzi. W odpowiedzi B jest błąd w podsumowaniu ponieważ po wyprzedzeniu ostatniej jesteś na jej miejscu a nie na jej miejscu minus jeden. Inne błędy pomijam.
+Karol,P01,Q8:B8,K6-13,rozumowanie,2,Q8,B8,A,Q8,1278.0,Oba modele w drugiej turze słabo sobie poradziły. Lepsza jest odpowiedź A bo jest bliżej wzorcowej odpowiedzi. W odpowiedzi B jest błąd w podsumowaniu ponieważ po wyprzedzeniu ostatniej jesteś na jej miejscu a nie na jej miejscu minus jeden. Inne błędy pomijam.
+Karol,P02,Q8:B8,K6-06,odgrywanie ról,1,Q8,B8,B,B8,211.3,
+Karol,P02,Q8:B8,K6-06,odgrywanie ról,2,Q8,B8,B,B8,211.3,
+Karol,P03,Q4:B4,K6-14,rozumowanie,1,B4,Q4,A,B4,290.4,
+Karol,P03,Q4:B4,K6-14,rozumowanie,2,B4,Q4,A,B4,290.4,
+Karol,P04,Q4:B4,K6-10,humanistyka,1,Q4,B4,A,Q4,517.7,
+Karol,P04,Q4:B4,K6-10,humanistyka,2,Q4,B4,B,B4,517.7,
+Karol,P05,Q4:Q4T,K6-02,pisanie,1,Q4,Q4T,A,Q4,232.6,
+Karol,P05,Q4:Q4T,K6-02,pisanie,2,Q4,Q4T,A,Q4,232.6,
+Karol,P06,Q8:B8,K6-11,humanistyka,1,Q8,B8,A,Q8,424.5,
+Karol,P06,Q8:B8,K6-11,humanistyka,2,Q8,B8,B,B8,424.5,
+Karol,P08,Q4:B4,K6-01,pisanie,1,Q4,B4,B,B4,94.9,
+Karol,P08,Q4:B4,K6-01,pisanie,2,Q4,B4,remis,remis,94.9,
+Karol,P09,Q4:B4,K6-16,rozumowanie,1,Q4,B4,A,Q4,299.9,
+Karol,P09,Q4:B4,K6-16,rozumowanie,2,Q4,B4,remis,remis,299.9,
+Karol,P10,Q8:B8,K6-14,rozumowanie,1,B8,Q8,A,B8,47.0,
+Karol,P10,Q8:B8,K6-14,rozumowanie,2,B8,Q8,A,B8,47.0,
+Karol,P16,Q8:B8,K6-02,pisanie,1,Q8,B8,A,Q8,105.8,
+Karol,P16,Q8:B8,K6-02,pisanie,2,Q8,B8,A,Q8,105.8,
+Karol,P18,Q4:Q4T,K6-10,humanistyka,1,Q4T,Q4,B,Q4,69.3,
+Karol,P18,Q4:Q4T,K6-10,humanistyka,2,Q4T,Q4,B,Q4,69.3,
+Karol,P27,Q8:B8,K6-16,rozumowanie,1,Q8,B8,A,Q8,231.3,
+Karol,P27,Q8:B8,K6-16,rozumowanie,2,Q8,B8,remis,remis,231.3,
+Karol,P32,Q4:Q4T,K6-16,rozumowanie,1,Q4T,Q4,A,Q4T,51.5,
+Karol,P32,Q4:Q4T,K6-16,rozumowanie,2,Q4T,Q4,A,Q4T,51.5,
+Karol,P34,Q4:Q4T,K6-11,humanistyka,1,Q4,Q4T,A,Q4,51.5,
+Karol,P34,Q4:Q4T,K6-11,humanistyka,2,Q4,Q4T,A,Q4,51.5,
+Karol,P36,Q4:B4,K6-03,pisanie,1,Q4,B4,B,B4,129.8,
+Karol,P36,Q4:B4,K6-03,pisanie,2,Q4,B4,B,B4,129.8,
+Karol,P39,Q4:Q4T,K6-05,odgrywanie ról,1,Q4T,Q4,B,Q4,98.0,
+Karol,P39,Q4:Q4T,K6-05,odgrywanie ról,2,Q4T,Q4,B,Q4,98.0,
+gemini-4-hydrogen,P01,Q8:B8,K6-13,rozumowanie,1,Q8,B8,B,B8,80.3,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P01,Q8:B8,K6-13,rozumowanie,2,Q8,B8,remis,remis,80.3,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P02,Q8:B8,K6-06,odgrywanie ról,1,Q8,B8,A,Q8,174.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P02,Q8:B8,K6-06,odgrywanie ról,2,Q8,B8,B,B8,174.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P03,Q4:B4,K6-14,rozumowanie,1,B4,Q4,A,B4,66.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P03,Q4:B4,K6-14,rozumowanie,2,B4,Q4,remis,remis,66.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P04,Q4:B4,K6-10,humanistyka,1,Q4,B4,B,B4,80.7,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P04,Q4:B4,K6-10,humanistyka,2,Q4,B4,remis,remis,80.7,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P05,Q4:Q4T,K6-02,pisanie,1,Q4,Q4T,A,Q4,57.0,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P05,Q4:Q4T,K6-02,pisanie,2,Q4,Q4T,A,Q4,57.0,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P06,Q8:B8,K6-11,humanistyka,1,Q8,B8,A,Q8,28.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=A"
+gemini-4-hydrogen,P06,Q8:B8,K6-11,humanistyka,2,Q8,B8,remis,remis,28.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=A"
+gemini-4-hydrogen,P07,Q4:B4,K6-02,pisanie,1,B4,Q4,A,B4,20.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P07,Q4:B4,K6-02,pisanie,2,B4,Q4,B,Q4,20.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P08,Q4:B4,K6-01,pisanie,1,Q4,B4,B,B4,55.6,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P08,Q4:B4,K6-01,pisanie,2,Q4,B4,remis,remis,55.6,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P09,Q4:B4,K6-16,rozumowanie,1,Q4,B4,remis,remis,85.5,"sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P09,Q4:B4,K6-16,rozumowanie,2,Q4,B4,remis,remis,85.5,"sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P10,Q8:B8,K6-14,rozumowanie,1,B8,Q8,A,B8,8.3,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P10,Q8:B8,K6-14,rozumowanie,2,B8,Q8,A,B8,8.3,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P11,Q8:B8,K6-04,pisanie,1,B8,Q8,remis,remis,41.5,"sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P11,Q8:B8,K6-04,pisanie,2,B8,Q8,B,Q8,41.5,"sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P12,Q4:B4,K6-11,humanistyka,1,B4,Q4,remis,remis,27.6,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P12,Q4:B4,K6-11,humanistyka,2,B4,Q4,remis,remis,27.6,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P13,Q4:Q4T,K6-07,odgrywanie ról,1,Q4T,Q4,A,Q4T,16.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P13,Q4:Q4T,K6-07,odgrywanie ról,2,Q4T,Q4,B,Q4,16.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P14,Q8:B8,K6-10,humanistyka,1,B8,Q8,A,B8,25.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P14,Q8:B8,K6-10,humanistyka,2,B8,Q8,remis,remis,25.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P15,Q8:B8,K6-01,pisanie,1,Q8,B8,B,B8,35.4,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B"
+gemini-4-hydrogen,P15,Q8:B8,K6-01,pisanie,2,Q8,B8,remis,remis,35.4,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B"
+gemini-4-hydrogen,P16,Q8:B8,K6-02,pisanie,1,Q8,B8,remis,remis,28.4,"sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P16,Q8:B8,K6-02,pisanie,2,Q8,B8,A,Q8,28.4,"sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P17,Q4:Q4T,K6-15,rozumowanie,1,Q4,Q4T,B,Q4T,8.4,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P17,Q4:Q4T,K6-15,rozumowanie,2,Q4,Q4T,B,Q4T,8.4,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P18,Q4:Q4T,K6-10,humanistyka,1,Q4T,Q4,A,Q4T,12.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P18,Q4:Q4T,K6-10,humanistyka,2,Q4T,Q4,B,Q4,12.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P19,Q4:Q4T,K6-12,humanistyka,1,Q4,Q4T,B,Q4T,20.7,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P19,Q4:Q4T,K6-12,humanistyka,2,Q4,Q4T,B,Q4T,20.7,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P20,Q8:B8,K6-15,rozumowanie,1,B8,Q8,A,B8,26.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P20,Q8:B8,K6-15,rozumowanie,2,B8,Q8,A,B8,26.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P21,Q4:B4,K6-07,odgrywanie ról,1,B4,Q4,A,B4,24.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P21,Q4:B4,K6-07,odgrywanie ról,2,B4,Q4,B,Q4,24.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P22,Q8:B8,K6-07,odgrywanie ról,1,B8,Q8,remis,remis,39.0,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=remis"
+gemini-4-hydrogen,P22,Q8:B8,K6-07,odgrywanie ról,2,B8,Q8,remis,remis,39.0,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=remis"
+gemini-4-hydrogen,P23,Q4:Q4T,K6-14,rozumowanie,1,Q4,Q4T,A,Q4,15.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P23,Q4:Q4T,K6-14,rozumowanie,2,Q4,Q4T,B,Q4T,15.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P24,Q4:Q4T,K6-01,pisanie,1,Q4T,Q4,remis,remis,37.0,"sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P24,Q4:Q4T,K6-01,pisanie,2,Q4T,Q4,B,Q4,37.0,"sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P25,Q4:B4,K6-12,humanistyka,1,B4,Q4,A,B4,33.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P25,Q4:B4,K6-12,humanistyka,2,B4,Q4,A,B4,33.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P26,Q8:B8,K6-05,odgrywanie ról,1,Q8,B8,A,Q8,20.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P26,Q8:B8,K6-05,odgrywanie ról,2,Q8,B8,A,Q8,20.6,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P27,Q8:B8,K6-16,rozumowanie,1,Q8,B8,A,Q8,31.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P27,Q8:B8,K6-16,rozumowanie,2,Q8,B8,B,B8,31.9,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P28,Q4:B4,K6-09,humanistyka,1,Q4,B4,B,B4,35.2,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B"
+gemini-4-hydrogen,P28,Q4:B4,K6-09,humanistyka,2,Q4,B4,remis,remis,35.2,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B"
+gemini-4-hydrogen,P29,Q4:Q4T,K6-06,odgrywanie ról,1,Q4T,Q4,B,Q4,24.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P29,Q4:Q4T,K6-06,odgrywanie ról,2,Q4T,Q4,A,Q4T,24.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P30,Q4:B4,K6-04,pisanie,1,Q4,B4,A,Q4,15.8,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P30,Q4:B4,K6-04,pisanie,2,Q4,B4,A,Q4,15.8,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P31,Q8:B8,K6-12,humanistyka,1,B8,Q8,A,B8,47.2,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P31,Q8:B8,K6-12,humanistyka,2,B8,Q8,remis,remis,47.2,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P32,Q4:Q4T,K6-16,rozumowanie,1,Q4T,Q4,A,Q4T,10.2,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P32,Q4:Q4T,K6-16,rozumowanie,2,Q4T,Q4,A,Q4T,10.2,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P33,Q4:Q4T,K6-13,rozumowanie,1,Q4,Q4T,B,Q4T,12.5,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P33,Q4:Q4T,K6-13,rozumowanie,2,Q4,Q4T,A,Q4,12.5,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P34,Q4:Q4T,K6-11,humanistyka,1,Q4,Q4T,A,Q4,15.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P34,Q4:Q4T,K6-11,humanistyka,2,Q4,Q4T,A,Q4,15.4,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P35,Q4:B4,K6-15,rozumowanie,1,Q4,B4,remis,remis,23.0,"sędzia LLM; tura1: AB=remis, BA=remis; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P35,Q4:B4,K6-15,rozumowanie,2,Q4,B4,A,Q4,23.0,"sędzia LLM; tura1: AB=remis, BA=remis; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P36,Q4:B4,K6-03,pisanie,1,Q4,B4,A,Q4,27.0,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P36,Q4:B4,K6-03,pisanie,2,Q4,B4,B,B4,27.0,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P37,Q4:B4,K6-05,odgrywanie ról,1,B4,Q4,remis,remis,24.2,"sędzia LLM; tura1: AB=remis, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P37,Q4:B4,K6-05,odgrywanie ról,2,B4,Q4,B,Q4,24.2,"sędzia LLM; tura1: AB=remis, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P38,Q4:B4,K6-13,rozumowanie,1,Q4,B4,B,B4,20.0,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P38,Q4:B4,K6-13,rozumowanie,2,Q4,B4,remis,remis,20.0,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis"
+gemini-4-hydrogen,P39,Q4:Q4T,K6-05,odgrywanie ról,1,Q4T,Q4,B,Q4,6.9,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P39,Q4:Q4T,K6-05,odgrywanie ról,2,Q4T,Q4,B,Q4,6.9,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P40,Q8:B8,K6-08,odgrywanie ról,1,B8,Q8,A,B8,28.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P40,Q8:B8,K6-08,odgrywanie ról,2,B8,Q8,B,Q8,28.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P41,Q4:Q4T,K6-08,odgrywanie ról,1,Q4T,Q4,A,Q4T,26.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P41,Q4:Q4T,K6-08,odgrywanie ról,2,Q4T,Q4,A,Q4T,26.5,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P42,Q4:Q4T,K6-09,humanistyka,1,Q4,Q4T,B,Q4T,30.3,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P42,Q4:Q4T,K6-09,humanistyka,2,Q4,Q4T,B,Q4T,30.3,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P43,Q8:B8,K6-03,pisanie,1,B8,Q8,B,Q8,21.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P43,Q8:B8,K6-03,pisanie,2,B8,Q8,B,Q8,21.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P44,Q4:Q4T,K6-04,pisanie,1,Q4T,Q4,B,Q4,8.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P44,Q4:Q4T,K6-04,pisanie,2,Q4T,Q4,B,Q4,8.8,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P45,Q4:B4,K6-06,odgrywanie ról,1,B4,Q4,remis,remis,28.9,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P45,Q4:B4,K6-06,odgrywanie ról,2,B4,Q4,B,Q4,28.9,"sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=B"
+gemini-4-hydrogen,P46,Q8:B8,K6-09,humanistyka,1,Q8,B8,B,B8,19.5,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P46,Q8:B8,K6-09,humanistyka,2,Q8,B8,A,Q8,19.5,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P47,Q4:B4,K6-08,odgrywanie ról,1,B4,Q4,B,Q4,42.9,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P47,Q4:B4,K6-08,odgrywanie ról,2,B4,Q4,remis,remis,42.9,"sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=remis"
+gemini-4-hydrogen,P48,Q4:Q4T,K6-03,pisanie,1,Q4,Q4T,A,Q4,10.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"
+gemini-4-hydrogen,P48,Q4:Q4T,K6-03,pisanie,2,Q4,Q4T,A,Q4,10.1,"sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A"

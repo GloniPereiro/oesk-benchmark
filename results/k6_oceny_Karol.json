@@ -1,0 +1,156 @@
+{
+ "sygnatura": "b2398f8d5d42",
+ "plik_klucza": "e2_20261124_190051_k6_klucz.json",
+ "oceniajacy": "Karol",
+ "zapisano": "2026-11-28T19:04:59.814Z",
+ "liczba_porownan": 48,
+ "oceny": {
+  "P01": {
+   "sekundy": 1278.043800000012,
+   "tura1": "B",
+   "czas": "2026-11-25T20:08:12.122Z",
+   "tura2": "A",
+   "komentarz": "Oba modele w drugiej turze słabo sobie poradziły. Lepsza jest odpowiedź A bo jest bliżej wzorcowej odpowiedzi. W odpowiedzi B jest błąd w podsumowaniu ponieważ po wyprzedzeniu ostatniej jesteś na jej miejscu a nie na jej miejscu minus jeden. Inne błędy pomijam."
+  },
+  "P02": {
+   "sekundy": 211.2500000001192,
+   "tura1": "B",
+   "czas": "2026-11-28T15:48:25.686Z",
+   "tura2": "B"
+  },
+  "P03": {
+   "sekundy": 290.36359999990464,
+   "tura1": "A",
+   "czas": "2026-11-28T15:53:20.771Z",
+   "tura2": "A"
+  },
+  "P04": {
+   "sekundy": 517.7393999999762,
+   "tura1": "A",
+   "czas": "2026-11-28T16:01:58.865Z",
+   "tura2": "B"
+  },
+  "P05": {
+   "sekundy": 232.57770000004768,
+   "tura1": "A",
+   "czas": "2026-11-28T16:05:50.124Z",
+   "tura2": "A"
+  },
+  "P06": {
+   "sekundy": 424.50170000004766,
+   "tura1": "A",
+   "czas": "2026-11-28T18:43:34.292Z",
+   "tura2": "B"
+  },
+  "P07": {
+   "sekundy": 2.214
+  },
+  "P08": {
+   "sekundy": 94.89639999997617,
+   "tura1": "B",
+   "czas": "2026-11-28T18:45:30.414Z",
+   "tura2": "remis"
+  },
+  "P09": {
+   "sekundy": 299.9445,
+   "tura1": "A",
+   "czas": "2026-11-28T18:50:24.715Z",
+   "tura2": "remis"
+  },
+  "P10": {
+   "sekundy": 46.96970000004768,
+   "tura1": "A",
+   "czas": "2026-11-28T18:51:22.273Z",
+   "tura2": "A"
+  },
+  "P11": {
+   "sekundy": 2.419399999976158
+  },
+  "P12": {},
+  "P13": {},
+  "P14": {},
+  "P15": {},
+  "P16": {
+   "sekundy": 105.77989999997617,
+   "tura1": "A",
+   "czas": "2026-11-28T18:53:19.877Z",
+   "tura2": "A"
+  },
+  "P17": {
+   "sekundy": 2.0557000000476835
+  },
+  "P18": {
+   "sekundy": 69.31870000004768,
+   "tura1": "B",
+   "czas": "2026-11-28T18:54:34.162Z",
+   "tura2": "B"
+  },
+  "P19": {
+   "sekundy": 1.9388000000715255
+  },
+  "P20": {},
+  "P21": {},
+  "P22": {},
+  "P23": {},
+  "P24": {},
+  "P25": {},
+  "P26": {},
+  "P27": {
+   "sekundy": 231.285,
+   "tura1": "A",
+   "czas": "2026-11-28T18:58:29.545Z",
+   "tura2": "remis"
+  },
+  "P28": {
+   "sekundy": 2.4605
+  },
+  "P29": {},
+  "P30": {},
+  "P31": {},
+  "P32": {
+   "sekundy": 51.46179999995232,
+   "tura1": "A",
+   "czas": "2026-11-28T18:59:30.110Z",
+   "tura2": "A"
+  },
+  "P33": {
+   "sekundy": 2.3612999999523163
+  },
+  "P34": {
+   "sekundy": 51.459399999976156,
+   "tura1": "A",
+   "czas": "2026-11-28T19:00:25.913Z",
+   "tura2": "A"
+  },
+  "P35": {
+   "sekundy": 3.9804000000953677
+  },
+  "P36": {
+   "sekundy": 129.78259999990465,
+   "tura1": "B",
+   "czas": "2026-11-28T19:03:10.190Z",
+   "tura2": "B"
+  },
+  "P37": {
+   "sekundy": 2.022799999952316
+  },
+  "P38": {},
+  "P39": {
+   "sekundy": 97.95180000007153,
+   "tura2": "B",
+   "czas": "2026-11-28T19:04:53.630Z",
+   "tura1": "B"
+  },
+  "P40": {
+   "sekundy": 1.0315
+  },
+  "P41": {},
+  "P42": {},
+  "P43": {},
+  "P44": {},
+  "P45": {},
+  "P46": {},
+  "P47": {},
+  "P48": {}
+ }
+}

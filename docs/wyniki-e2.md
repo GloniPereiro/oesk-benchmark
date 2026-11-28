@@ -1,4 +1,4 @@
-# Wyniki E2: K1–K4 (2026-11-24, dom)
+# Wyniki E2: K1–K4 (2026-11-24) i K6 (2026-11-28), dom
 
 Pliki: `results/e2_20261124_190051_*` (jeden przebieg, dwie sesje). Sesja 1 (19:00–20:20): K1 + K4, 350 odpowiedzi, commit `971eba3`, 79 min (Q4T 62 min). Sesja 2 (`--wznow`, 21:23–22:10): K2 + K3, 200 odpowiedzi. Razem 550 odpowiedzi, 0 błędów, wszystkie konfiguracje w 100% na GPU, żaden prompt nie przekroczył kontekstu (maks. 934 tokeny w K3).
 
@@ -64,6 +64,55 @@ McNemar K3: Q4 vs Q4T 0 / 8 (p = 0,008); Q4 vs B4 4 / 2 (p = 0,69). Wszystkie po
 | Wiedza zawodowa (egzaminy CKE) | bez rozstrzygnięcia | K1: B4 najwyżej (71%), ale p ≥ 0,17 |
 | Proste rozumowanie | dowolna | K2: 90–100% wszędzie |
 | Q8 zamiast Q4 | nieuzasadnione | brak zysku jakości w K1–K4, −28% szybkości (E1) |
+| Rozmowa, pisanie, odgrywanie ról (czat) | bez rozstrzygnięcia | K6: żadna para nie różni się istotnie (p ≥ 0,23), sędzia LLM zwalidowany na podzbiorze |
+
+## K6. Rozmowa (MT-Bench PL), sędzia LLM (2026-11-28)
+
+Metodyka: `e2-jakosc.md`, K6 i W24. Pliki: `results/e2_20261124_190051_k6_*` — strona porównań i klucz, surowe odpowiedzi sędziego (`sedzia_gemini-4-hydrogen_surowe.jsonl`), oceny sędziego i człowieka (`oceny_gemini-4-hydrogen.json`, `k6_oceny_Karol.json`), `wyniki.csv`, `werdykty.csv`.
+
+- Sędzia: `gemini-4-hydrogen`, myślenie `high`, instrukcja `k6-v1` (`1cb4eca8a832`). 96 wywołań (48 porównań × kolejność AB i BA), 0 błędów, 20:06–20:48. 17 wywołań w darmowym planie (dzienny limit projektu ok. 17–20 zapytań), 79 w płatnym: 0,25 mln tokenów wejścia, 0,17 mln wyjścia z myśleniem, **1,66 $**.
+- Człowiek: 16 porównań (32 werdykty: podzbiór warstwowy z W24 + P01, P02, P04, P05), **69 min**, czyli ok. 4,3 min na porównanie. Ręczna ocena wszystkich 48 porównań zajęłaby ok. 3,5 h, nie szacowane 1,5 h.
+
+### Wyniki (sędzia, n = 16 rozmów na parę)
+
+| Para | Zakres | X wygr. | Remis | Y wygr. | Odsetek X | 95% CI* | p |
+|---|---|---|---|---|---|---|---|
+| Q4 vs B4 | tura 1 | 3 | 5 | 8 | 34,4% | 9,7–56,6 | 0,23 |
+| Q4 vs B4 | tura 2 | 6 | 8 | 2 | 62,5% | 40,9–92,9 | 0,29 |
+| Q4 vs B4 | **rozmowa** | 5 | 5 | 6 | **46,9%** | 21,3–72,0 | **1,0** |
+| Q8 vs B8 | tura 1 | 5 | 3 | 8 | 40,6% | 17,7–64,5 | 0,58 |
+| Q8 vs B8 | tura 2 | 6 | 6 | 4 | 56,2% | 31,3–83,2 | 0,75 |
+| Q8 vs B8 | **rozmowa** | 5 | 5 | 6 | **46,9%** | 21,3–72,0 | **1,0** |
+| Q4 vs Q4T | tura 1 | 7 | 1 | 8 | 46,9% | 24,8–69,9 | 1,0 |
+| Q4 vs Q4T | tura 2 | 9 | 0 | 7 | 56,2% | 33,2–76,9 | 0,80 |
+| Q4 vs Q4T | **rozmowa** | 6 | 5 | 5 | **53,1%** | 28,0–78,7 | **1,0** |
+
+Odsetek X: wygrane X + 0,5 × remisy. 95% CI*: Wilson dla odsetka wygranych X wśród porównań rozstrzygniętych. p: dokładny test znaków (bez remisów). Wynik główny: rozmowa. Rozbicie na podkategorie (n = 4) w `k6_wyniki.csv`, tylko opisowo.
+
+### Walidacja sędziego
+
+| Miara | Wynik | Odniesienie: MT-Bench, tab. 5a (tura 1) |
+|---|---|---|
+| Zgodność człowiek–sędzia, z remisami | **21/32 (66%)**, 95% CI 48–80%; **kappa Cohena 0,46** | GPT-4–człowiek 66%, człowiek–człowiek 63% |
+| Zgodność, gdy obaj rozstrzygnęli (bez remisów) | **19/23 (83%)** | GPT-4–człowiek 85%, człowiek–człowiek 81% |
+| Werdykty przeciwne (jeden X, drugi Y) | 4/32 | — |
+| Zgodność w parach | Q4 vs Q4T 9/10, Q8 vs B8 7/12, Q4 vs B4 5/10 | — |
+| Stabilność sędziego (ten sam werdykt w AB i BA) | 79/96 tur (82%); 17 niezgodnych → remis | — |
+| Pozycja (surowe werdykty) | pierwsza 89, druga 77, remis 26 (p = 0,39) | — |
+| Długość (rozstrzygnięte, bez pustych) | sędzia wybrał dłuższą w 35/63 (56%, p = 0,45); człowiek w 12/26 | — |
+| Puste (ucięte) odpowiedzi Q4T | 10/10 przegrywają, w obu kolejnościach | — |
+
+- **Sędzia zgadza się z człowiekiem na poziomie raportowanym w MT-Bench** (66% z remisami, 83% bez remisów). Kappa 0,46 to zgodność umiarkowana (skala Landisa i Kocha: 0,41–0,60). Porównanie z MT-Bench jest orientacyjne: tam angielski, modele o większych różnicach jakości i ok. 1300 głosów, tu 32.
+- Zgodność jest najniższa w parach Qwen vs Bielik (12/22), gdzie odpowiedzi różnią się drobiazgami. Rozbieżności to tam głównie remis vs wygrana, a przeciwnych werdyktów jest mało (4/32).
+- Skrzywienie pozycją i długością: słabe i nieistotne. Puste odpowiedzi sędzia ocenia zgodnie z regułą.
+- **Wniosek „brak różnicy” nie zależy od oceniającego.** Na swoim podzbiorze człowiek też nie znalazł istotnych różnic (rozmowa: Q4 vs B4 1/1/3, Q8 vs B8 2/2/2, p ≥ 0,63; Q4 vs Q4T 4/0/1, p = 0,38).
+
+### Wnioski K6
+
+- **W rozmowie po polsku konfiguracje są nierozróżnialne przy n = 16.** Żadna para nie różni się istotnie (rozmowa: p = 1,0 we wszystkich trzech parach). Odsetek wygranych Qwena z Bielikiem to 46,9% w obu kwantyzacjach. Przewaga Qwena w wykonywaniu poleceń z K4 (p = 0,002) nie przenosi się na ocenę całościową rozmowy.
+- **Wzór opisowy, nieistotny:** Bielik częściej wygrywa pierwszą odpowiedź, a Qwen odpowiedź na polecenie dodatkowe, w obu kwantyzacjach. Tura 1: Bielik 16, Qwen 8 (p = 0,15); tura 2: Qwen 12, Bielik 6 (p = 0,24); Q4/B4 i Q8/B8 łącznie. Pary kwantyzacji nie są niezależne (te same pytania), więc to hipoteza do sprawdzenia na większym n, a nie wynik.
+- **Tryb myślenia: ten sam mechanizm co w K1–K4.** 7 z 16 rozmów Q4T ma co najmniej jedną pustą turę: myślenie zużyło limit 3072 tokenów. W tych rozmowach Q4T nie wygrał ani razu (4 przegrane, 3 remisy). W 9 pełnych rozmowach Q4T wygrał 5, przegrał 2, zremisował 2 (tury: 12 do 6). Myślenie poprawia jakość, gdy się mieści, ale ucięcia zerują zysk.
+- **Koszt oceny:** sędzia LLM 1,66 $ i 26 min czasu wywołań, bez udziału człowieka, a walidacja zajęła 69 min pracy człowieka. Ocena ręczna całości to ok. 3,5 h jednego oceniającego bez miary zgodności.
 
 ## W23. Poprawki oceny po przeglądzie odpowiedzi
 

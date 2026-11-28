@@ -66,7 +66,7 @@ Rubryka ogólna (gdy w pytaniu nie ma szczegółowej): **3** — wszystkie klucz
 **Wzorzec:** Według rzeczywistego poboru: 8 × 7 + 2 × 25,5 = 107 W, więc mieści się (zapas 13 W, ok. 11% — mało). Jeśli switch rezerwuje moc według klasy: 8 × 15,4 + 2 × 30 = 183,2 W — nie wystarczy i część portów nie dostanie zasilania. Trzeba sprawdzić tryb przydziału mocy switcha (według klasy czy rzeczywistego poboru / LLDP).
 **Rubryka:** 3 = oba wyliczenia + wniosek o trybie przydziału; 2 = jedno poprawne wyliczenie z wnioskiem; 1 = tylko suma bez wniosku; 0 = błędny wynik.
 
-### 11. [ ] Przepustowość uplinku
+### 11. [ x] Przepustowość uplinku
 **Pytanie:** Do switcha dostępowego podłączono 24 kamery. Każda wysyła strumień główny 8 Mb/s i pomocniczy 1 Mb/s, a rejestrator pobiera oba. Czy uplink 100 Mb/s do rejestratora wystarczy?
 **Wzorzec:** 24 × (8 + 1) = 216 Mb/s > 100 Mb/s — nie wystarczy. Potrzebny uplink 1 Gb/s (obciążenie ok. 22%). Dobra praktyka: utrzymywać obciążenie łącza poniżej ok. 70%, uwzględnić skoki VBR i dodatkowych klientów podglądu.
 **Rubryka:** 3 = 216 Mb/s + „nie” + rozwiązanie 1 Gb/s; 2 = poprawny wynik bez rozwiązania; 1 = poprawna metoda, błąd rachunkowy; 0 = „wystarczy”.
@@ -103,12 +103,12 @@ Rubryka ogólna (gdy w pytaniu nie ma szczegółowej): **3** — wszystkie klucz
 **Wzorzec:** Detekcja 25 px/m, Obserwacja 62,5 px/m, Rozpoznanie 125 px/m, Identyfikacja 250 px/m.
 **Rubryka:** 3 = cztery poziomy z wartościami; 2 = cztery poziomy, jedna wartość błędna; 1 = poziomy bez wartości lub dwie błędne; 0 = inne.
 
-### 18. [ ] H.265 a H.264
+### 18. [x ] H.265 a H.264
 **Pytanie:** Jakie są praktyczne zalety i wady kodeka H.265 w porównaniu z H.264 w systemie CCTV?
 **Wzorzec:** Zaleta: przy tej samej jakości przepływność niższa zwykle o ok. 30–50%, więc mniej miejsca na dyskach i mniejsze obciążenie sieci. Wady: większe wymagania obliczeniowe przy dekodowaniu (podgląd wielu kanałów, starsze klienty), gorsza zgodność (przeglądarki, starsze rejestratory i VMS, niektóre integracje ONVIF Profile S), większy wpływ utraty pakietów.
 **Rubryka:** 3 = oszczędność z realnym zakresem + min. 2 wady; 2 = oszczędność + 1 wada; 1 = tylko oszczędność; 0 = błędne (np. „H.265 ma lepszą jakość przy tym samym bitrate i nie ma wad”).
 
-### 19. [ ] Strumień główny i pomocniczy
+### 19. [ x] Strumień główny i pomocniczy
 **Pytanie:** Do czego służy strumień pomocniczy (substream) kamery i dlaczego nie nagrywać i nie oglądać wszystkiego w strumieniu głównym?
 **Wzorzec:** Strumień główny (wysoka rozdzielczość) — nagrywanie i podgląd jednej kamery. Pomocniczy (niska rozdzielczość, mały bitrate) — podgląd wielu kamer w siatce, aplikacje mobilne, zdalny dostęp przez wolne łącza, czasem analityka. Oglądanie wielu strumieni głównych przeciąża dekodowanie w kliencie i rejestratorze oraz łącze.
 **Rubryka:** 3 = zastosowania obu strumieni + uzasadnienie (dekodowanie i łącze); 2 = zastosowania bez pełnego uzasadnienia; 1 = częściowo; 0 = błędne.
@@ -123,12 +123,12 @@ Rubryka ogólna (gdy w pytaniu nie ma szczegółowej): **3** — wszystkie klucz
 **Wzorzec:** BLC (kompensacja tylnego światła) rozjaśnia całą klatkę według wybranego obszaru, więc twarz jest widoczna, ale tło się prześwietla. WDR (szeroki zakres dynamiki) łączy kilka ekspozycji lub przetwarza sygnał tak, że widać jednocześnie szczegóły w jasnych i ciemnych partiach. W tej scenie lepszy WDR (najlepiej sprzętowy, True WDR, np. 120 dB); BLC gdy liczy się tylko obiekt na pierwszym planie. Pomaga też zmiana miejsca montażu (nie na wprost światła).
 **Rubryka:** 3 = poprawna różnica + wybór WDR z uzasadnieniem; 2 = różnica bez pełnego uzasadnienia; 1 = częściowo; 0 = błędne.
 
-### 22. [ ] Synchronizacja czasu
+### 22. [ x] Synchronizacja czasu
 **Pytanie:** Czas na kamerach różni się o kilka minut od czasu na rejestratorze. Jakie są konsekwencje i jak to poprawnie rozwiązać?
 **Wzorzec:** Konsekwencje: niespójne znaczniki czasu nagrań i zdarzeń (problem dowodowy i przy odtwarzaniu wielu kamer), błędna korelacja z logami innych systemów (kontrola dostępu, alarm), problemy z uwierzytelnieniem ONVIF (WS-Security), harmonogramy działające o złej porze. Rozwiązanie: jeden serwer NTP dla wszystkich urządzeń (rejestrator jako serwer NTP dla kamer albo lokalny serwer w sieci), poprawna strefa czasowa i czas letni, bez polegania na synchronizacji „przez ONVIF” przy każdym dodaniu.
 **Rubryka:** 3 = min. 2 konsekwencje (w tym dowodowa lub ONVIF) + NTP ze wspólnym źródłem; 2 = 1 konsekwencja + NTP; 1 = tylko „ustawić czas ręcznie”; 0 = inne.
 
-### 23. [ ] VLAN dla kamer
+### 23. [ x] VLAN dla kamer
 **Pytanie:** Dlaczego kamery warto umieścić w osobnym VLAN-ie i jakie reguły ruchu ustawić między VLAN-em kamer a resztą sieci?
 **Wzorzec:** Powody: izolacja (kamery to częsty cel ataków i mają słabe zabezpieczenia), ograniczenie domeny rozgłoszeniowej, łatwiejsze QoS i diagnostyka. Reguły: rejestrator/VMS → kamery dozwolone (RTSP 554, HTTP/HTTPS, ONVIF); kamery → internet zablokowane; kamery → NTP (i ewentualnie serwer aktualizacji) dozwolone; stacje operatorów → tylko rejestrator/VMS, nie bezpośrednio kamery; domyślnie wszystko inne zablokowane.
 **Rubryka:** 3 = min. 2 powody + reguły z blokadą internetu dla kamer i dostępem przez rejestrator; 2 = powody + niepełne reguły; 1 = sam VLAN bez reguł; 0 = błędne.
@@ -138,12 +138,12 @@ Rubryka ogólna (gdy w pytaniu nie ma szczegółowej): **3** — wszystkie klucz
 **Wzorzec:** Bez IGMP snooping switch traktuje ruch multicast jak rozgłoszeniowy i wysyła go na wszystkie porty w VLAN-ie, więc zapycha łącza urządzeń, które go nie potrzebują. Włączyć IGMP snooping na switchach i zapewnić querier IGMP w VLAN-ie (router lub switch L3), żeby ruch trafiał tylko do subskrybentów.
 **Rubryka:** 3 = mechanizm zalewania + IGMP snooping + querier; 2 = IGMP snooping bez queriera; 1 = ogólnie; 0 = inne.
 
-### 25. [ ] Zdalny dostęp do rejestratora
+### 25. [x ] Zdalny dostęp do rejestratora
 **Pytanie:** Klient chce oglądać kamery z telefonu i proponuje przekierowanie portów rejestratora na routerze. Jakie są zagrożenia i jakie bezpieczniejsze rozwiązanie zaproponować?
 **Wzorzec:** Zagrożenia: wystawienie interfejsu rejestratora do internetu (skanowanie, brute force haseł, znane podatności — np. CVE-2021-36260 w Hikvision, umożliwiająca wykonanie poleceń bez uwierzytelnienia), przejęcie urządzenia jako punktu wejścia do sieci lub do botnetu. Bezpieczniej: VPN (np. WireGuard, OpenVPN) do sieci lokalnej, dostęp tylko po zestawieniu tunelu; ewentualnie chmura P2P producenta (wygodna, ale zależność od zewnętrznej usługi). Dodatkowo: aktualny firmware, silne hasła, osobne konta.
 **Rubryka:** 3 = min. 2 zagrożenia (w tym podatności) + VPN; 2 = zagrożenia ogólnie + VPN; 1 = tylko „silne hasło”; 0 = „przekierowanie jest bezpieczne”.
 
-### 26. [ ] Okres przechowywania nagrań pracowników
+### 26. [x ] Okres przechowywania nagrań pracowników
 **Pytanie:** Jak długo pracodawca w Polsce może przechowywać nagrania z monitoringu wizyjnego w zakładzie pracy według Kodeksu pracy i kiedy ten okres może się wydłużyć?
 **Wzorzec:** Nie dłużej niż 3 miesiące od dnia nagrania (art. 22² § 3 Kodeksu pracy). Gdy nagranie stanowi dowód w postępowaniu prowadzonym na podstawie prawa (lub pracodawca powziął wiadomość, że może nim być), termin przedłuża się do prawomocnego zakończenia postępowania (§ 4). Po upływie okresu nagrania usuwa się.
 **Rubryka:** 3 = 3 miesiące + wyjątek dowodowy; 2 = 3 miesiące bez wyjątku; 1 = inny okres z wyjątkiem dowodowym; 0 = błędne.
@@ -152,7 +152,27 @@ Rubryka ogólna (gdy w pytaniu nie ma szczegółowej): **3** — wszystkie klucz
 
 ## Twoje pytania
 
-### 27. [ ] …
-**Pytanie:**
-**Wzorzec:**
+### 27. [x ] Rejestrator pokazuję błąd dysku
+**Pytanie:** Co należy sprawdzić gdy rejestrator pokazuje błąd dysku. Czy to oznacza że dysk jest zepsuty?
+**Wzorzec:** Nie, może to oznaczać również problem z zasilaniem. Dysk należy sprawdzić w innym rejestratorze albo wykonać test. Jeśli test pokazuje, że dysk jest sprawny należy sprawdzić miernikiem zasilanie.
+**Rubryka:**
+
+### 27. [ x] Skonfigurowałeś aplikację do podglądu na komputerze operatora
+**Pytanie:** Skonfigurowałeś aplikację do podglądu monitoringu z dwóch lokalizacji na komputerze operatora. Następnego dnia nie widać monitoringu i urządzenia z drugiej lokalizacji nie odpowiadają na ping mimo że działają. Co mogło się wydarzyć?
+**Wzorzec:** Nie ma komunikacji, jednym z powodów może być restart firewalla z niezapisanymi ustawieniami. Po restarcie firewall blokuje komunikacje komputera z rejestratorem.
+**Rubryka:**
+
+### 27. [x ] starszy rejestrator po podłączeniu do sieci łączy się z dziwnymi adresami
+**Pytanie:** Podłączyłeś starszy rejestrator do sieci i widzisz, że sam zmienia IP i próbuję się komunikować z nieznanym adresem. Co może być powodem i co próbujesz zrobić, żeby to naprawić
+**Wzorzec:** Jeśli nie są to jakieś usługi w menu rejestratora to Podłączam się komputerem do rejestratora i sprawdzam jego wolne porty aby dostać się do jego systemu operacyjnego. Próbuję zlokalizować powód dlaczego powstaje komunikacja. I próbuję ręcznie zmienić IP w konfiguracji. Powodem może być Mirai bot rejestrator jest zainfekowany.
+**Rubryka:**
+
+### 27. [ ] definicje
+**Pytanie:** Podaj definicje klatki kluczowej, klatek na sekunde, Encoding interval.
+**Wzorzec:** 
+**Rubryka:**
+
+### 27. [ ] Ograniczenie 
+**Pytanie:** W rejestratorze jest miejsce na jeden dysk i jest umieszczony 10TB. Nie można dołożyć więcej pamięci co zrobisz aby wydłużyć czas nagrań
+**Wzorzec:**  Zmniejszenie bitrate i klatek na sekundę 
 **Rubryka:**

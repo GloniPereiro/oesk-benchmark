@@ -1,0 +1,306 @@
+{
+ "sygnatura": "b2398f8d5d42",
+ "oceniajacy": "gemini-4-hydrogen",
+ "zapisano": "2026-11-28T20:48:13",
+ "liczba_porownan": 48,
+ "oceny": {
+  "P01": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis",
+   "sekundy": 80.3
+  },
+  "P02": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 174.9
+  },
+  "P03": {
+   "tura1": "A",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis",
+   "sekundy": 66.9
+  },
+  "P04": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis",
+   "sekundy": 80.7
+  },
+  "P05": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 57.0
+  },
+  "P06": {
+   "tura1": "A",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=A",
+   "sekundy": 28.4
+  },
+  "P07": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 20.6
+  },
+  "P08": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis",
+   "sekundy": 55.6
+  },
+  "P09": {
+   "tura1": "remis",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=remis",
+   "sekundy": 85.5
+  },
+  "P10": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 8.3
+  },
+  "P11": {
+   "tura1": "remis",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B",
+   "sekundy": 41.5
+  },
+  "P12": {
+   "tura1": "remis",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=B; tura2: AB=A, BA=remis",
+   "sekundy": 27.6
+  },
+  "P13": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 16.9
+  },
+  "P14": {
+   "tura1": "A",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=remis",
+   "sekundy": 25.9
+  },
+  "P15": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B",
+   "sekundy": 35.4
+  },
+  "P16": {
+   "tura1": "remis",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=remis; tura2: AB=A, BA=A",
+   "sekundy": 28.4
+  },
+  "P17": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 8.4
+  },
+  "P18": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 12.4
+  },
+  "P19": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 20.7
+  },
+  "P20": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 26.6
+  },
+  "P21": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 24.1
+  },
+  "P22": {
+   "tura1": "remis",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=remis",
+   "sekundy": 39.0
+  },
+  "P23": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 15.1
+  },
+  "P24": {
+   "tura1": "remis",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=remis; tura2: AB=B, BA=B",
+   "sekundy": 37.0
+  },
+  "P25": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 33.5
+  },
+  "P26": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 20.6
+  },
+  "P27": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 31.9
+  },
+  "P28": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=B",
+   "sekundy": 35.2
+  },
+  "P29": {
+   "tura1": "B",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A",
+   "sekundy": 24.8
+  },
+  "P30": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 15.8
+  },
+  "P31": {
+   "tura1": "A",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=remis, BA=remis",
+   "sekundy": 47.2
+  },
+  "P32": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 10.2
+  },
+  "P33": {
+   "tura1": "B",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A",
+   "sekundy": 12.5
+  },
+  "P34": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 15.4
+  },
+  "P35": {
+   "tura1": "remis",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=remis, BA=remis; tura2: AB=A, BA=A",
+   "sekundy": 23.0
+  },
+  "P36": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 27.0
+  },
+  "P37": {
+   "tura1": "remis",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=remis, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 24.2
+  },
+  "P38": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=remis, BA=remis",
+   "sekundy": 20.0
+  },
+  "P39": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 6.9
+  },
+  "P40": {
+   "tura1": "A",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=B, BA=B",
+   "sekundy": 28.5
+  },
+  "P41": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 26.5
+  },
+  "P42": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 30.3
+  },
+  "P43": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 21.8
+  },
+  "P44": {
+   "tura1": "B",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 8.8
+  },
+  "P45": {
+   "tura1": "remis",
+   "tura2": "B",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=B; tura2: AB=B, BA=B",
+   "sekundy": 28.9
+  },
+  "P46": {
+   "tura1": "B",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=A",
+   "sekundy": 19.5
+  },
+  "P47": {
+   "tura1": "B",
+   "tura2": "remis",
+   "komentarz": "sędzia LLM; tura1: AB=B, BA=B; tura2: AB=A, BA=remis",
+   "sekundy": 42.9
+  },
+  "P48": {
+   "tura1": "A",
+   "tura2": "A",
+   "komentarz": "sędzia LLM; tura1: AB=A, BA=A; tura2: AB=A, BA=A",
+   "sekundy": 10.1
+  }
+ },
+ "sedzia": {
+  "model": "gemini-4-hydrogen",
+  "wersje_modelu": [
+   "gemini-4-hydrogen"
+  ],
+  "poziom_myslenia": "high",
+  "wersja_promptu": "k6-v1",
+  "sha1_instrukcji": "1cb4eca8a832",
+  "zasada": "werdykt zgodny w kolejności AB i BA, w przeciwnym razie remis"
+ }
+}

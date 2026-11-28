@@ -5,7 +5,8 @@ E2 - Jakość odpowiedzi lokalnych modeli LLM po polsku (projekt OESK).
 Zadania: pliki data/e2/k*.jsonl (jeden wiersz = jedno zadanie):
   K1 wiedza ABCD (LLMzSzŁ, przygotowanie: e2_przygotuj_k1.py), K2 rozumowanie (e2_zadania_k2.py),
   K3 praca na danych (generator:
-  e2_generuj_k3.py), K4 wykonywanie poleceń (reguły); kolejne kategorie dochodzą jako kolejne
+  e2_generuj_k3.py), K4 wykonywanie poleceń (reguły), K6 rozmowy dwuturowe z MT-Bench PL
+  (e2_przygotuj_k6.py, ocena ludzka: e2_k6_porownanie.py); kolejne kategorie dochodzą jako kolejne
   pliki - skrypt bierze wszystkie obecne.
 
 Metodyka:
@@ -16,6 +17,10 @@ Metodyka:
   - Szybkość nie jest tu badana (to E1), ale czas i liczba tokenów każdej odpowiedzi są zapisywane:
     pokazują koszt jakości, np. ile kosztuje tryb myślenia.
   - Ocena automatyczna w ocena.py; wyniki można ocenić ponownie bez uruchamiania modeli (--ocen).
+  - Zadanie z polem "tury" (K6) to rozmowa: każda tura idzie przez /api/chat z całą dotychczasową
+    historią, a model dostaje w niej SWOJĄ poprzednią odpowiedź (bez tekstu myślenia), jak w MT-Bench.
+    Limit tokenów tury jest zmniejszany, gdy cała rozmowa + limit nie mieszczą się w num_ctx
+    (limit_tury), żeby Ollama nie musiała ciąć kontekstu w trakcie rozmowy (W13).
 
 Uruchomienie (aktywne .venv, folder oesk, Ollama działa w tle):
     python benchmark/test_ocena.py               # testy oceny (sekundy)
@@ -46,14 +51,22 @@ from pathlib import Path
 
 import requests
 
-from ocena import ocen
+from ocena import OCENIAJACE, ocen
 from wspolne import (KONFIGURACJE, OPCJE_BAZOWE, BladGenerowania, kontrola_zasilania, metadane_bazowe,
-                     na_tps, sprawdz_venv, udzial_gpu, wyladuj_wszystkie, zapytanie_strumien)
+                     na_tps, sprawdz_venv, udzial_gpu, wyladuj_wszystkie, zapytanie_czat_strumien,
+                     zapytanie_strumien)
 
 KONFIGURACJE_E2 = ["Q4", "Q4T", "Q8", "B4", "B8"]
 NUM_PREDICT = 1024          # wystarcza na każdą odpowiedź bez myślenia
 NUM_PREDICT_MYSLENIE = 3072  # myślenie + odpowiedź; prompt K1/K4 < 1000 tok, więc mieści się w num_ctx 4096
 SEED_KOLEJNOSCI = 42
+# Rozmowy (K6): szacowanie długości kontekstu przed turą. Odpowiedzi modelu liczone dokładnie
+# (fragmenty strumienia ≈ tokeny), nowe polecenie szacowane zawyżająco (2,5 znaku na token;
+# polski tekst w tokenizerach Qwena i Bielika to ok. 3-4 znaki na token).
+ZNAKI_NA_TOKEN = 2.5
+NARZUT_WIADOMOSCI = 16   # znaczniki szablonu czatu na jedną wiadomość
+ZAPAS_KONTEKSTU = 64
+MIN_NUM_PREDICT = 256
 
 KORZEN = Path(__file__).resolve().parent.parent
 KATALOG_ZADAN = KORZEN / "data" / "e2"
@@ -80,10 +93,17 @@ def wczytaj_zadania(kategorie=None):
         for linia in tekst.splitlines():
             if linia.strip():
                 z = json.loads(linia)
-                z["sha1_zadania"] = sha1(json.dumps({k: z[k] for k in ("prompt", "ocena")}, ensure_ascii=False,
-                                                    sort_keys=True))
+                # Dla K1-K4 skrót identyczny jak wcześniej (klucze "prompt" i "ocena"); K6 ma "tury".
+                z["sha1_zadania"] = sha1(json.dumps({k: z[k] for k in ("prompt", "tury", "ocena") if k in z},
+                                                    ensure_ascii=False, sort_keys=True))
                 zadania.append(z)
     return zadania, skroty
+
+
+def ocena_bledu(zadanie):
+    """Błąd generowania: w ocenie automatycznej (K1-K4) odpowiedź błędna, w kategoriach ocenianych
+    przez człowieka (K5, K6) brak oceny - takie odpowiedzi trzeba powtórzyć (--wznow)."""
+    return {"poprawna": False if zadanie["ocena"]["typ"] in OCENIAJACE else None, "uwaga": "błąd"}
 
 
 def opcje_dla(kid):
@@ -123,11 +143,82 @@ def wczytaj_model(kid):
     return gpu
 
 
+def szacuj_tokeny(tekst: str) -> int:
+    return math.ceil(len(tekst) / ZNAKI_NA_TOKEN) + NARZUT_WIADOMOSCI
+
+
+def limit_tury(kid, szac_kontekst):
+    """num_predict tury rozmowy: limit konfiguracji, ale prompt (cała rozmowa) + odpowiedź
+    muszą zmieścić się w num_ctx. W praktyce zmniejsza się tylko u Q4T po długiej 1. odpowiedzi."""
+    wolne = OPCJE_BAZOWE["num_ctx"] - szac_kontekst - ZAPAS_KONTEKSTU
+    return max(MIN_NUM_PREDICT, min(opcje_dla(kid)["num_predict"], wolne))
+
+
+def wykonaj_rozmowe(kid, zadanie, wpis):
+    """K6: kolejne tury przez /api/chat. W historii zostaje treść odpowiedzi modelu bez myślenia
+    (zalecenie Qwen3 i praktyka MT-Bench). Błąd w turze przerywa rozmowę (cała do powtórzenia)."""
+    konf = KONFIGURACJE[kid]
+    wiadomosci, tury, kontekst = [], [], 0
+    for nr, polecenie in enumerate(zadanie["tury"], 1):
+        wiadomosci.append({"role": "user", "content": polecenie})
+        kontekst += szacuj_tokeny(polecenie)
+        num_predict = limit_tury(kid, kontekst)
+        tura = {"nr": nr, "num_predict": num_predict, "szac_tokeny_kontekstu": kontekst, "blad": None}
+        try:
+            s, tekst, (t0, t1, t2) = zapytanie_czat_strumien(konf, wiadomosci, {**opcje_dla(kid),
+                                                                              "num_predict": num_predict})
+        except BladGenerowania as e:
+            s, tekst, (t0, t1, t2) = {}, e.tekst, e.czasy
+            tura["blad"] = str(e)[:300]
+        tura.update({
+            "odpowiedz": tekst, "myslenie": s.get("_myslenie", ""), "done_reason": s.get("done_reason"),
+            "tokeny_promptu": s.get("prompt_eval_count"), "tokeny_wygenerowane": s.get("eval_count"),
+            "tokeny_odpowiedzi_przybl": s.get("_fragmenty_odpowiedzi", 0),
+            "tokeny_myslenia_przybl": s.get("_fragmenty_myslenia", 0),
+            "czas_s": round(t2 - t0, 2), "ttft_ms": round((t1 - t0) * 1000, 1),
+            "eval_duration_ns": s.get("eval_duration"),
+            "generowanie_tps": na_tps(s.get("eval_count"), s.get("eval_duration")),
+        })
+        tura["ucieta"] = tura["done_reason"] == "length"
+        # prompt_eval_count w 2. turze bywa zaniżony (Ollama nie liczy tokenów z pamięci podręcznej
+        # promptu), dlatego kontrola kontekstu opiera się na szacunku.
+        tura["ryzyko_kontekstu"] = kontekst + num_predict > OPCJE_BAZOWE["num_ctx"]
+        tury.append(tura)
+        if tura["blad"]:
+            wpis["blad"] = f"tura {nr}: {tura['blad']}"
+            break
+        wiadomosci.append({"role": "assistant", "content": tekst})
+        kontekst = max(kontekst, (s.get("prompt_eval_count") or 0)) + tura["tokeny_odpowiedzi_przybl"] \
+            + NARZUT_WIADOMOSCI
+
+    eval_ns = sum(t["eval_duration_ns"] or 0 for t in tury)
+    wygenerowane = sum(t["tokeny_wygenerowane"] or 0 for t in tury)
+    wpis.update({
+        "tury": tury,
+        # Obie odpowiedzi razem (do metryk tekstu, np. LanguageTool); szczegóły tur w "tury".
+        "odpowiedz": "\n\n".join(t["odpowiedz"] for t in tury),
+        "myslenie": "\n\n".join(t["myslenie"] for t in tury if t["myslenie"]),
+        "done_reason": "length" if any(t["ucieta"] for t in tury) else tury[-1]["done_reason"],
+        "tokeny_promptu": tury[-1]["tokeny_promptu"],
+        "tokeny_wygenerowane": wygenerowane,
+        "tokeny_myslenia_przybl": sum(t["tokeny_myslenia_przybl"] for t in tury),
+        "czas_s": round(sum(t["czas_s"] for t in tury), 2),
+        "ttft_ms": tury[0]["ttft_ms"],
+        "generowanie_tps": na_tps(wygenerowane, eval_ns),
+        "ucieta": any(t["ucieta"] for t in tury),
+        "ryzyko_kontekstu": any(t["ryzyko_kontekstu"] for t in tury),
+    })
+    wpis["ocena"] = ocen(zadanie, wpis["odpowiedz"]) if wpis["blad"] is None else ocena_bledu(zadanie)
+    return wpis
+
+
 def wykonaj(kid, zadanie):
     konf = KONFIGURACJE[kid]
     wpis = {"czas": datetime.now().isoformat(timespec="seconds"), "konfiguracja": kid, "model": konf["model"],
             "think": konf["think"], "id": zadanie["id"], "kategoria": zadanie["kategoria"],
             "sha1_zadania": zadanie["sha1_zadania"], "blad": None}
+    if "tury" in zadanie:
+        return wykonaj_rozmowe(kid, zadanie, wpis)
     try:
         s, tekst, (t0, t1, t2) = zapytanie_strumien(konf, zadanie["prompt"], opcje_dla(kid))
     except BladGenerowania as e:
@@ -148,7 +239,7 @@ def wykonaj(kid, zadanie):
     # Prompt + limit odpowiedzi > num_ctx: Ollama może po cichu uciąć prompt (W13).
     wpis["ryzyko_kontekstu"] = bool(wpis["tokeny_promptu"] and
                                     wpis["tokeny_promptu"] + opcje_dla(kid)["num_predict"] > OPCJE_BAZOWE["num_ctx"])
-    wpis["ocena"] = ocen(zadanie, tekst) if wpis["blad"] is None else {"poprawna": False, "uwaga": "błąd"}
+    wpis["ocena"] = ocen(zadanie, tekst) if wpis["blad"] is None else ocena_bledu(zadanie)
     return wpis
 
 
@@ -165,7 +256,7 @@ def ocen_ponownie(wpisy, zadania):
             continue
         if z["sha1_zadania"] != w.get("sha1_zadania"):
             zmienione.add(w["id"])
-        w["ocena"] = ocen(z, w["odpowiedz"]) if w.get("blad") is None else {"poprawna": False, "uwaga": "błąd"}
+        w["ocena"] = ocen(z, w["odpowiedz"]) if w.get("blad") is None else ocena_bledu(z)
     if zmienione:
         print(f"UWAGA: definicje zadań zmieniły się od czasu przebiegu: {sorted(zmienione)}")
     return wpisy
@@ -232,14 +323,16 @@ def drukuj_podsumowanie(wiersze):
           f"{'Ucięte':>8}{'Śr. tok.':>10}{'Myśl.':>8}{'Śr. czas':>10}")
     for w in wiersze:
         ci = f"{w['ci95_dol']}–{w['ci95_gora']}" if w["ci95_dol"] is not None else "-"
-        print(f"{w['konfiguracja']:6}{w['kategoria']:6}{w['n']:>4}{w['trafnosc_proc'] or 0:>9.1f}%{ci:>15}"
+        trafnosc = f"{w['trafnosc_proc']:.1f}%" if w["trafnosc_proc"] is not None else "-"
+        print(f"{w['konfiguracja']:6}{w['kategoria']:6}{w['n']:>4}{trafnosc:>10}{ci:>15}"
               f"{w.get('trafnosc_loose_proc', ''):>8}{w.get('reguly_strict_proc', w.get('pola_ok_proc', '')):>8}"
               f"{w['ucietych']:>8}"
               f"{w['sr_tokeny']:>10}{w['sr_tokeny_myslenia']:>8}{w['sr_czas_s']:>9.1f}s")
     print("=" * 96)
     print("Trafność K4 = wszystkie reguły zadania spełnione (strict); Loose = po usunięciu formatowania")
     print("Markdown; Częśc. = K4: odsetek spełnionych pojedynczych reguł, K3: odsetek poprawnych pól JSON.")
-    print("Myśl. = śr. tokeny myślenia (przybliżenie).")
+    print("Myśl. = śr. tokeny myślenia (przybliżenie). n = 0: kategoria oceniana przez człowieka (K5, K6);")
+    print("tokeny i czas K6 to suma obu tur rozmowy.")
 
 
 def commit_git():

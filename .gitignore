@@ -12,3 +12,6 @@ results/*_test_*
 # więc treści pytań nie redystrybuujemy - w repozytorium jest tylko data/e2/k1_wybor.json)
 data/llmzszl/
 data/e2/k1.jsonl
+
+# Kopia MT-Bench PL (pobierana przez e2_przygotuj_k6.py; wybrane 16 rozmów jest w data/e2/k6.jsonl)
+data/mt_bench_polish/

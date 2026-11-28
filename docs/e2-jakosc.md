@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-24. Stan: **K1 i K4 zmierzone** (`wyniki-e2.md`), **K2 i K3 gotowe do uruchomienia**, K5 i K6 w przygotowaniu.
+Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), K5 w przygotowaniu (wybór 15 pytań przez Bracie).
 
 ## Pliki
 
@@ -16,9 +16,13 @@ Wersja: 2026-11-24. Stan: **K1 i K4 zmierzone** (`wyniki-e2.md`), **K2 i K3 goto
 | `data/e2/k3.jsonl` | zadania K3 (w repozytorium; odtwarzalne generatorem) |
 | `benchmark/ocena.py` | automatyczna ocena (K1: litera, K2: liczba, K3: pola JSON, K4: reguły strict i loose) |
 | `benchmark/test_ocena.py` | testy oceny: dla każdego zadania K4 odpowiedź poprawna i błędna, 11 przypadków odczytu litery |
+| `benchmark/e2_przygotuj_k6.py` | pobiera MT-Bench PL z Hugging Face, losuje 4 rozmowy z każdej z 4 kategorii (seed 42) |
+| `data/e2/k6.jsonl`, `data/e2/k6_wybor.json` | zadania K6 z treścią (Apache 2.0, w repozytorium) i identyfikatory MT-Bench z SHA-1 |
+| `benchmark/e2_k6_porownanie.py` | K6: `przygotuj` (strona HTML do ślepej oceny + klucz), `wyniki` (odsetek wygranych, test znaków, zgodność i kappa Cohena oceniających), `podzbior` (porównania do walidacji sędziego) |
+| `benchmark/e2_sedzia.py` | K6: sędzia LLM (Gemini API) na danych ze strony porównań, obie kolejności A/B, wznawianie (W24) |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
-Zmiana w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian.
+Zmiany w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian. Dla K6 doszła osobna funkcja `zapytanie_czat_strumien` (`/api/chat` z historią rozmowy); `zapytanie_strumien` bez zmian.
 
 ## K1. Wiedza ogólna (LLMzSzŁ)
 
@@ -60,20 +64,74 @@ Wzór: IFEval (Zhou i in. 2023), reguły sprawdzane programem, bez oceny przez c
 - Zakazane i wymagane słowa sprawdzane **rdzeniem** (np. `kamer` → kamera, kamery, kamerze), bo polski się odmienia.
 - Metryki: **strict** (wynik główny: wszystkie reguły zadania spełnione dokładnie), **loose** (po usunięciu formatowania Markdown: bloki ```, `**`, nagłówki `#`, punkty `*`/`•` → `-`, `1)` → `1.`), **reguły strict** (odsetek spełnionych pojedynczych reguł). Różnica strict − loose pokazuje, ile błędów to tylko nawyki formatowania.
 
+## K6. Rozmowa (MT-Bench PL)
+
+- Źródło: MT-Bench (Zheng i in. 2023, arXiv:2306.05685) w tłumaczeniu `lightblue/mt_bench_polish` (Apache 2.0; GPT-4o + korekta rodzimej użytkowniczki polskiego). 80 pytań, 8 kategorii po 10, każde pytanie to dwie tury: polecenie i polecenie dodatkowe odwołujące się do pierwszej odpowiedzi.
+- Wybór: kategorie „czatowe” writing, roleplay, humanities, reasoning, po 4 pytania losowane ze stałym seedem (jeden generator, kategorie po kolei). Math, extraction i stem pokrywają się z K2, K3 i K1, coding jest poza zakresem. Przy numeracji MT-Bench 81–160 wychodzą pytania: pisanie 81, 82, 85, 90; odgrywanie ról 92, 93, 94, 96; humanistyka 151, 152, 157, 159; rozumowanie 101, 102, 104, 109 (rozumowanie ma odpowiedzi wzorcowe).
+- Przebieg: każda tura przez `/api/chat` z całą historią. Model dostaje w historii **swoją** odpowiedź z tury 1, bez tekstu myślenia (zalecenie Qwen3, praktyka MT-Bench). Te same `OPCJE_BAZOWE` i limity co w K1–K4.
+- Kontekst: druga tura niesie całą rozmowę, więc prompt + limit odpowiedzi mógłby przekroczyć `num_ctx 4096` (u Q4T: limit 3072). Przed każdą turą skrypt szacuje długość rozmowy (odpowiedzi modelu dokładnie: fragmenty strumienia; nowe polecenie zawyżająco: 2,5 znaku/token) i w razie potrzeby zmniejsza `num_predict` tej tury (`limit_tury`). W praktyce dotyczy to tylko Q4T po długiej pierwszej odpowiedzi; użyty limit jest zapisany przy każdej turze. `prompt_eval_count` drugiej tury bywa zaniżony (Ollama nie liczy tokenów z pamięci podręcznej promptu), więc kontrola opiera się na szacunku.
+- Zapis: pole `tury` (odpowiedź, myślenie, tokeny, czas, `num_predict`, ucięcie dla każdej tury); `odpowiedz` = obie odpowiedzi razem (do LanguageTool); tokeny i czas w wierszu = suma tur. Błąd w turze przerywa rozmowę, a `--wznow` powtarza ją w całości.
+- Ocena: **ślepe porównanie parami** przez człowieka (`e2_k6_porownanie.py`), na wzór oceny ludzkiej w MT-Bench. Pary odpowiadają pytaniom badawczym: **Q4 vs B4** (model), **Q8 vs B8** (model w drugiej kwantyzacji), **Q4 vs Q4T** (tryb myślenia). Par różniących się tylko kwantyzacją nie ma: w K1–K4 kwantyzacja nie dała żadnej istotnej różnicy, a każda para to 16 porównań do oceny ręcznej. Razem 48 porównań, 96 werdyktów, ok. 1,5 h oceny. **Zmienione w W24:** wszystkie porównania ocenia sędzia LLM, człowiek ocenia podzbiór 12 porównań do walidacji sędziego.
+- Zaślepienie: w każdej parze 8 porównań ma pierwszą konfigurację jako A i 8 jako B (losowo które), kolejność porównań przemieszana (seed 42), klucz w osobnym pliku. Nazwy modeli w odpowiedziach (np. „Jestem Bielik”) zastąpione „[model]”, liczba zamian w kluczu. Strona to jeden plik HTML bez zależności: Markdown lub surowy tekst, skróty klawiszowe, postęp w przeglądarce i w pobieranym pliku JSON, czas oceny każdego porównania.
+- Werdykt osobno dla tury 1 i 2 (A lepsza / remis / B lepsza). Kryteria dla oceniającego: przydatność, trafność, poprawność, głębia, kreatywność, szczegółowość, poprawność i naturalność polszczyzny; długość, pozycja i samo formatowanie nie są zaletą; w rozumowaniu zgodność z odpowiedzią wzorcową.
+- Metryki: odsetek wygranych X (remis = 0,5), odsetek wśród rozstrzygniętych z 95% CI Wilsona, **dokładny test znaków** (bez remisów). Osobno tura 1, tura 2 i **rozmowa** (wygrywa konfiguracja z większą liczbą wygranych tur). Rozmowy są niezależne, tury jednej rozmowy nie, więc wynik główny to „rozmowa” (n = 16 na parę). Rozbicie na podkategorie (n = 4) tylko opisowo. Przy kilku oceniających: wyniki dla każdego osobno i odsetek zgodnych werdyktów.
+- Ograniczenia: jeden oceniający (autor projektu), który zna style obu modeli z K1–K4, więc pełne zaślepienie nie jest możliwe (np. nawyk `**pogrubień**` i `\boxed{}` u Bielika). Odpowiedzi Q4 występują w dwóch parach (z B4 i z Q4T), więc oceniający może rozpoznać powtórzony tekst. Pusta, ucięta odpowiedź Q4T przegrywa z każdą niepustą. Sędzia LLM (W24) usuwa ograniczenie „jeden oceniający, który zna style modeli” dla wyniku głównego, ale ma własne skrzywienia (niżej).
+
+## W24. K6: sędzia LLM i walidacja na podzbiorze (2026-11-28)
+
+**Problem.** Odpowiedzi w parach często różnią się drobiazgami. 96 subtelnych werdyktów jednego, męczącego się oceniającego (~1,5 h) to głównie szum, a jedyny oceniający zna style modeli z K1–K4.
+
+**Decyzja** (podjęta przed policzeniem jakichkolwiek werdyktów, niezależna od wyników):
+- Wszystkie 48 porównań ocenia sędzia LLM: `benchmark/e2_sedzia.py`, model `gemini-4-hydrogen`, darmowy plan Gemini API. To wynik główny K6.
+- Człowiek ocenia na tej samej stronie **warstwowy podzbiór 12 porównań** (po 4 z każdej pary, `e2_k6_porownanie.py podzbior`, seed 42): **P03 P06 P08 P09 P10 P16 P18 P27 P32 P34 P36 P39**, zanim zobaczy werdykty sędziego. Do tego P01, P02, P04 i P05, ocenione przed decyzją W24 (pierwsze porównania w kolejności przemieszanej seedem, więc też losowe). Razem 16 porównań (pary: Q4:B4 5, Q8:B8 6, Q4:Q4T 5), 32 werdykty. `wyniki` z oboma plikami ocen podaje zgodność i kappę Cohena na wspólnych werdyktach.
+
+**Metodyka sędziego** (wzór: MT-Bench, Zheng i in. 2023 — tam sędzia LLM zgadzał się z ludźmi tak często jak ludzie między sobą):
+
+| Element | Ustalenie |
+|---|---|
+| Wejście | dane wbudowane w stronę porównań: te same strony A/B, nazwy modeli zastąpione „[model]”, odpowiedzi wzorcowe w rozumowaniu. Skrypt **nie czyta klucza**, więc zaślepienie wynika z konstrukcji |
+| Kryteria | identyczne z instrukcją dla człowieka na stronie (zgodność człowiek–sędzia jest porównywalna) |
+| Skrzywienie pozycją | każde porównanie w kolejności AB i BA (96 wywołań). Werdykt tury = zgodny w obu kolejnościach, inaczej remis. Odsetek zgodnych kolejności = miara stabilności sędziego |
+| Wywołanie | jedno na porównanie i kolejność, obie tury naraz (jak człowiek, który widzi całe porównanie). Odstępstwo od MT-Bench (tam tury osobno): połowa wywołań przy nieznanym limicie darmowego planu |
+| Format | structured output (schemat JSON): dla każdej tury uzasadnienie przed werdyktem `A` / `B` / `remis`; myślenie `high` |
+| Wybór modelu | inna rodzina niż Qwen i Bielik (brak faworyzowania „swoich” odpowiedzi), wielokrotnie silniejszy od modeli 4B, jedyny model Gemini 4 w darmowym planie (stan 2026-11-28), więc każdy odtworzy ocenę bez kosztów |
+| Dane | w darmowym planie Google używa treści do ulepszania produktów. Dopuszczalne: MT-Bench PL jest publiczny (Apache 2.0), odpowiedzi modeli nie zawierają danych osobowych |
+| Odtwarzalność | Gemini 4 ignoruje `temperature`, `top_p`, `top_k`, więc ocena nie jest deterministyczna. Każda surowa odpowiedź trafia do `results/e2_<data>_k6_sedzia_<model>_surowe.jsonl` (wersja modelu, poziom myślenia, SHA-1 instrukcji i promptu, tokeny). Skrypt odmawia dopisania wpisów z inną instrukcją lub poziomem myślenia do tego samego pliku |
+| Limity | darmowy plan nie publikuje RPD (widać je tylko w AI Studio, bywają zmieniane). Przy limicie na minutę skrypt czeka (`RetryInfo`), przy dziennym zapisuje postęp i kończy; wznowienie tym samym poleceniem po 9:00 (północ czasu pacyficznego). Model spoza darmowego planu (`limit: 0`) i błędy 400/403 przerywają przebieg od razu |
+| Klucz API | tylko zmienna środowiskowa `GEMINI_API_KEY`, nigdy w kodzie ani w repozytorium |
+
+**Przebieg (2026-11-28).** 96/96 wywołań bez błędów. Darmowy plan wyczerpał się po 17 wywołaniach (dzienny limit projektu ok. 17–20 zapytań), resztę (79) wykonano w płatnym planie: ten sam model i ta sama instrukcja, koszt 1,66 $. Wyniki i walidacja: `wyniki-e2.md`, K6.
+
+**Ograniczenia.** Sędzia LLM ma znane skrzywienia: pozycja (kontrolowana zamianą stron), długość odpowiedzi (tylko instrukcją), słabsza ocena rozumowania (stąd odpowiedzi wzorcowe). Zamiana niezgodnych kolejności na remis zmniejsza liczbę rozstrzygnięć, więc test znaków jest konserwatywny. Walidacja na 32 werdyktach ma szeroki przedział niepewności — raportujemy ją jako kontrolę, nie dowód równoważności z człowiekiem.
+
+Uruchomienie (folder `oesk`, aktywne `.venv`):
+
+```powershell
+python benchmark/e2_sedzia.py results/e2_20261124_190051_k6_porownania.html --limit 4   # próba: 2 porównania
+python benchmark/e2_sedzia.py results/e2_20261124_190051_k6_porownania.html             # całość; wznawia od miejsca przerwania
+python benchmark/e2_k6_porownanie.py wyniki results/e2_20261124_190051_k6_klucz.json results/e2_20261124_190051_k6_oceny_gemini-4-hydrogen.json results/k6_oceny_<imię>.json
+```
+
+Test na atrapie Gemini API (2026-11-28): 96 wywołań; limit na minutę z `RetryInfo` (czekanie i ponowienie), HTTP 500 (ponowienie), werdykt spoza schematu (zapis błędu, powtórzenie przy wznowieniu), limit dzienny (przerwanie i wznowienie od miejsca przerwania), `limit: 0` (przerwanie bez pliku ocen), odmowa mieszania poziomów myślenia; części `thought` w odpowiedzi pomijane. Zamiana stron sprawdzona sędzią zgodnym z samym sobą: 100% zgodnych kolejności po odwzorowaniu BA → AB. `wyniki` z plikiem sędziego i częściowym plikiem człowieka: zgodność i kappa liczone na wspólnych werdyktach.
+
 ## Przebieg
 
 - Parametry: `OPCJE_BAZOWE` (temperatura 0, seed 42, jawne próbkowanie, `num_ctx 4096`, `num_gpu 99`). `num_predict` 1024, dla Q4T 3072 (myślenie wlicza się do limitu).
 - Konfiguracje po kolei (Q4, Q4T, Q8, B4, B8): wyładowanie modeli, zapytanie rozgrzewające, kontrola udziału GPU, potem wszystkie zadania w jednej losowej kolejności (seed 42), takiej samej dla każdej konfiguracji. Przeplatanie jak w E1 niepotrzebne: temperatura GPU nie wpływa na treść odpowiedzi.
 - Każda odpowiedź zapisywana od razu (`_odpowiedzi.jsonl`), więc przerwany przebieg można dokończyć (`--wznow`). Odpowiedzi z błędem są przy wznowieniu powtarzane.
 - `--ocen` ocenia zapisane odpowiedzi ponownie aktualną wersją `ocena.py` bez uruchamiania modeli. Każda odpowiedź ma SHA-1 definicji zadania; zmiana zadania po przebiegu daje ostrzeżenie.
-- Odpowiedź z błędem generowania liczona jako błędna i raportowana w kolumnie `bledow`. Odpowiedzi ucięte limitem (`done_reason=length`) oceniane normalnie i zliczane osobno.
+- Odpowiedź z błędem generowania liczona jako błędna (w K5 i K6: bez oceny, do powtórzenia) i raportowana w kolumnie `bledow`. Odpowiedzi ucięte limitem (`done_reason=length`) oceniane normalnie i zliczane osobno.
 - Statystyka: trafność z 95% CI Wilsona (przy n = 20–50 i wynikach bliskich 0 lub 100% przybliżenie normalne zawodzi). Porównania par konfiguracji (test McNemara na tych samych zadaniach) w etapie analizy.
 
 Test na atrapie Ollamy (2026-11-24): zapis, wznowienie po błędzie HTTP 500, myślenie Q4T, ponowna ocena, podsumowanie — działa.
+
+Test K6 na atrapie Ollamy (2026-11-25): rozmowy dwuturowe (historia bez myślenia, `think` tylko u Qwena), wznowienie po błędzie w turze, zmniejszenie limitu tury 2 po długiej odpowiedzi Q4T (3072 → 1340, rozmowa mieści się w 4096), `--ocen`; skróty SHA-1 zadań K2 i K4 identyczne jak przed zmianą. Strona oceny sprawdzona w Chromium: 96 werdyktów kliknięciami i skrótami, zapis po odświeżeniu, pobranie i wczytanie pliku ocen, brak błędów JS; `wyniki` z dwoma oceniającymi i odrzucenie pliku z inną sygnaturą.
 
 ## Kolejne kroki
 
 1. ~~Przebieg K1 + K4~~ — zrobione 2026-11-24.
 2. ~~K2 i K3~~ — gotowe 2026-11-24, przebieg `--wznow` tego samego wieczoru.
-3. K5 (wybór pytań przez Bracie + skrypt ślepej oceny), K6 (MT-Bench PL + porównanie parami).
-4. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` dla K5 i K6.
+3. ~~K6 (MT-Bench PL + porównanie parami)~~ — zrobione 2026-11-28: sędzia LLM (96 wywołań), ręczna walidacja 16 porównań, wyniki w `wyniki-e2.md`.
+4. K5: wybór 15 z 26 kandydatów przez Bracie (pytania najczęstsze w praktyce) + ślepa ocena 0–3.
+5. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` (bez `--kategorie`, żeby meta zachowała skróty wszystkich plików zadań).
+6. LanguageTool (błędy na 100 słów w K4, K5, K6).

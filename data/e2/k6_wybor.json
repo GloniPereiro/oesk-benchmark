@@ -1,0 +1,137 @@
+{
+  "zbior": "lightblue/mt_bench_polish",
+  "rewizja": "7dead1f6aa3eb6393eaf097f86fb5a78c0e6088e",
+  "licencja": "apache-2.0",
+  "seed": 42,
+  "na_kategorie": 4,
+  "kategorie": {
+    "writing": "pisanie",
+    "roleplay": "odgrywanie ról",
+    "humanities": "humanistyka",
+    "reasoning": "rozumowanie"
+  },
+  "rozklad_zbioru": {
+    "coding": 10,
+    "extraction": 10,
+    "humanities": 10,
+    "math": 10,
+    "reasoning": 10,
+    "roleplay": 10,
+    "stem": 10,
+    "writing": 10
+  },
+  "pytania": [
+    {
+      "id": "K6-01",
+      "question_id": 81,
+      "category": "writing",
+      "wzorcowe": 0,
+      "sha1_tur": "ee9278cffe0064cd8a7eafa4f73f2d9b056e81ba"
+    },
+    {
+      "id": "K6-02",
+      "question_id": 82,
+      "category": "writing",
+      "wzorcowe": 0,
+      "sha1_tur": "7a123d2c2d2d4f9f60f707bf167faa5c2dc7e2e6"
+    },
+    {
+      "id": "K6-03",
+      "question_id": 85,
+      "category": "writing",
+      "wzorcowe": 0,
+      "sha1_tur": "8d56fd7bcca05a6d5f3ee21fc3615397b6711e2a"
+    },
+    {
+      "id": "K6-04",
+      "question_id": 90,
+      "category": "writing",
+      "wzorcowe": 0,
+      "sha1_tur": "3923bd0cacac369dd3bcd494aec65f172f7023d6"
+    },
+    {
+      "id": "K6-05",
+      "question_id": 92,
+      "category": "roleplay",
+      "wzorcowe": 0,
+      "sha1_tur": "3e4573353a95f1b7350ece1f629302e373b8cb2d"
+    },
+    {
+      "id": "K6-06",
+      "question_id": 93,
+      "category": "roleplay",
+      "wzorcowe": 0,
+      "sha1_tur": "0449c184f5c02ad1be0e3bf2c10600a90b2747b7"
+    },
+    {
+      "id": "K6-07",
+      "question_id": 94,
+      "category": "roleplay",
+      "wzorcowe": 0,
+      "sha1_tur": "23273b3ebffd3c0f4aca835be00d535fa50c9bd5"
+    },
+    {
+      "id": "K6-08",
+      "question_id": 96,
+      "category": "roleplay",
+      "wzorcowe": 0,
+      "sha1_tur": "a3d8f06c58872c21ded6ac042f8c435616837020"
+    },
+    {
+      "id": "K6-09",
+      "question_id": 151,
+      "category": "humanities",
+      "wzorcowe": 0,
+      "sha1_tur": "b849646154ad6e1174b581bf3ef101ddf891f09c"
+    },
+    {
+      "id": "K6-10",
+      "question_id": 152,
+      "category": "humanities",
+      "wzorcowe": 0,
+      "sha1_tur": "c78a8db490b26a8914c70ab597acecf1e6df5348"
+    },
+    {
+      "id": "K6-11",
+      "question_id": 157,
+      "category": "humanities",
+      "wzorcowe": 0,
+      "sha1_tur": "1f7ed4185847c94f44ce76013fb328952fdd0a90"
+    },
+    {
+      "id": "K6-12",
+      "question_id": 159,
+      "category": "humanities",
+      "wzorcowe": 0,
+      "sha1_tur": "63b6c1bd6f94ed64f074de9606c78cfd5d1bf673"
+    },
+    {
+      "id": "K6-13",
+      "question_id": 101,
+      "category": "reasoning",
+      "wzorcowe": 2,
+      "sha1_tur": "20942bfca163395bb44e9e84222722e2a21f5cdd"
+    },
+    {
+      "id": "K6-14",
+      "question_id": 102,
+      "category": "reasoning",
+      "wzorcowe": 2,
+      "sha1_tur": "5f91dc55b0e068cb4ebef3e5e74b50648031864b"
+    },
+    {
+      "id": "K6-15",
+      "question_id": 104,
+      "category": "reasoning",
+      "wzorcowe": 2,
+      "sha1_tur": "1da93efdf006a2d3c72bac0dce83c7bc29d6a478"
+    },
+    {
+      "id": "K6-16",
+      "question_id": 109,
+      "category": "reasoning",
+      "wzorcowe": 2,
+      "sha1_tur": "8cf2afee34c26f50ecd9ff23ebbb88454c6379d8"
+    }
+  ]
+}

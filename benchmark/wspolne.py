@@ -274,6 +274,60 @@ def zapytanie_strumien(konf: dict, prompt: str, opcje: dict, na_token=None):
     return koniec, "".join(tekst), (t_start, t_pierwszy, t_koniec)
 
 
+def zapytanie_czat_strumien(konf: dict, wiadomosci: list, opcje: dict):
+    """
+    Jak zapytanie_strumien, ale przez /api/chat z historią rozmowy (E2/K6: rozmowy dwuturowe).
+    wiadomosci: [{"role": "user" | "assistant", "content": ...}, ...]; szablon czatu modelu
+    nakłada Ollama, tak samo jak w /api/generate.
+    Zwraca (statystyki_serwera, tekst, (t_start, t_pierwszy_token, t_koniec)). Statystyki zawierają
+    dodatkowo "_fragmenty_odpowiedzi" (≈ tokeny samej odpowiedzi, bez myślenia; eval_count obejmuje
+    oba), a przy myśleniu "_myslenie" i "_fragmenty_myslenia".
+    """
+    payload = {"model": konf["model"], "messages": wiadomosci, "stream": True,
+               "options": opcje, "keep_alive": "15m"}
+    if konf["think"] is not None:
+        payload["think"] = konf["think"]
+
+    t_start = time.perf_counter()
+    t_pierwszy = None
+    tekst, myslenie = [], []
+    koniec = {}
+
+    def blad(komunikat):
+        t = time.perf_counter()
+        return BladGenerowania(komunikat, "".join(tekst), (t_start, t_pierwszy or t, t))
+
+    try:
+        with requests.post(f"{OLLAMA}/api/chat", json=payload, stream=True, timeout=900) as r:
+            if r.status_code >= 400:
+                raise blad(f"HTTP {r.status_code}: {r.text[:300]}")
+            for linia in r.iter_lines():
+                if not linia:
+                    continue
+                fragment = json.loads(linia)
+                if "error" in fragment:
+                    raise blad(fragment["error"])
+                wiadomosc = fragment.get("message") or {}
+                tresc, mysl = wiadomosc.get("content") or "", wiadomosc.get("thinking") or ""
+                if tresc or mysl:
+                    if t_pierwszy is None:
+                        t_pierwszy = time.perf_counter()
+                    if tresc:
+                        tekst.append(tresc)
+                    if mysl:
+                        myslenie.append(mysl)
+                if fragment.get("done"):
+                    koniec = fragment
+    except requests.RequestException as e:
+        raise blad(f"{type(e).__name__}: {e}") from e
+    t_koniec = time.perf_counter()
+    koniec["_fragmenty_odpowiedzi"] = len(tekst)
+    if myslenie:
+        koniec["_myslenie"] = "".join(myslenie)
+        koniec["_fragmenty_myslenia"] = len(myslenie)
+    return koniec, "".join(tekst), (t_start, t_pierwszy or t_koniec, t_koniec)
+
+
 def na_tps(liczba, czas_ns):
     return round(liczba / (czas_ns / 1e9), 2) if liczba and czas_ns else None
 

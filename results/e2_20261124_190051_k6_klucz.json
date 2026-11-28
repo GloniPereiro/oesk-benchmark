@@ -1,0 +1,351 @@
+{
+  "sygnatura": "b2398f8d5d42",
+  "utworzono": "2026-11-25T20:33:14",
+  "plik_odpowiedzi": "e2_20261124_190051_odpowiedzi.jsonl",
+  "seed": 42,
+  "pary": [
+    "Q4:B4",
+    "Q8:B8",
+    "Q4:Q4T"
+  ],
+  "liczba_porownan": 48,
+  "zamaskowane_nazwy": {},
+  "porownania": {
+    "P01": {
+      "para": "Q8:B8",
+      "zadanie": "K6-13",
+      "podkategoria": "rozumowanie",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P02": {
+      "para": "Q8:B8",
+      "zadanie": "K6-06",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P03": {
+      "para": "Q4:B4",
+      "zadanie": "K6-14",
+      "podkategoria": "rozumowanie",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P04": {
+      "para": "Q4:B4",
+      "zadanie": "K6-10",
+      "podkategoria": "humanistyka",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P05": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-02",
+      "podkategoria": "pisanie",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P06": {
+      "para": "Q8:B8",
+      "zadanie": "K6-11",
+      "podkategoria": "humanistyka",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P07": {
+      "para": "Q4:B4",
+      "zadanie": "K6-02",
+      "podkategoria": "pisanie",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P08": {
+      "para": "Q4:B4",
+      "zadanie": "K6-01",
+      "podkategoria": "pisanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P09": {
+      "para": "Q4:B4",
+      "zadanie": "K6-16",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P10": {
+      "para": "Q8:B8",
+      "zadanie": "K6-14",
+      "podkategoria": "rozumowanie",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P11": {
+      "para": "Q8:B8",
+      "zadanie": "K6-04",
+      "podkategoria": "pisanie",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P12": {
+      "para": "Q4:B4",
+      "zadanie": "K6-11",
+      "podkategoria": "humanistyka",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P13": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-07",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P14": {
+      "para": "Q8:B8",
+      "zadanie": "K6-10",
+      "podkategoria": "humanistyka",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P15": {
+      "para": "Q8:B8",
+      "zadanie": "K6-01",
+      "podkategoria": "pisanie",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P16": {
+      "para": "Q8:B8",
+      "zadanie": "K6-02",
+      "podkategoria": "pisanie",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P17": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-15",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P18": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-10",
+      "podkategoria": "humanistyka",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P19": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-12",
+      "podkategoria": "humanistyka",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P20": {
+      "para": "Q8:B8",
+      "zadanie": "K6-15",
+      "podkategoria": "rozumowanie",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P21": {
+      "para": "Q4:B4",
+      "zadanie": "K6-07",
+      "podkategoria": "odgrywanie ról",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P22": {
+      "para": "Q8:B8",
+      "zadanie": "K6-07",
+      "podkategoria": "odgrywanie ról",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P23": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-14",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P24": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-01",
+      "podkategoria": "pisanie",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P25": {
+      "para": "Q4:B4",
+      "zadanie": "K6-12",
+      "podkategoria": "humanistyka",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P26": {
+      "para": "Q8:B8",
+      "zadanie": "K6-05",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P27": {
+      "para": "Q8:B8",
+      "zadanie": "K6-16",
+      "podkategoria": "rozumowanie",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P28": {
+      "para": "Q4:B4",
+      "zadanie": "K6-09",
+      "podkategoria": "humanistyka",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P29": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-06",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P30": {
+      "para": "Q4:B4",
+      "zadanie": "K6-04",
+      "podkategoria": "pisanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P31": {
+      "para": "Q8:B8",
+      "zadanie": "K6-12",
+      "podkategoria": "humanistyka",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P32": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-16",
+      "podkategoria": "rozumowanie",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P33": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-13",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P34": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-11",
+      "podkategoria": "humanistyka",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P35": {
+      "para": "Q4:B4",
+      "zadanie": "K6-15",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P36": {
+      "para": "Q4:B4",
+      "zadanie": "K6-03",
+      "podkategoria": "pisanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P37": {
+      "para": "Q4:B4",
+      "zadanie": "K6-05",
+      "podkategoria": "odgrywanie ról",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P38": {
+      "para": "Q4:B4",
+      "zadanie": "K6-13",
+      "podkategoria": "rozumowanie",
+      "A": "Q4",
+      "B": "B4"
+    },
+    "P39": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-05",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P40": {
+      "para": "Q8:B8",
+      "zadanie": "K6-08",
+      "podkategoria": "odgrywanie ról",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P41": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-08",
+      "podkategoria": "odgrywanie ról",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P42": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-09",
+      "podkategoria": "humanistyka",
+      "A": "Q4",
+      "B": "Q4T"
+    },
+    "P43": {
+      "para": "Q8:B8",
+      "zadanie": "K6-03",
+      "podkategoria": "pisanie",
+      "A": "B8",
+      "B": "Q8"
+    },
+    "P44": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-04",
+      "podkategoria": "pisanie",
+      "A": "Q4T",
+      "B": "Q4"
+    },
+    "P45": {
+      "para": "Q4:B4",
+      "zadanie": "K6-06",
+      "podkategoria": "odgrywanie ról",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P46": {
+      "para": "Q8:B8",
+      "zadanie": "K6-09",
+      "podkategoria": "humanistyka",
+      "A": "Q8",
+      "B": "B8"
+    },
+    "P47": {
+      "para": "Q4:B4",
+      "zadanie": "K6-08",
+      "podkategoria": "odgrywanie ról",
+      "A": "B4",
+      "B": "Q4"
+    },
+    "P48": {
+      "para": "Q4:Q4T",
+      "zadanie": "K6-03",
+      "podkategoria": "pisanie",
+      "A": "Q4",
+      "B": "Q4T"
+    }
+  }
+}

@@ -57,8 +57,12 @@ from wspolne import (KONFIGURACJE, OPCJE_BAZOWE, BladGenerowania, kontrola_zasil
                      zapytanie_strumien)
 
 KONFIGURACJE_E2 = ["Q4", "Q4T", "Q8", "B4", "B8"]
-NUM_PREDICT = 1024          # wystarcza na każdą odpowiedź bez myślenia
+NUM_PREDICT = 1024          # odpowiedzi bez myślenia w K1-K4 i K6 (K5: NUM_PREDICT_KATEGORII)
 NUM_PREDICT_MYSLENIE = 3072  # myślenie + odpowiedź; prompt K1/K4 < 1000 tok, więc mieści się w num_ctx 4096
+# Limit dla kategorii z długimi odpowiedziami otwartymi (W25): przy 1024 tokenach 13 z 15 odpowiedzi
+# Qwena bez myślenia w K5 było uciętych, więc wynik mierzyłby limit, a nie wiedzę. W K5 wszystkie
+# konfiguracje mają ten sam limit 3072 (u Q4T, jak w K1-K4, mieści myślenie i odpowiedź).
+NUM_PREDICT_KATEGORII = {"K5": 3072}
 SEED_KOLEJNOSCI = 42
 # Rozmowy (K6): szacowanie długości kontekstu przed turą. Odpowiedzi modelu liczone dokładnie
 # (fragmenty strumienia ≈ tokeny), nowe polecenie szacowane zawyżająco (2,5 znaku na token;
@@ -106,8 +110,10 @@ def ocena_bledu(zadanie):
     return {"poprawna": False if zadanie["ocena"]["typ"] in OCENIAJACE else None, "uwaga": "błąd"}
 
 
-def opcje_dla(kid):
-    return {**OPCJE_BAZOWE, "num_predict": NUM_PREDICT_MYSLENIE if KONFIGURACJE[kid]["think"] else NUM_PREDICT}
+def opcje_dla(kid, kategoria=None):
+    if KONFIGURACJE[kid]["think"]:
+        return {**OPCJE_BAZOWE, "num_predict": NUM_PREDICT_MYSLENIE}
+    return {**OPCJE_BAZOWE, "num_predict": NUM_PREDICT_KATEGORII.get(kategoria, NUM_PREDICT)}
 
 
 # ---------------------------------------------------------------------------
@@ -219,8 +225,10 @@ def wykonaj(kid, zadanie):
             "sha1_zadania": zadanie["sha1_zadania"], "blad": None}
     if "tury" in zadanie:
         return wykonaj_rozmowe(kid, zadanie, wpis)
+    opcje = opcje_dla(kid, zadanie["kategoria"])
+    wpis["num_predict"] = opcje["num_predict"]
     try:
-        s, tekst, (t0, t1, t2) = zapytanie_strumien(konf, zadanie["prompt"], opcje_dla(kid))
+        s, tekst, (t0, t1, t2) = zapytanie_strumien(konf, zadanie["prompt"], opcje)
     except BladGenerowania as e:
         s, tekst, (t0, t1, t2) = {}, e.tekst, e.czasy
         wpis["blad"] = str(e)[:300]
@@ -238,7 +246,7 @@ def wykonaj(kid, zadanie):
     wpis["ucieta"] = wpis["done_reason"] == "length"
     # Prompt + limit odpowiedzi > num_ctx: Ollama może po cichu uciąć prompt (W13).
     wpis["ryzyko_kontekstu"] = bool(wpis["tokeny_promptu"] and
-                                    wpis["tokeny_promptu"] + opcje_dla(kid)["num_predict"] > OPCJE_BAZOWE["num_ctx"])
+                                    wpis["tokeny_promptu"] + opcje["num_predict"] > OPCJE_BAZOWE["num_ctx"])
     wpis["ocena"] = ocen(zadanie, tekst) if wpis["blad"] is None else ocena_bledu(zadanie)
     return wpis
 
@@ -410,6 +418,7 @@ def main():
     meta = {**meta_poprzednia, **meta, "eksperyment": "E2", "commit_git": commit_git(),
             "opis_warunkow": args.opis or meta_poprzednia.get("opis_warunkow", ""),
             "opcje_modelu": OPCJE_BAZOWE, "num_predict": NUM_PREDICT, "num_predict_myslenie": NUM_PREDICT_MYSLENIE,
+            "num_predict_kategorii": NUM_PREDICT_KATEGORII,
             "konfiguracje": {k: KONFIGURACJE[k] for k in konfiguracje}, "pliki_zadan_sha1": skroty,
             "liczba_zadan": len(zadania), "seed_kolejnosci": SEED_KOLEJNOSCI, "zasilanie_start": zasilanie,
             "wznowienia": meta_poprzednia.get("wznowienia", []) + ([datetime.now().isoformat(timespec="seconds")]

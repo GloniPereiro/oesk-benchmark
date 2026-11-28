@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5: zestaw 15 pytań gotowy do przebiegu** (`k5-pytania.md`).
+Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5: zestaw 15 pytań i strona oceny gotowe; ponowny przebieg z limitem 3072 (W25)**.
 
 ## Pliki
 
@@ -21,6 +21,7 @@ Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone
 | `benchmark/e2_k6_porownanie.py` | K6: `przygotuj` (strona HTML do ślepej oceny + klucz), `wyniki` (odsetek wygranych, test znaków, zgodność i kappa Cohena oceniających), `podzbior` (porównania do walidacji sędziego) |
 | `benchmark/e2_sedzia.py` | K6: sędzia LLM (Gemini API) na danych ze strony porównań, obie kolejności A/B, wznawianie (W24) |
 | `benchmark/e2_zadania_k5.py` | K5: 15 pytań z wzorcami i rubrykami 0–3 (jedno źródło) → `data/e2/k5.jsonl` i `docs/k5-pytania.md` |
+| `benchmark/e2_k5_ocena.py` | K5: `przygotuj` (strona HTML do ślepej oceny 0–3 + klucz), `wyniki` (średnie z CI bootstrap, rozkład ocen, pary: test Wilcoxona, zgodność oceniających: kappa ważona) |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
 Zmiany w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian. Dla K6 doszła osobna funkcja `zapytanie_czat_strumien` (`/api/chat` z historią rozmowy); `zapytanie_strumien` bez zmian.
@@ -71,7 +72,8 @@ Wzór: IFEval (Zhou i in. 2023), reguły sprawdzane programem, bez oceny przez c
 - Kryterium wyboru: problemy najczęstsze w praktyce **i znane oceniającemu z własnej pracy**. Ocena ślepa 0–3 wymaga, żeby ekspert rozpoznał poprawną odpowiedź, dlatego odpadły tematy spoza jego doświadczenia (np. restart kamery PoE w nocy, odbicie IR od kopuły, WDR a BLC), choć były na liście kandydatów.
 - Każde pytanie: jednoznaczny kontekst CCTV w treści (W11), jedno polecenie na końcu, wzorzec obejmujący wszystkie poprawne odpowiedzi i rubryka 0–3 z konkretnymi elementami. Zasady wspólne (błąd merytoryczny −1 poziom, elementy wykluczone treścią bez punktów, liczy się treść, nie długość) są zapisane w polu `ocena` każdego zadania, więc wchodzą do SHA-1 zadania.
 - Poprawki przed zamrożeniem (2026-11-28): kontekst „kamery IP CCTV” wprost w pytaniach o uplink, strumienie, NTP, VLAN i zdalny dostęp; w pytaniu o uplink dopisane „Jeśli nie, co zaproponujesz?”, bo rubryka nagradza rozwiązanie; w wzorcu uplinku: rezygnacja ze strumienia pomocniczego nie wystarcza (192 Mb/s).
-- Prompt = samo pytanie, bez dodatkowych poleceń (jak w K6). Te same `OPCJE_BAZOWE` i limity tokenów co w K1–K4.
+- Prompt = samo pytanie, bez dodatkowych poleceń (jak w K6). Te same `OPCJE_BAZOWE` co w K1–K4, ale limit odpowiedzi **3072 tokeny dla wszystkich konfiguracji** (W25).
+- Ocena (`e2_k5_ocena.py`): ślepa, po jednej odpowiedzi na ekranie, odpowiedzi jednego pytania po kolei; kolejność pytań i odpowiedzi losowa (seed 42), identyfikatory O01–O75, klucz osobno, nazwy modeli zamaskowane. Informacja o ucięciu nie jest pokazywana (zdradzałaby konfigurację). Ocena 0–3 już po odjęciu poziomu za błąd merytoryczny, osobne pole „błąd merytoryczny” do analizy. Metryki: średnia z 95% CI (bootstrap), rozkład ocen, odsetek ocen ≥ 2, pary konfiguracji na tych samych pytaniach (dokładny test Wilcoxona, n = 15). Strona sprawdzona w Chromium: oceny klawiszami i kliknięciem, zapis po odświeżeniu, pobranie pliku, brak błędów JS.
 
 ## K6. Rozmowa (MT-Bench PL)
 
@@ -123,6 +125,17 @@ python benchmark/e2_k6_porownanie.py wyniki results/e2_20261124_190051_k6_klucz.
 
 Test na atrapie Gemini API (2026-11-28): 96 wywołań; limit na minutę z `RetryInfo` (czekanie i ponowienie), HTTP 500 (ponowienie), werdykt spoza schematu (zapis błędu, powtórzenie przy wznowieniu), limit dzienny (przerwanie i wznowienie od miejsca przerwania), `limit: 0` (przerwanie bez pliku ocen), odmowa mieszania poziomów myślenia; części `thought` w odpowiedzi pomijane. Zamiana stron sprawdzona sędzią zgodnym z samym sobą: 100% zgodnych kolejności po odwzorowaniu BA → AB. `wyniki` z plikiem sędziego i częściowym plikiem człowieka: zgodność i kappa liczone na wspólnych werdyktach.
 
+## W25. Limit tokenów za mały dla odpowiedzi otwartych (2026-11-28)
+
+**Problem.** `NUM_PREDICT = 1024` dobrano do K1–K4 z założeniem, że wystarcza na każdą odpowiedź bez myślenia. W K5 (pytania otwarte) to założenie nie zachodzi: limit uciął **13 z 15 odpowiedzi Q4 i Q8** (Qwen pisze długo, ok. 3300 znaków do miejsca ucięcia), 1 z 30 odpowiedzi Bielika i 6 z 15 odpowiedzi Q4T (limit 3072 na myślenie i odpowiedź, jedna odpowiedź pusta). Oba modele kodują polski podobnie (ok. 3,2–3,6 znaku na token), więc to różnica długości odpowiedzi, a nie tokenizera. Ocena 0–3 mierzyłaby limit, a nie wiedzę, czyli wynik byłby błędny — to poprawka konieczna w rozumieniu sekcji 7 planu.
+
+**Decyzja** (przed jakąkolwiek oceną K5):
+- K5: jeden limit **3072 tokenów dla wszystkich konfiguracji** (`NUM_PREDICT_KATEGORII` w `e2_jakosc.py`; u Q4T bez zmian, mieści myślenie i odpowiedź). Prompty K5 mają poniżej 150 tokenów, więc limit mieści się w `num_ctx 4096`. Limit jest zapisywany przy każdej odpowiedzi (`num_predict`) i w meta.
+- K5 uruchamiany ponownie w osobnym pliku wyników (`--kategorie K5`). Odpowiedzi K5 z limitem 1024 zostają w `e2_20261124_190051_odpowiedzi.jsonl` jako dowód problemu i nie są oceniane.
+- K6 bez ponownego przebiegu. Ucięte tury bez myślenia: Q4 6/32, Q8 7/32, B4 2/32, B8 1/32 (Q4T 17/32 to znany koszt myślenia). Kontrola odporności: po wykluczeniu rozmów, w których ucięta jest tura Qwena lub Bielika bez myślenia (6 z 16 w obu parach), wniosek się nie zmienia — Q4 vs B4 4/4/2 (p = 0,69), Q8 vs B8 4/3/3 (p = 1,0). Ucięcia lekko przesuwają wynik na niekorzyść Qwena, ale żadna para nie staje się istotna (`wyniki-e2.md`, K6).
+
+**Wniosek metodyczny:** limit tokenów trzeba dobrać do rodzaju zadania i po przebiegu, przed oceną, sprawdzić odsetek ucięć w każdej konfiguracji.
+
 ## Przebieg
 
 - Parametry: `OPCJE_BAZOWE` (temperatura 0, seed 42, jawne próbkowanie, `num_ctx 4096`, `num_gpu 99`). `num_predict` 1024, dla Q4T 3072 (myślenie wlicza się do limitu).
@@ -141,6 +154,6 @@ Test K6 na atrapie Ollamy (2026-11-25): rozmowy dwuturowe (historia bez myśleni
 1. ~~Przebieg K1 + K4~~ — zrobione 2026-11-24.
 2. ~~K2 i K3~~ — gotowe 2026-11-24, przebieg `--wznow` tego samego wieczoru.
 3. ~~K6 (MT-Bench PL + porównanie parami)~~ — zrobione 2026-11-28: sędzia LLM (96 wywołań), ręczna walidacja 16 porównań, wyniki w `wyniki-e2.md`.
-4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`). Do zrobienia: przebieg (punkt 5) i ślepa ocena 0–3 (narzędzie oceny do przygotowania).
+4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`); ~~pierwszy przebieg (limit 1024)~~ — odrzucony, W25. Do zrobienia: przebieg `--kategorie K5` z limitem 3072, `e2_k5_ocena.py przygotuj`, ślepa ocena 0–3, `wyniki`.
 5. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` (bez `--kategorie`, żeby meta zachowała skróty wszystkich plików zadań).
 6. LanguageTool (błędy na 100 słów w K4, K5, K6).

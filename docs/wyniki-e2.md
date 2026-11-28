@@ -105,6 +105,7 @@ Odsetek X: wygrane X + 0,5 × remisy. 95% CI*: Wilson dla odsetka wygranych X w�
 - **Sędzia zgadza się z człowiekiem na poziomie raportowanym w MT-Bench** (66% z remisami, 83% bez remisów). Kappa 0,46 to zgodność umiarkowana (skala Landisa i Kocha: 0,41–0,60). Porównanie z MT-Bench jest orientacyjne: tam angielski, modele o większych różnicach jakości i ok. 1300 głosów, tu 32.
 - Zgodność jest najniższa w parach Qwen vs Bielik (12/22), gdzie odpowiedzi różnią się drobiazgami. Rozbieżności to tam głównie remis vs wygrana, a przeciwnych werdyktów jest mało (4/32).
 - Skrzywienie pozycją i długością: słabe i nieistotne. Puste odpowiedzi sędzia ocenia zgodnie z regułą.
+- **Ucięcia odpowiedzi bez myślenia (W25)** nie zmieniają wniosku. Ucięte tury: Q4 6/32, Q8 7/32, B4 2/32, B8 1/32. Po wykluczeniu rozmów z uciętą turą Qwena lub Bielika (6 z 16 w każdej parze): Q4 vs B4 4/4/2 (p = 0,69), Q8 vs B8 4/3/3 (p = 1,0). Ucięcia lekko szkodzą Qwenowi, ale żadna para nie staje się istotna.
 - **Wniosek „brak różnicy” nie zależy od oceniającego.** Na swoim podzbiorze człowiek też nie znalazł istotnych różnic (rozmowa: Q4 vs B4 1/1/3, Q8 vs B8 2/2/2, p ≥ 0,63; Q4 vs Q4T 4/0/1, p = 0,38).
 
 ### Wnioski K6

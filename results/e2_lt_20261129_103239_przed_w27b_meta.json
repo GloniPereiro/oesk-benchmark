@@ -1,0 +1,73 @@
+{
+  "skrypt": "e2_languagetool.py",
+  "data": "2026-11-29T10:33:49",
+  "czas_s": 70.1,
+  "languagetool": {
+    "wersja": "6.8",
+    "sha256_zip": "6a7f6b67b779ae9505f7579f0c41453ea8d1bd72ae750bdc2c55ba974281467d",
+    "jezyk": "pl-PL",
+    "serwer": {
+      "name": "LanguageTool",
+      "version": null,
+      "buildDate": null,
+      "apiVersion": 1,
+      "premium": false,
+      "premiumHint": "You might be missing errors only the Premium version can find. Contact us at support<at>languagetoolplus.com.",
+      "status": ""
+    }
+  },
+  "language_tool_python": "3.4.0",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "python": "3.13.18",
+  "system": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "zrodla": [
+    {
+      "plik": "results/e2_20261124_190051_odpowiedzi.jsonl",
+      "kategorie": [
+        "K4",
+        "K6"
+      ],
+      "sha1": "34450e1003b262a32db3bb41c6fa469b265c54ad"
+    },
+    {
+      "plik": "results/e2_20261128_223952_odpowiedzi.jsonl",
+      "kategorie": [
+        "K5"
+      ],
+      "sha1": "8af9418c04ff74904bfe21e85785fa536f60e0e3"
+    }
+  ],
+  "zadania_wykluczone_k4": {
+    "K4-03": [
+      "json_obiekt"
+    ],
+    "K4-06": [
+      "wielkie_litery"
+    ],
+    "K4-09": [
+      "bez_przecinkow"
+    ],
+    "K4-10": [
+      "json_lista"
+    ],
+    "K4-12": [
+      "male_litery"
+    ],
+    "K4-16": [
+      "json_obiekt"
+    ],
+    "K4-20": [
+      "male_litery"
+    ]
+  },
+  "odpowiedzi": 255,
+  "sprawdzone": 212,
+  "pominiete": {
+    "k4_regula_male_litery": 10,
+    "k4_regula_wielkie_litery": 5,
+    "k4_regula_json_obiekt": 10,
+    "k4_regula_json_lista": 5,
+    "k4_regula_bez_przecinkow": 5,
+    "pusta": 8
+  }
+}

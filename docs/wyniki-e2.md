@@ -1,4 +1,4 @@
-# Wyniki E2: K1–K4 (2026-11-24), K6 (2026-11-28) i K5 (2026-11-29), dom
+# Wyniki E2: K1–K4 (2026-11-24), K6 (2026-11-28), K5 i LanguageTool (2026-11-29), dom
 
 Pliki: `results/e2_20261124_190051_*` (jeden przebieg, dwie sesje). Sesja 1 (19:00–20:20): K1 + K4, 350 odpowiedzi, commit `971eba3`, 79 min (Q4T 62 min). Sesja 2 (`--wznow`, 21:23–22:10): K2 + K3, 200 odpowiedzi. Razem 550 odpowiedzi, 0 błędów, wszystkie konfiguracje w 100% na GPU, żaden prompt nie przekroczył kontekstu (maks. 934 tokeny w K3).
 
@@ -66,6 +66,7 @@ McNemar K3: Q4 vs Q4T 0 / 8 (p = 0,008); Q4 vs B4 4 / 2 (p = 0,69). Wszystkie po
 | Q8 zamiast Q4 | nieuzasadnione | brak zysku jakości w K1–K4, −28% szybkości (E1) |
 | Rozmowa, pisanie, odgrywanie ról (czat) | bez rozstrzygnięcia | K6: żadna para nie różni się istotnie (p ≥ 0,23), sędzia LLM zwalidowany na podzbiorze |
 | Wiedza dziedzinowa CCTV i sieci | **Q4T**, ale tylko z weryfikacją | K5: 1,80 vs 1,27 (Q4), p = 0,021; wszystkie konfiguracje słabe (≤ 1,8/3), błędy merytoryczne w 68/75 odpowiedzi |
+| Poprawność polszczyzny (teksty dla ludzi bez korekty) | **B4 lub B8** | LanguageTool: 0,28–0,36 vs 0,77–0,86 błędu na 100 słów, p < 0,0001; różnica głównie w pisowni |
 
 ## K6. Rozmowa (MT-Bench PL), sędzia LLM (2026-11-28)
 
@@ -166,6 +167,67 @@ Najtrudniejsze pytania (średnia sędziego wszystkich konfiguracji): K5-15 prawo
 - **Tryb myślenia to jedyna istotna różnica** (Q4T lepszy w 9 pytaniach, gorszy w 1, p = 0,021), mimo 6 uciętych odpowiedzi. Q4T ma też najmniej odpowiedzi z błędami (10/15). Ten sam wzór co w K3.
 - **Qwen vs Bielik: brak istotnej różnicy** (p = 0,56 i 0,23); opisowo Qwen nieco wyżej (1,27–1,40 vs 1,07). Przewaga „gospodarza” Bielika w języku polskim nie przekłada się na wiedzę dziedzinową.
 - **Kwantyzacja bez wpływu** (Q4 vs Q8 p = 0,63, B4 vs B8 p = 1,0), jak w K1–K4 i K6.
+
+## Błędy językowe: LanguageTool (2026-11-29)
+
+Metodyka: `e2-jakosc.md`, W27. Pliki: `results/e2_lt_20261129_103826_*` (wynik główny) i `results/e2_lt_20261129_103239_przed_w27b_*` (przed poprawką cudzysłowów, W27b). 212 odpowiedzi: K4 13 zadań, K5 15, K6 16; Q4T bez 8 pustych odpowiedzi.
+
+### Wyniki (błędy na 100 słów, K4 + K5 + K6)
+
+| Konf. | Słowa | Błędy / 100 słów | 95% CI | Pisownia | Gramatyka | Leksyka | Interpunkcja | Odp. z błędem | Przed W27b |
+|---|---|---|---|---|---|---|---|---|---|
+| Q4 | 18 236 | 0,86 | 0,72–1,01 | 0,54 | 0,14 | 0,02 | 0,15 | 80% | 1,93 |
+| Q4T | 14 293 | 0,77 | 0,61–0,91 | 0,48 | 0,17 | 0,02 | 0,10 | 69% | 1,62 |
+| Q8 | 18 126 | 0,78 | 0,63–0,97 | 0,45 | 0,15 | 0,02 | 0,17 | 75% | 1,96 |
+| B4 | 12 171 | **0,36** | 0,23–0,49 | 0,07 | 0,17 | 0,01 | 0,12 | 46% | 0,41 |
+| B8 | 12 277 | **0,28** | 0,16–0,42 | 0,05 | 0,07 | 0,01 | 0,15 | 36% | 0,31 |
+
+| Kategoria | Q4 | Q4T | Q8 | B4 | B8 |
+|---|---|---|---|---|---|
+| K4 (krótkie odpowiedzi, n = 13) | 0,52 | 0,54 | 0,63 | 0,28 | 0,32 |
+| K5 (n = 15) | 0,82 | 0,61 | 0,65 | 0,22 | 0,15 |
+| K6 (n = 16) | 0,92 | 0,97 | 0,93 | 0,49 | 0,36 |
+
+### Porównania sparowane (te same zadania, dokładny test Wilcoxona)
+
+| Para | n | X mniej błędów / remis / Y mniej | Śr. różnica X − Y [na 100 słów] | p |
+|---|---|---|---|---|
+| **Q4 vs B4** | 44 | 2 / 8 / 34 | +0,57 | **< 0,0001** |
+| **Q8 vs B8** | 44 | 3 / 11 / 30 | +0,57 | **< 0,0001** |
+| Q4 vs Q4T | 36 | 12 / 6 / 18 | +0,12 | 0,29 |
+| Q4 vs Q8 | 44 | 16 / 6 / 22 | −0,01 | 0,42 |
+| B4 vs B8 | 44 | 10 / 20 / 14 | −0,01 | 0,49 |
+
+Qwen vs Bielik w kategoriach: K5 15/15 i 14/15 zadań z większą liczbą błędów u Qwena (p = 0,0001 w obu kwantyzacjach), K6 15/16 i 14/16 (p = 0,0002 i 0,005), K4 nieistotne (p = 0,31 i 0,63; krótkie teksty, 8–9 remisów).
+
+### Kontrola odporności
+
+| Wariant | Q4 | Q4T | Q8 | B4 | B8 | p: Q4 vs B4 | p: Q8 vs B8 |
+|---|---|---|---|---|---|---|---|
+| główny (wyjątki automatyczne + słownik) | 0,86 | 0,77 | 0,78 | 0,36 | 0,28 | < 0,0001 | < 0,0001 |
+| bez słownika (tylko wyjątki automatyczne) | 1,67 | 2,00 | 1,64 | 1,32 | 1,08 | 0,005 | 0,003 |
+| bez żadnych wyjątków (surowy LanguageTool) | 2,93 | 3,37 | 2,76 | 2,67 | 2,19 | 0,29 | 0,10 |
+| przed W27b (cudzysłowy liczone jako interpunkcja) | 1,93 | 1,62 | 1,96 | 0,41 | 0,31 | < 0,0001 | < 0,0001 |
+
+### Typografia cudzysłowów (poza wynikiem)
+
+| Konf. | Cytaty otwarte „ | Zamknięte ” lub “ | „ bez pary (zamknięte prostym ") | Cudzysłowy proste " |
+|---|---|---|---|---|
+| Q4 | 99 | 0 | 99 (100%) | 272 |
+| Q4T | 63 | 2 | 61 (97%) | 254 |
+| Q8 | 106 | 0 | 106 (100%) | 228 |
+| B4 | 8 | 11 | 0 | 137 |
+| B8 | 4 | 2 | 2 | 132 |
+
+### Wnioski LanguageTool
+
+- **Bielik pisze poprawniejszą polszczyzną: ok. 2,4 raza mniej błędów na 100 słów** (0,28–0,36 vs 0,77–0,86), w obu kwantyzacjach, w K5 i K6 prawie w każdym zadaniu (łącznie p < 0,0001). To pierwsza kategoria, w której widać przewagę „gospodarza”, zgodnie z obserwacją z testu wstępnego (W7). U Qwena to średnio jeden błąd na 115–130 słów, u Bielika jeden na 280–360 słów.
+- **Różnica to prawie wyłącznie pisownia.** Wyrazy nieistniejące i źle odmienione zdarzają się u Qwena ok. 8 razy częściej (0,45–0,54 vs 0,05–0,07 na 100 słów), np. „natychkastiwej”, „infraczerwionej”, „nagraniów”, „pingsować”, „powinieneście”. Są też słowa z mieszanym alfabetem („osobисто”, „powinny遵循”). W gramatyce i interpunkcji różnic nie ma (0,07–0,17 i 0,10–0,17), a tam LanguageTool ma najwięcej fałszywych alarmów.
+- **Kontrola trafności wzmacnia wniosek.** Zgłoszenia u Qwena są trafne częściej (20/30) niż u Bielika (4/10). Po odjęciu fałszywych alarmów różnica byłaby więc większa, nie mniejsza (orientacyjnie, próba 40 zgłoszeń).
+- **Wniosek nie zależy od słownika**, czyli od jedynej decyzji oceniającego: bez słownika p = 0,005 i 0,003. Zależy natomiast od pominięcia skrótów, nazw i słów z polecenia. Surowy LanguageTool nie rozróżnia modeli (p = 0,29 i 0,10), bo w tekstach technicznych większość jego zgłoszeń pisowni to fałszywe alarmy (NVR, RTSP, Hikvision, imiona z MT-Bench).
+- **Tryb myślenia i kwantyzacja bez wpływu** (Q4 vs Q4T p = 0,29, Q4 vs Q8 p = 0,42, B4 vs B8 p = 0,49), jak w K1–K6.
+- **Poprawna polszczyzna nie przekłada się na ocenę całościową.** W K6 sędzia nie znalazł różnicy Qwen–Bielik (p = 1,0), a w K5 Qwen był opisowo wyżej. Błędy Qwena są widoczne przy czytaniu, ale rzadko zmieniają sens odpowiedzi.
+- **Typografia:** Qwen otwiera cytat polskim „ i zamyka prostym " w 97–100% przypadków. Przed poprawką W27b ten jeden nawyk ponad dwukrotnie zawyżał jego wynik (Q4: 1,93 vs 0,86).
 
 ## W23. Poprawki oceny po przeglądzie odpowiedzi
 

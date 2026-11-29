@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5 zmierzone** (limit 3072, W25; sędzia LLM + walidacja ekspercka, W26).
+Wersja: 2026-11-29. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5 zmierzone** (limit 3072, W25; sędzia LLM + walidacja ekspercka, W26), **błędy językowe zmierzone** (LanguageTool, W27).
 
 ## Pliki
 
@@ -23,6 +23,9 @@ Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone
 | `benchmark/e2_zadania_k5.py` | K5: 15 pytań z wzorcami i rubrykami 0–3 (jedno źródło) → `data/e2/k5.jsonl` i `docs/k5-pytania.md` |
 | `benchmark/e2_k5_ocena.py` | K5: `przygotuj` (strona HTML do ślepej oceny 0–3 + klucz), `wyniki` (średnie z CI bootstrap, rozkład ocen, pary: test Wilcoxona, zgodność oceniających: kappa ważona) |
 | `benchmark/e2_sedzia_k5.py` | K5: sędzia LLM (Gemini API) z rubryką 0–3 na danych ze strony oceny, wznawianie (W26) |
+| `benchmark/e2_languagetool.py` | błędy językowe w K4, K5, K6 (LanguageTool 6.8, `pl-PL`): `sprawdz`, `slowa` (ślepa lista do słownika), `wyniki` (błędy na 100 słów, pary, warianty odporności, typografia cudzysłowów), `porownaj` (zgodność dwóch przebiegów), W27 |
+| `benchmark/test_e2_languagetool.py` | testy przygotowania tekstu i klasyfikacji zgłoszeń (bez LanguageTool) |
+| `data/e2/lt_slownik.txt` | słownik dziedzinowy: 330 słów zgłaszanych przez LanguageTool, które nie są błędem (nazwy, żargon IT, wyrazy obce), z kryteriami w nagłówku |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
 Zmiany w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian. Dla K6 doszła osobna funkcja `zapytanie_czat_strumien` (`/api/chat` z historią rozmowy); `zapytanie_strumien` bez zmian.
@@ -164,6 +167,53 @@ Test na atrapie Gemini API (2026-11-28): 96 wywołań; limit na minutę z `Retry
 
 Test na atrapie Gemini API (2026-11-29): 75 wywołań; limit na minutę (czekanie), ocena spoza zakresu (błąd i powtórzenie przy wznowieniu), ocena jako liczba 3.0 (akceptowana), limit dzienny (przerwanie i wznowienie), plik ocen w formacie strony; `e2_k5_ocena.py wyniki` z plikiem sędziego i częściowym plikiem człowieka liczy zgodność i kappę ważoną na wspólnych odpowiedziach. Sędzia K6 po zmianie `wywolaj` (parametry instrukcji i schematu) działa bez zmian.
 
+## W27. Błędy językowe: LanguageTool (2026-11-29)
+
+**Cel.** Metryka z planu: liczba błędów językowych na 100 słów w odpowiedziach otwartych (K4, K5, K6). Mierzy poprawność polszczyzny niezależnie od treści, którą oceniają K5 i K6.
+
+**Decyzje** (przed policzeniem wyników konfiguracji). Klasyfikację zgłoszeń sprawdziliśmy na tekście testowym z celowymi błędami i terminami CCTV, bez odpowiedzi modeli.
+
+| Element | Ustalenie |
+|---|---|
+| Narzędzie | LanguageTool **6.8** (wydanie z ustaloną wersją; SHA-256 archiwum sprawdzana z manifestem pakietu), `pl-PL`, reguły domyślne, lokalny serwer przez `language_tool_python` 3.4.0; wymaga Javy 17+ |
+| Teksty | ostateczne odpowiedzi, bez tekstu myślenia Q4T; K6: obie tury razem; K5 z przebiegu z limitem 3072 (W25). Pominięte: 8 pustych odpowiedzi Q4T (5 w K4, 3 w K6) |
+| K4 | pominięte zadania, których reguły wymuszają tekst niezgodny z ortografią albo niebędący prozą: wielkie litery (K4-06), małe litery (K4-12, K4-20), bez przecinków (K4-09), JSON (K4-03, K4-10, K4-16). Zostaje 13 zadań |
+| Przygotowanie tekstu | usunięte bloki kodu, kod w linii, LaTeX, adresy URL, HTML i znaczniki Markdown; linie i komórki tabel jako osobne akapity. Mierzymy język, nie formatowanie |
+| Grupy | **pisownia** (SPELLING, TYPOS, PRAWDOPODOBNE_LITEROWKI, CASING, PHONETICS), **gramatyka** (GRAMMAR, GENDER, SYNTAX, WORD_ORDER, MISC), **leksyka** (STYLE – błędy leksykalne, REDUNDANCY – pleonazmy, CONFUSED_WORDS – frazeologia), **interpunkcja** (PUNCTUATION). Wynik główny to suma czterech grup. Poza wynikiem: TYPOGRAPHY, NUMBERS, SEMANTICS (wyrazy modne), zgłoszenia typu `whitespace`, UPPERCASE_SENTENCE_START (punkt listy małą literą to norma), PL_WORD_REPEAT (powtórzenia, styl) |
+| Terminy techniczne | słownik LanguageTool nie zna skrótów i nazw. Zgłoszenie pisowni jest pomijane automatycznie, gdy token ma cyfrę, co najmniej 2 wielkie litery (NVR, PoE, VLAN-u), znak adresu lub ścieżki albo występuje w poleceniu zadania (imiona z MT-Bench, celowe błędy w tekście do poprawienia) |
+| Słownik dziedzinowy | pozostałe 494 zgłoszone słowa trafiły na ślepą listę (`slowa`: słowo, liczba wystąpień, przykład kontekstu, bez konfiguracji). 324 poprawne (nazwy własne, żargon IT, poprawnie zapisane wyrazy obce) → `data/e2/lt_slownik.txt`. 170 zostaje błędami: literówki, wyrazy nieistniejące i źle odmienione, kalki, mieszane alfabety, angielskie słowa wpięte w polskie zdanie. Listę ocenił Claude przed wyliczeniem wyników konfiguracji; kryteria są w nagłówku pliku, więc Bracie może ją przejrzeć |
+| Statystyka | wskaźnik zbiorczy (suma błędów / suma słów × 100) z 95% CI bootstrap (10 000 losowań odpowiedzi w obrębie K4, K5, K6, seed 42), mediana wskaźnika odpowiedzi, odsetek odpowiedzi z błędem; pary na tych samych zadaniach: bilans i dokładny test Wilcoxona różnic wskaźników (jak w K5) |
+| Kontrola odporności | ten sam wynik bez słownika i bez żadnych wyjątków pisowni |
+
+**W27b. Poprawka po pierwszym przeliczeniu: kształt cudzysłowów.** W pierwszym wyniku (`e2_lt_20261129_103239_przed_w27b_*`) u Qwena ponad połowę zgłoszeń dała jedna reguła, `PL_UNPAIRED_BRACKETS` (Q4: 197 z 352). Przyczyna: Qwen zapisuje cytaty jako „tekst" (polski cudzysłów otwierający, prosty zamykający). LanguageTool zgłasza wtedy oba znaki jako niesparowane, a do tego poprawnie domknięty nawias, w którym stoi taki cytat. To kształt znaku, czyli typografia, którą wykluczyliśmy z założenia. LanguageTool trzyma jednak tę regułę w kategorii PUNCTUATION, a tekst testowy tego nie pokazał. Bez poprawki „błędy językowe” mierzyłyby głównie styl cudzysłowów, więc wynik byłby błędny w rozumieniu sekcji 7 planu.
+
+- **Poprawka:** przed sprawdzeniem wszystkie cudzysłowy podwójne („ ” “ ‟ « » ") są ujednolicane do ", a styl cudzysłowów liczymy osobno z oryginału.
+- Decyzja zapadła po zobaczeniu wyników, dlatego oba przebiegi są w repozytorium, a wynik sprzed poprawki jest raportowany obok. Lista słów do słownika jest w obu przebiegach identyczna.
+
+**Kontrola trafności zgłoszeń.** 40 losowych policzonych błędów (seed 42), ocenionych bez informacji o konfiguracji (`e2_lt_20261129_103826_kontrola_trafnosci.csv`):
+
+- trafne 24/40 (60%): pisownia 17/21, interpunkcja 5/9, gramatyka 2/8, leksyka 0/2;
+- typowe fałszywe alarmy: „Part 10” (MPEG-4) wzięte za liczebnik, zdanie zaczynające się od „Ale”, „Dodatkowo” jako rzekomy anglicyzm, „który/która” odniesione do niewłaściwego rzeczownika, reguła przecinka obejmująca dwa zdania;
+- po odkryciu konfiguracji: Qwen 20/30, Bielik 4/10 (w pisowni Qwen 17/19, Bielik 0/2).
+
+**Przebieg (2026-11-29).** Środowisko Linux w sesji Claude (Java 21), bo LanguageTool potrzebuje tylko zapisanych odpowiedzi. 212 odpowiedzi, 74 s. Przy tej samej wersji LanguageTool jest deterministyczny, więc przebieg na Windows powinien dać te same dopasowania. Sprawdza to polecenie `porownaj`.
+
+Uruchomienie (folder `oesk`, aktywne `.venv`):
+
+```powershell
+winget install EclipseAdoptium.Temurin.21.JRE   # Java 17+, jednorazowo; potem nowy terminal
+pip install -r requirements.txt                 # language_tool_python 3.4.0
+python benchmark/test_e2_languagetool.py
+python benchmark/e2_languagetool.py sprawdz     # pierwsze uruchomienie pobiera LanguageTool 6.8 (~260 MB)
+python benchmark/e2_languagetool.py slowa results/e2_lt_<data>_surowe.jsonl
+python benchmark/e2_languagetool.py wyniki results/e2_lt_<data>_surowe.jsonl
+python benchmark/e2_languagetool.py porownaj results/e2_lt_20261129_103826_surowe.jsonl results/e2_lt_<data>_surowe.jsonl
+```
+
+**Ograniczenia.** LanguageTool bez wersji premium i bez modeli n-gramowych wykrywa tylko część błędów, a w gramatyce ma dużo fałszywych alarmów. Wynik mierzy błędy wykrywalne regułami, nie pełną poprawność językową. Nie ocenia naturalności tekstu ani kalk składniowych. Słownik dziedzinowy ocenił jeden oceniający (Claude), ślepo.
+
+**Wniosek metodyczny:** surowa liczba zgłoszeń LanguageTool nie jest miarą jakości języka w tekstach technicznych. Trzeba sprawdzić, co narzędzie faktycznie liczy (tu: skróty, nazwy i kształt cudzysłowów), tak jak przegląd odpowiedzi w W23.
+
 ## Przebieg
 
 - Parametry: `OPCJE_BAZOWE` (temperatura 0, seed 42, jawne próbkowanie, `num_ctx 4096`, `num_gpu 99`). `num_predict` 1024, dla Q4T 3072 (myślenie wlicza się do limitu).
@@ -184,4 +234,4 @@ Test K6 na atrapie Ollamy (2026-11-25): rozmowy dwuturowe (historia bez myśleni
 3. ~~K6 (MT-Bench PL + porównanie parami)~~ — zrobione 2026-11-28: sędzia LLM (96 wywołań), ręczna walidacja 16 porównań, wyniki w `wyniki-e2.md`.
 4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`); ~~pierwszy przebieg (limit 1024)~~ — odrzucony, W25. ~~Przebieg z limitem 3072~~ — zrobione 2026-11-28 (`e2_20261128_223952`), strona oceny przygotowana 2026-11-29. ~~Ocena (W26)~~ — zrobione 2026-11-29: sędzia LLM 75 odpowiedzi, Bracie 46; wyniki w `wyniki-e2.md`.
 5. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` (bez `--kategorie`, żeby meta zachowała skróty wszystkich plików zadań).
-6. LanguageTool (błędy na 100 słów w K4, K5, K6).
+6. ~~LanguageTool (błędy na 100 słów w K4, K5, K6)~~ — zrobione 2026-11-29 (W27, poprawka W27b), wyniki w `wyniki-e2.md`.

@@ -1,0 +1,49 @@
+# Słownik dziedzinowy dla LanguageTool (E2, W27): słowa zgłoszone przez reguły pisowni, które NIE są błędem.
+# Powstał ze ślepej listy `e2_languagetool.py slowa` (słowo, liczba wystąpień, przykład kontekstu,
+# bez informacji o konfiguracji), przed policzeniem wyników konfiguracji. Każde słowo oceniane raz,
+# niezależnie od tego, kto je napisał. Słowa spoza słownika zostają błędami.
+#
+# Kryteria:
+#   [nazwy]   poprawnie zapisane nazwy własne: osoby, miejsca, firmy, produkty, programy, tytuły
+#             (także nazwy zmyślone przez model - prawdziwość ocenia K5/K6, nie LanguageTool)
+#   [terminy] utarty polski żargon IT i terminy fachowe w poprawnej formie (uplinku, firewallów, I-klatki),
+#             jednostki (mW, mA, fps), skróty (późn.), poprawne formy rzadkie (mebeweryna, generatywność)
+#   [obce]    wyrazy obce zapisane poprawnie w swoim języku: angielskie rozwinięcia skrótów, nazwy opcji
+#             w menu, glosy w nawiasie; japońskie i hawajskie słowa w tekstach o Japonii i Hawajach
+# Błędami zostają: literówki, wyrazy nieistniejące i źle odmienione, kalki (autentyzacja, mitigacja),
+# słowa z mieszanym alfabetem, angielskie wyrazy wpięte w polskie zdanie zamiast polskiego słowa
+# (necessarily, puberty, transparency, pings) oraz spolszczenia nieutarte (pingsować, persistuje).
+
+[nazwy]
+suresha sureshem pavilion kenji kauai maui dahua hikvision amcrest reolink tapo exos carbon graphics firepower
+tune haleakalā haleakala hawaiian folklore museum kalakaua kamehameha schools iolani palace kilauea waikiki
+waikīkī waimea wai waialeale ahumanu ia ikeaiku kapolei farmers hanauma kawaiahaʻi church honaunau hōnaunau
+puuhonua puʻuhonua nihoa liliʻuokalani waikolohe volcanoes plantation court okuna erikson kurtz golluma jedi
+carpio bloyda treasure pennsylvania mirai lele netcat tcpdump syslog traceroute chkdsk fsck funtelki funtelków
+
+[terminy]
+uplink uplinku uplinków uplinka uplinki uplinkiem i-klatki i-klatka i-klatek i-klatkę i-klatce i-klatkami
+i-klatką b-klatki b-klatek p-klatki substream substreamy substreamów firewallie firewallowych firewallów
+botneta broadcastowego bootowego overheadzie thumbnailów guardrailami upgradu fast-foodów brute-force
+fine-tuning fragmentowane klatkowanie mw ma gbps fps aś późn acetaminofen mebeweryna generatywność
+nierekonstruowalny niezmienialny tolerowalny reklamka hulę hule
+
+[obce]
+of time forwarding gain motion night protocol remote detection interval coding efficiency filter high storage
+logs over packet television address analysis and dynamic frames main secondary sectors settings white allow
+b-frames balance bandwidth circuit closed connection day deny disk distance enterprise failed from latency
+only outbound overhead privilege rate rules seeking server tilt unlabeled wide active air-gapped all always
+annotated appeals arguments authentication auto-update b-frame best bidirectional black-box bow bowl brute
+budget buffer capture check client coherence cold command compliance configuration coordinated
+counter-arguments critical crowding curation daisy-chain date del denial dest diagnostics downtown dropped
+dropping embedded emotional end-of-life evidence expiration exposure exposures factors famous fear filtering
+flies flood floodlights fragmentation generation greenhouse groups guardrails hard health inbound infrared
+injection keep-alive keyframe labeled layer lease length liquidity lists logic man-in-the-middle mechanical
+missing must-see overflow p-frame p-frames particulate practice predictive principle private processing
+prosumer queue quote read rebuild recorder recording refused reinstall reporting route saving search shutter
+slave source sources stateful statement static synchronization systems threshold tightening timeout
+trade-offs traffic translation traversal tunnel unified unrecoverable virtual vulnerabilities rectum
+i-frame sub-stream
+omotenashi keigo meishi kinpai guchi kankoku tegami ojigi omiyage otsukomi wagai wagashi yoroi o-sama
+o-hajimemasu ohayou gozaimasu konnichiwa gocharaimasen itadakimasu masu kintsugi
+haupia pupuka laulau lauhala lomi poke poki puapa latta ohana mahalo makalena

@@ -1,0 +1,41 @@
+nr;wiersz_bledy_csv;ocena;uzasadnienie;grupa;regula;fragment;kategoria;id;konfiguracja
+1;327;T;przekazuj;pisownia;MORFOLOGIK_RULE_PL_PL;przekazywaj;K6;K6-12;Q4T
+2;57;F;nazwa hawajska z apostrofem;pisownia;IMIONA_Z_APOSTROFAMI;opu'u;K6;K6-01;B8
+3;12;T;macierzy dyskowej;gramatyka;SUBST_ADJ_UNIFY;macierz dyskowej;K5;K5-09;B4
+4;379;F;„Dodatkowo” jest poprawne;leksyka;DODATKOWO_CO_WIECEJ;Dodatkowo;K5;K5-08;Q8
+5;140;F;„Dodatkowo” jest poprawne;leksyka;DODATKOWO_CO_WIECEJ;Dodatkowo;K5;K5-11;Q4
+6;125;F;„która” odnosi się do kamery;gramatyka;ZDANIE_PODRZEDNE_Z_KTORY_LUB_JAKI;która;K5;K5-08;Q4
+7;114;T;brak przecinka przed „jak i”;interpunkcja;JAK_I;dysku jak i;K5;K5-05;Q4
+8;71;F;„czy” łączy alternatywy, bez przecinka;interpunkcja;BRAK_PRZECINKA_ANI; czy;K6;K6-08;B8
+9;377;F;„który” odnosi się do rozgałęźnika;gramatyka;ZDANIE_PODRZEDNE_Z_KTORY_LUB_JAKI;który;K5;K5-07;Q8
+10;52;F;angielskie rozwinięcie WDR;pisownia;RANGE;Range;K5;K5-08;B8
+11;346;T;gadżetu;pisownia;MORFOLOGIK_RULE_PL_PL;gadżeta;K4;K4-05;Q8
+12;456;T;nieistniejący wyraz;pisownia;MORFOLOGIK_RULE_PL_PL;motywat;K6;K6-10;Q8
+13;279;T;haseł;pisownia;MORFOLOGIK_RULE_PL_PL;hasel;K5;K5-14;Q4T
+14;44;F;reguła objęła dwa zdania;interpunkcja;ZDANIA_ZLOZONE;pozwala na około 4,3 miliarda unikalnych adresów. IPv6 używa 128 bitów,;K4;K4-05;B8
+15;302;T;współmałżonce;pisownia;MORFOLOGIK_RULE_PL_PL;współmałżoncej;K6;K6-07;Q4T
+16;216;F;zdanie może zaczynać się od „Ale”;gramatyka;BOWIEM_ZAS;Ale;K6;K6-12;Q4
+17;16;T;zbędny przecinek;interpunkcja;POZA_TYM;W dzielnicy Downtown w Honolulu, spacerowałem;K6;K6-01;B4
+18;15;T;zbędny przecinek;interpunkcja;POZA_TYM;W wiosce Hanakape na wyspie Kauai, uczestniczyłem;K6;K6-01;B4
+19;47;F;MPEG-4 Part 10;gramatyka;SKLADNIA_LICZEBNIKA;Part;K5;K5-03;B8
+20;111;T;bitrate'u;pisownia;MORFOLOGIK_RULE_PL_PL;bitroutu;K5;K5-05;Q4
+21;119;T;podczerwonej;pisownia;MORFOLOGIK_RULE_PL_PL;infraczerwionej;K5;K5-07;Q4
+22;258;T;nieistniejący wyraz;pisownia;MORFOLOGIK_RULE_PL_PL;Narazowanie;K5;K5-10;Q4T
+23;308;T;Phillipsa;pisownia;MORFOLOGIK_RULE_PL_PL;Filippa;K6;K6-09;Q4T
+24;13;T;zbędny przecinek;interpunkcja;POZA_TYM;Po dokonaniu zmian w ustawieniach, przetestuj;K5;K5-12;B4
+25;287;T;o składniki;gramatyka;PREP_CASUS;składników;K6;K6-01;Q4T
+26;101;T;nieistniejący wyraz;pisownia;MORFOLOGIK_RULE_PL_PL;kryptografować;K5;K5-04;Q4
+27;366;F;P/B-frames, nie skrót;pisownia;SKROTY_Z_KROPKA;P;K5;K5-05;Q8
+28;332;T;powinniście;pisownia;MORFOLOGIK_RULE_PL_PL;powinieneście;K6;K6-12;Q4T
+29;359;T;nagrań;pisownia;MORFOLOGIK_RULE_PL_PL;nagraniów;K5;K5-03;Q8
+30;214;T;noś;pisownia;MORFOLOGIK_RULE_PL_PL;nosz;K6;K6-12;Q4
+31;112;F;P/B, nie skrót;pisownia;SKROTY_Z_KROPKA;P;K5;K5-05;Q4
+32;229;T;tam, gdzie;interpunkcja;BRAK_PRZECINKA_PRZED_GDZIE;tam gdzie;K6;K6-16;Q4
+33;301;T;konflikty;pisownia;MORFOLOGIK_RULE_PL_PL;Konflki;K6;K6-07;Q4T
+34;142;F;„który” odnosi się do firmware;gramatyka;ZDANIE_PODRZEDNE_Z_KTORY_LUB_JAKI;który;K5;K5-11;Q4
+35;414;T;szablon;pisownia;MORFOLOGIK_RULE_PL_PL;szablona;K6;K6-02;Q8
+36;445;T;różne architektury;pisownia;NIEZGODNO_PRZYPADKW_PRZYMIOTNIKA_I_RZECZOWNIKA_RODZAJU_ESKIEGO;Różne architekturę;K6;K6-08;Q8
+37;3;F;MPEG-4 Part 10;gramatyka;SKLADNIA_LICZEBNIKA;Part;K5;K5-03;B4
+38;388;T;pingować;pisownia;MORFOLOGIK_RULE_PL_PL;pingsować;K5;K5-10;Q8
+39;412;F;„oraz czy”, bez przecinka;interpunkcja;BRAK_PRZECINKA_ANI; czy;K6;K6-02;Q8
+40;81;F;reguła objęła dwa zdania;interpunkcja;ZDANIA_ZLOZONE;przyczynił się do realizacji większych celów. Idealny dzień kończy się nie tylko zamknięciem laptopa,;K4;K4-18;Q4

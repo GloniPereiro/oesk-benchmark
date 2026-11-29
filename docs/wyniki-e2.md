@@ -1,4 +1,4 @@
-# Wyniki E2: K1–K4 (2026-11-24) i K6 (2026-11-28), dom
+# Wyniki E2: K1–K4 (2026-11-24), K6 (2026-11-28) i K5 (2026-11-29), dom
 
 Pliki: `results/e2_20261124_190051_*` (jeden przebieg, dwie sesje). Sesja 1 (19:00–20:20): K1 + K4, 350 odpowiedzi, commit `971eba3`, 79 min (Q4T 62 min). Sesja 2 (`--wznow`, 21:23–22:10): K2 + K3, 200 odpowiedzi. Razem 550 odpowiedzi, 0 błędów, wszystkie konfiguracje w 100% na GPU, żaden prompt nie przekroczył kontekstu (maks. 934 tokeny w K3).
 
@@ -65,6 +65,7 @@ McNemar K3: Q4 vs Q4T 0 / 8 (p = 0,008); Q4 vs B4 4 / 2 (p = 0,69). Wszystkie po
 | Proste rozumowanie | dowolna | K2: 90–100% wszędzie |
 | Q8 zamiast Q4 | nieuzasadnione | brak zysku jakości w K1–K4, −28% szybkości (E1) |
 | Rozmowa, pisanie, odgrywanie ról (czat) | bez rozstrzygnięcia | K6: żadna para nie różni się istotnie (p ≥ 0,23), sędzia LLM zwalidowany na podzbiorze |
+| Wiedza dziedzinowa CCTV i sieci | **Q4T**, ale tylko z weryfikacją | K5: 1,80 vs 1,27 (Q4), p = 0,021; wszystkie konfiguracje słabe (≤ 1,8/3), błędy merytoryczne w 68/75 odpowiedzi |
 
 ## K6. Rozmowa (MT-Bench PL), sędzia LLM (2026-11-28)
 
@@ -114,6 +115,57 @@ Odsetek X: wygrane X + 0,5 × remisy. 95% CI*: Wilson dla odsetka wygranych X w�
 - **Wzór opisowy, nieistotny:** Bielik częściej wygrywa pierwszą odpowiedź, a Qwen odpowiedź na polecenie dodatkowe, w obu kwantyzacjach. Tura 1: Bielik 16, Qwen 8 (p = 0,15); tura 2: Qwen 12, Bielik 6 (p = 0,24); Q4/B4 i Q8/B8 łącznie. Pary kwantyzacji nie są niezależne (te same pytania), więc to hipoteza do sprawdzenia na większym n, a nie wynik.
 - **Tryb myślenia: ten sam mechanizm co w K1–K4.** 7 z 16 rozmów Q4T ma co najmniej jedną pustą turę: myślenie zużyło limit 3072 tokenów. W tych rozmowach Q4T nie wygrał ani razu (4 przegrane, 3 remisy). W 9 pełnych rozmowach Q4T wygrał 5, przegrał 2, zremisował 2 (tury: 12 do 6). Myślenie poprawia jakość, gdy się mieści, ale ucięcia zerują zysk.
 - **Koszt oceny:** sędzia LLM 1,66 $ i 26 min czasu wywołań, bez udziału człowieka, a walidacja zajęła 69 min pracy człowieka. Ocena ręczna całości to ok. 3,5 h jednego oceniającego bez miary zgodności.
+
+## K5. Pytania dziedzinowe CCTV i sieci, sędzia LLM z rubryką (2026-11-29)
+
+Metodyka: `e2-jakosc.md`, K5, W25 i W26; pytania, wzorce i rubryki: `k5-pytania.md`. Pliki: `results/e2_20261128_223952_*` — odpowiedzi (limit 3072, W25), strona oceny i klucz (`k5_ocena.html`, `k5_klucz.json`), surowe odpowiedzi sędziego (`k5_sedzia_gemini-4-hydrogen_surowe.jsonl`), oceny sędziego i człowieka (`k5_oceny_gemini-4-hydrogen.json`, `k5_oceny_Karol.json`), `k5_wyniki.csv`, `k5_oceny.csv`.
+
+- Sędzia: `gemini-4-hydrogen`, myślenie `high`, instrukcja `k5-v1` (`3d58cf086904`). 75/75 wywołań bez błędów, 08:38–08:56, płatny plan: 0,16 mln tokenów wejścia, 0,18 mln wyjścia z myśleniem, **1,61 $**.
+- Człowiek: 46 odpowiedzi (O01–O66 z pominięciami; 8 pytań w komplecie, 14 z 15 pytań co najmniej częściowo), **26 min** (34 s na odpowiedź). Więcej niż zaplanowane 25 (W26) — wszystkie oceny wchodzą do walidacji.
+
+### Wyniki (sędzia, n = 15 pytań na konfigurację)
+
+| Konf. | Średnia 0–3 | 95% CI (bootstrap) | Oceny 0/1/2/3 | Oceny ≥ 2 | Z błędem merytorycznym | Ucięte |
+|---|---|---|---|---|---|---|
+| Q4 | 1,27 | 0,93–1,60 | 2 / 7 / 6 / 0 | 40% | 15/15 | 0 |
+| Q4T | **1,80** | 1,33–2,20 | 1 / 4 / 7 / 3 | **67%** | **10/15** | 6 (1 pusta) |
+| Q8 | 1,40 | 1,00–1,73 | 2 / 5 / 8 / 0 | 53% | 15/15 | 0 |
+| B4 | 1,07 | 0,67–1,53 | 4 / 7 / 3 / 1 | 27% | 13/15 | 0 |
+| B8 | 1,07 | 0,73–1,40 | 3 / 8 / 4 / 0 | 27% | 15/15 | 0 |
+
+| Para (te same pytania) | X lepsza / remis / Y lepsza | Śr. różnica | p (Wilcoxon, dokładny) |
+|---|---|---|---|
+| Q4 vs B4 | 5 / 7 / 3 | +0,20 | 0,56 |
+| Q8 vs B8 | 7 / 7 / 1 | +0,33 | 0,23 |
+| **Q4 vs Q4T** | **1 / 5 / 9** | **−0,53** | **0,021** |
+| Q4 vs Q8 | 1 / 11 / 3 | −0,13 | 0,63 |
+| B4 vs B8 | 4 / 8 / 3 | 0,00 | 1,0 |
+
+Najtrudniejsze pytania (średnia sędziego wszystkich konfiguracji): K5-15 prawo 0,4, K5-02 rozbudowa systemu 0,6, K5-04 strumienie 0,6, K5-10 VPN i firewall 0,6. Najłatwiejsze: K5-12 NTP 2,4, K5-06 czas nagrań 2,2, K5-01 uplink 2,0.
+
+### Walidacja sędziego (46 wspólnych odpowiedzi)
+
+| Miara | Wynik |
+|---|---|
+| Zgodność dokładna | 20/46 (43%) |
+| Zgodność ±1 poziom | 40/46 (87%) |
+| Kappa Cohena ważona kwadratowo | **0,41** (umiarkowana; K6: 0,46) |
+| Średnia: człowiek / sędzia | 1,78 / 1,33 — człowiek łagodniejszy średnio o 0,46 poziomu |
+| Rozbieżności o ≥ 2 poziomy | 6/46; w 5 z nich wyżej ocenił człowiek, a sędzia wskazał konkretne błędy merytoryczne |
+| Odpowiedzi oznaczone jako z błędem merytorycznym | sędzia 68/75 (zwykle 2–4 błędy na odpowiedź), człowiek 19/46 |
+| Związek długości z oceną (Spearman, w obrębie pytania) | sędzia 0,28, człowiek 0,40 — sędzia nie nagradza długości bardziej niż człowiek |
+| Kolejność konfiguracji wg średniej | sędzia: Q4T > Q8 > Q4 > B4 = B8; człowiek (n = 8–10 na konfigurację): Q4T > Q8 > B8 > B4 > Q4 |
+
+- **Różnica między oceniającymi to głównie wykrywanie błędów merytorycznych.** Przykłady z dużych rozbieżności: odpowiedź na K5-15 twierdzi, że Kodeks pracy nie określa terminu, i powołuje się na nieistniejące rozporządzenie (człowiek 3, sędzia 0); odpowiedzi na K5-08 zawierają m.in. „bioluminescencję” jako źródło światła w nocy i odbijanie IR „lustrzanie” pod kątem (człowiek 3, sędzia 1). Rubryka odejmuje poziom za błąd, więc sędzia czytający każde zdanie jest konsekwentnie surowszy. W jednym przypadku (K5-09) surowszy był człowiek.
+- Oba wyniki wskazują ten sam kierunek: najwyżej Q4T, potem Q8. U człowieka nie ma istotnych różnic (n = 8 pytań na parę, wszystkie p ≥ 0,06).
+- Walidacja ma ograniczoną moc: 46 ocen jednego eksperta. Wynik główny (sędzia) raportujemy razem z tą zgodnością.
+
+### Wnioski K5
+
+- **Wiedza dziedzinowa CCTV i sieci jest słaba we wszystkich konfiguracjach:** średnio 1,1–1,8 na 3, a sędzia znalazł błędy merytoryczne w 68 z 75 odpowiedzi (m.in. zmyślone przepisy, odwrócone zależności H.265/H.264, porady sprzeczne z fizyką). Lokalny model 4B nie nadaje się na samodzielnego „eksperta CCTV” — tylko jako pomoc z weryfikacją albo z dokumentacją w kontekście (RAG, sekcja 8 planu).
+- **Tryb myślenia to jedyna istotna różnica** (Q4T lepszy w 9 pytaniach, gorszy w 1, p = 0,021), mimo 6 uciętych odpowiedzi. Q4T ma też najmniej odpowiedzi z błędami (10/15). Ten sam wzór co w K3.
+- **Qwen vs Bielik: brak istotnej różnicy** (p = 0,56 i 0,23); opisowo Qwen nieco wyżej (1,27–1,40 vs 1,07). Przewaga „gospodarza” Bielika w języku polskim nie przekłada się na wiedzę dziedzinową.
+- **Kwantyzacja bez wpływu** (Q4 vs Q8 p = 0,63, B4 vs B8 p = 1,0), jak w K1–K4 i K6.
 
 ## W23. Poprawki oceny po przeglądzie odpowiedzi
 

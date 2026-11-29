@@ -152,13 +152,15 @@ def obsluz_429(r):
     return 61
 
 
-def wywolaj(sesja, klucz, model, poziom, prompt, timeout):
+def wywolaj(sesja, klucz, model, poziom, prompt, timeout, instrukcja=None, schemat=None):
+    """Jedno wywołanie generateContent z ponowieniami. instrukcja/schemat: domyślnie K6 (używa ich też
+    e2_sedzia_k5.py ze swoją instrukcją i schematem)."""
     body = {
-        "systemInstruction": {"parts": [{"text": INSTRUKCJA}]},
+        "systemInstruction": {"parts": [{"text": instrukcja or INSTRUKCJA}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseMimeType": "application/json",
-            "responseJsonSchema": SCHEMAT,
+            "responseJsonSchema": schemat or SCHEMAT,
             "thinkingConfig": {"thinkingLevel": poziom},
         },
     }

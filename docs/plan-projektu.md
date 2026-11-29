@@ -62,7 +62,7 @@ Cel: czy model robi to, o co go proszono, i czy robi to poprawnie, oraz jak się
 | K2. Rozumowanie | 20 | zadania tekstowe z odpowiedzią liczbową | automatyczna (zgodność liczby) | ✅ gotowe |
 | K3. **Praca na danych** | 20 | model dostaje dane (CSV z inwentarzem kamer, log zdarzeń NVR, fragment konfiguracji sieci) i ma wyciągnąć informacje, policzyć, znaleźć anomalię, zwrócić JSON. Dane i poprawne odpowiedzi z generatora | automatyczna (porównanie pól JSON) | ✅ gotowe |
 | K4. Wykonywanie poleceń | 20 | polecenia z 35 regułami weryfikowalnymi (wzór IFEval) | automatyczna (strict i loose) | ✅ gotowe |
-| K5. CCTV i sieci (dziedzinowe) | 15 | pytania otwarte, jednoznacznie sformułowane (W11); 7 z 26 kandydatów (`data/e2/k5_kandydaci.md`) i 8 pytań Bracie z praktyki: problemy najczęstsze i znane oceniającemu | **ślepa ocena ekspercka** 0–3 wg rubryki | ⏳ zestaw gotowy (`k5-pytania.md`), przebieg z limitem 3072 (W25) i ocena do zrobienia |
+| K5. CCTV i sieci (dziedzinowe) | 15 | pytania otwarte, jednoznacznie sformułowane (W11); 7 z 26 kandydatów (`data/e2/k5_kandydaci.md`) i 8 pytań Bracie z praktyki: problemy najczęstsze i znane oceniającemu | **ślepa ocena 0–3 wg rubryki**: sędzia LLM (`gemini-4-hydrogen`) wszystkich 75 odpowiedzi + ocena ekspercka 25 odpowiedzi do walidacji (W26) | ✅ zmierzone 2026-11-29 (`wyniki-e2.md`) |
 | K6. Rozmowa | 16 | rozmowy dwuturowe z MT-Bench PL (`lightblue/mt_bench_polish`, Apache 2.0), kategorie „czatowe”: pisanie, odgrywanie ról, humanistyka, rozumowanie | **ślepe porównanie parami** w parach Q4–B4, Q8–B8, Q4–Q4T (48 porównań, werdykt dla każdej tury; odsetek wygranych, remisy, test znaków). Oceniający: **sędzia LLM** (`gemini-4-hydrogen`, obie kolejności A/B) i człowiek na 16 porównaniach do walidacji (zgodność, kappa Cohena), W24 | ✅ zmierzone 2026-11-28 (`wyniki-e2.md`) |
 
 Dodatkowa metryka dla wszystkich odpowiedzi otwartych (K4, K5, K6): **liczba błędów językowych na 100 słów** (LanguageTool, reguły dla polskiego, uruchamiany lokalnie).
@@ -115,7 +115,7 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 | 5 | E2: K2 (zadania liczbowe) i K3 (generator danych) | ✅ przebieg 2026-11-24 (`wyniki-e2.md`) |
 | 6 | E2: K5 (wybór 15 pytań przez Bracie) i narzędzie ślepej oceny | ✅ zestaw 15 pytań (`e2_zadania_k5.py`, `k5-pytania.md`) i strona ślepej oceny (`e2_k5_ocena.py`) gotowe 2026-11-28 |
 | 7 | E2: K6 (MT-Bench PL, porównanie parami) i LanguageTool | ✅ K6 zmierzone 2026-11-28: sędzia LLM + walidacja ręczna (W24, `wyniki-e2.md`); ⏳ LanguageTool do zrobienia |
-| 8 | Pełny przebieg E2 (K2, K3, K5, K6 dopisane do przebiegu `--wznow`), oceny ludzkie K5 i K6 | ⏳ K2, K3 i K6 dopisane i ocenione; K5: pierwszy przebieg odrzucony (limit 1024 uciął 13/15 odpowiedzi Qwena, W25), ponowny z limitem 3072, potem ocena ślepa 0–3 |
+| 8 | Pełny przebieg E2 (K2, K3, K5, K6 dopisane do przebiegu `--wznow`), oceny ludzkie K5 i K6 | ✅ K2, K3, K5 i K6 zmierzone i ocenione (K5: osobny przebieg z limitem 3072, W25; ocena: sędzia LLM + walidacja ekspercka, W24 i W26) |
 | 9 | Eksperymenty E3 i E4 | |
 | 10 | Analiza statystyczna i wykresy | |
 | 11 | Raport końcowy, README z instrukcją odtworzenia, publikacja repozytorium (portfolio) | |
@@ -125,6 +125,8 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 Projekt obejmuje dokładnie: E1–E5 i K1–K6 opisane wyżej, analizę i raport. Nowe eksperymenty, kategorie, modele i poprawki metodyki, które nie są konieczne do poprawności istniejących wyników, **nie wchodzą do projektu**, tylko do sekcji 8. Poprawka jest konieczna, gdy bez niej wynik byłby błędny (np. W13, W20), a nie gdy byłby tylko lepszy.
 
 Wyjątek zapisany jawnie: **W24 (2026-11-28)** przeniósł z sekcji 8 ocenę K6 przez sędziego LLM i zgodność ocen (kappa). Nie dodaje eksperymentu, tylko zmienia metodę oceny w kroku, który nie był jeszcze wykonany: sędzia zastąpił pełną ocenę ręczną (96 werdyktów jednego oceniającego, który zna style modeli), a człowiek ocenia podzbiór do walidacji. Decyzja przed policzeniem jakichkolwiek werdyktów; uzasadnienie w `e2-jakosc.md`, W24.
+
+Drugi wyjątek tego samego rodzaju: **W26 (2026-11-29)** — w K5 sędzia LLM z rubryką ocenia wszystkie 75 odpowiedzi zamiast pełnej oceny ręcznej, a ekspert ocenia losowy podzbiór 25 odpowiedzi do walidacji. Decyzja przed policzeniem jakichkolwiek ocen K5; uzasadnienie w `e2-jakosc.md`, W26.
 
 ## 8. Perspektywy rozwoju
 

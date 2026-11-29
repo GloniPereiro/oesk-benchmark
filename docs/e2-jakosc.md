@@ -1,6 +1,6 @@
 # E2: jakość odpowiedzi — projekt i stan
 
-Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5: zestaw 15 pytań i strona oceny gotowe; ponowny przebieg z limitem 3072 (W25)**.
+Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone** (sędzia LLM + walidacja na podzbiorze, W24), **K5 zmierzone** (limit 3072, W25; sędzia LLM + walidacja ekspercka, W26).
 
 ## Pliki
 
@@ -22,6 +22,7 @@ Wersja: 2026-11-28. Stan: **K1–K4 zmierzone** (`wyniki-e2.md`), **K6 zmierzone
 | `benchmark/e2_sedzia.py` | K6: sędzia LLM (Gemini API) na danych ze strony porównań, obie kolejności A/B, wznawianie (W24) |
 | `benchmark/e2_zadania_k5.py` | K5: 15 pytań z wzorcami i rubrykami 0–3 (jedno źródło) → `data/e2/k5.jsonl` i `docs/k5-pytania.md` |
 | `benchmark/e2_k5_ocena.py` | K5: `przygotuj` (strona HTML do ślepej oceny 0–3 + klucz), `wyniki` (średnie z CI bootstrap, rozkład ocen, pary: test Wilcoxona, zgodność oceniających: kappa ważona) |
+| `benchmark/e2_sedzia_k5.py` | K5: sędzia LLM (Gemini API) z rubryką 0–3 na danych ze strony oceny, wznawianie (W26) |
 | `benchmark/e2_jakosc.py` | przebieg E2: wszystkie pliki `data/e2/k*.jsonl` × 5 konfiguracji |
 
 Zmiany w `wspolne.py`: `zapytanie_strumien` zbiera tekst myślenia (`_myslenie`) i liczbę jego fragmentów (`_fragmenty_myslenia`, ≈ tokeny myślenia). Pola pojawiają się tylko przy myśleniu, więc E1 i E5 działają bez zmian. Dla K6 doszła osobna funkcja `zapytanie_czat_strumien` (`/api/chat` z historią rozmowy); `zapytanie_strumien` bez zmian.
@@ -134,7 +135,34 @@ Test na atrapie Gemini API (2026-11-28): 96 wywołań; limit na minutę z `Retry
 - K5 uruchamiany ponownie w osobnym pliku wyników (`--kategorie K5`). Odpowiedzi K5 z limitem 1024 zostają w `e2_20261124_190051_odpowiedzi.jsonl` jako dowód problemu i nie są oceniane.
 - K6 bez ponownego przebiegu. Ucięte tury bez myślenia: Q4 6/32, Q8 7/32, B4 2/32, B8 1/32 (Q4T 17/32 to znany koszt myślenia). Kontrola odporności: po wykluczeniu rozmów, w których ucięta jest tura Qwena lub Bielika bez myślenia (6 z 16 w obu parach), wniosek się nie zmienia — Q4 vs B4 4/4/2 (p = 0,69), Q8 vs B8 4/3/3 (p = 1,0). Ucięcia lekko przesuwają wynik na niekorzyść Qwena, ale żadna para nie staje się istotna (`wyniki-e2.md`, K6).
 
+**Ponowny przebieg K5 (2026-11-28, 22:40–23:37, commit `25c11ee`, `results/e2_20261128_223952_*`):** 75/75 odpowiedzi, 0 błędów, 100% na GPU, 58 min. Konfiguracje bez myślenia: **0 uciętych** (mediana / maks. tokenów: Q4 1425 / 1779, Q8 1461 / 1696, B4 729 / 1025, B8 691 / 956), więc limit 3072 ma ok. 40% zapasu. Q4T: 6/15 uciętych (myślenie 1300–2800 tokenów + odpowiedź nie mieszczą się w 3072), w tym 1 pusta (K5-15) — znany koszt myślenia przy `num_ctx 4096`, raportowany obok wyniku. Odpowiedzi Bielika są o połowę krótsze niż Qwena (mediana ok. 2600 vs 4700 znaków); rubryka liczy elementy odpowiedzi, więc przy analizie sprawdzimy związek długości z oceną.
+
 **Wniosek metodyczny:** limit tokenów trzeba dobrać do rodzaju zadania i po przebiegu, przed oceną, sprawdzić odsetek ucięć w każdej konfiguracji.
+
+## W26. K5: sędzia LLM z rubryką i walidacja ekspercka na podzbiorze (2026-11-29)
+
+**Problem.** Ręczna ocena 75 odpowiedzi to ok. 1,5 h. Odpowiedzi różnią się drobiazgami (ta sama obserwacja co w K6, W24), a 75 subtelnych ocen 0–3 jednego męczącego się oceniającego to dużo szumu.
+
+**Decyzja** (przed policzeniem jakichkolwiek ocen K5, niezależna od wyników; wzór: W24):
+- Wszystkie 75 odpowiedzi ocenia sędzia LLM: `benchmark/e2_sedzia_k5.py`, model `gemini-4-hydrogen`, myślenie `high`, instrukcja `k5-v1`. To wynik główny K5.
+- Bracie ocenia na stronie **pierwsze 5 pytań w kolejności strony: odpowiedzi O01–O25** (5 pytań × 5 konfiguracji). Kolejność pytań na stronie jest losowa (seed 42), więc to losowa próbka pytań z kompletem konfiguracji. Ocenia, zanim zobaczy oceny sędziego (skrypt ich nie wyświetla). `e2_k5_ocena.py wyniki` z oboma plikami podaje zgodność dokładną, zgodność ±1 poziom i kappę Cohena ważoną kwadratowo.
+
+**Metodyka sędziego** (wzór: ocena pojedynczych odpowiedzi z odpowiedzią wzorcową w MT-Bench):
+
+| Element | Ustalenie |
+|---|---|
+| Wejście | dane wbudowane w stronę oceny: pytanie, wzorzec, rubryka, zasady wspólne, odpowiedź z zamaskowanymi nazwami modeli. Skrypt **nie czyta klucza** |
+| Wywołanie | jedna odpowiedź na wywołanie, ocena bezwzględna względem wzorca, więc nie ma skrzywienia pozycją (w K6 potrzebna była zamiana stron) |
+| Kryteria | te same zasady i rubryka co dla człowieka; ocena już po odjęciu poziomu za błąd merytoryczny |
+| Format | structured output: spełnione elementy rubryki, błędy merytoryczne, uzasadnienie, ocena 0–3 (liczba całkowita) |
+| Odtwarzalność | jak w W24: surowe odpowiedzi w `results/e2_<data>_k5_sedzia_<model>_surowe.jsonl` (wersja modelu, poziom myślenia, SHA-1 instrukcji i promptu, tokeny); brak mieszania wersji instrukcji w jednym pliku |
+| Koszt | płatny plan Gemini API, szacunkowo 1,5–2 $ za 75 wywołań (pomiar z K6: ok. 3,3 tys. tokenów wejścia i 2,6 tys. wyjścia z myśleniem na wywołanie) |
+
+**Ograniczenia.** Rubryka liczy elementy odpowiedzi, a Qwen pisze ok. dwa razy dłużej niż Bielik, więc długość może się wiązać z oceną u obu oceniających; po ocenie sprawdzamy związek długości z oceną. Walidacja na 25 odpowiedziach ma szeroki przedział niepewności. Sędzia nie ma doświadczenia praktycznego oceniającego — dlatego wzorce i rubryki napisał ekspert, a jego ocena podzbioru jest kontrolą.
+
+**Przebieg (2026-11-29).** Sędzia: 75/75 wywołań bez błędów, 1,61 $. Bracie ocenił 46 odpowiedzi (więcej niż 25), w 26 min. Zgodność: dokładna 43%, ±1 poziom 87%, kappa ważona 0,41; człowiek łagodniejszy o 0,46 poziomu, głównie przez rzadsze wykrywanie błędów merytorycznych. Wyniki: `wyniki-e2.md`, K5.
+
+Test na atrapie Gemini API (2026-11-29): 75 wywołań; limit na minutę (czekanie), ocena spoza zakresu (błąd i powtórzenie przy wznowieniu), ocena jako liczba 3.0 (akceptowana), limit dzienny (przerwanie i wznowienie), plik ocen w formacie strony; `e2_k5_ocena.py wyniki` z plikiem sędziego i częściowym plikiem człowieka liczy zgodność i kappę ważoną na wspólnych odpowiedziach. Sędzia K6 po zmianie `wywolaj` (parametry instrukcji i schematu) działa bez zmian.
 
 ## Przebieg
 
@@ -154,6 +182,6 @@ Test K6 na atrapie Ollamy (2026-11-25): rozmowy dwuturowe (historia bez myśleni
 1. ~~Przebieg K1 + K4~~ — zrobione 2026-11-24.
 2. ~~K2 i K3~~ — gotowe 2026-11-24, przebieg `--wznow` tego samego wieczoru.
 3. ~~K6 (MT-Bench PL + porównanie parami)~~ — zrobione 2026-11-28: sędzia LLM (96 wywołań), ręczna walidacja 16 porównań, wyniki w `wyniki-e2.md`.
-4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`); ~~pierwszy przebieg (limit 1024)~~ — odrzucony, W25. Do zrobienia: przebieg `--kategorie K5` z limitem 3072, `e2_k5_ocena.py przygotuj`, ślepa ocena 0–3, `wyniki`.
+4. K5: ~~wybór 15 pytań~~ — zestaw gotowy 2026-11-28 (`k5-pytania.md`); ~~pierwszy przebieg (limit 1024)~~ — odrzucony, W25. ~~Przebieg z limitem 3072~~ — zrobione 2026-11-28 (`e2_20261128_223952`), strona oceny przygotowana 2026-11-29. ~~Ocena (W26)~~ — zrobione 2026-11-29: sędzia LLM 75 odpowiedzi, Bracie 46; wyniki w `wyniki-e2.md`.
 5. Przebieg `--wznow results/e2_20261124_190051_odpowiedzi.jsonl` (bez `--kategorie`, żeby meta zachowała skróty wszystkich plików zadań).
 6. LanguageTool (błędy na 100 słów w K4, K5, K6).

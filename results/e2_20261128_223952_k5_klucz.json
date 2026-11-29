@@ -1,0 +1,617 @@
+{
+  "sygnatura": "10cb8af0fa49",
+  "utworzono": "2026-11-29T06:18:22",
+  "plik_odpowiedzi": "e2_20261128_223952_odpowiedzi.jsonl",
+  "seed": 42,
+  "konfiguracje": [
+    "Q4",
+    "Q4T",
+    "Q8",
+    "B4",
+    "B8"
+  ],
+  "liczba_odpowiedzi": 75,
+  "zamaskowane_nazwy": {},
+  "odpowiedzi": {
+    "O01": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-09",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2797
+    },
+    "O02": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-09",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1547
+    },
+    "O03": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-09",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 731
+    },
+    "O04": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-09",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 686
+    },
+    "O05": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-09",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1425
+    },
+    "O06": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-14",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 725
+    },
+    "O07": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-14",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 800
+    },
+    "O08": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-14",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1578
+    },
+    "O09": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-14",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1466
+    },
+    "O10": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-14",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2782
+    },
+    "O11": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-08",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1454
+    },
+    "O12": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-08",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2547
+    },
+    "O13": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-08",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1705
+    },
+    "O14": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-08",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 566
+    },
+    "O15": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-08",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 884
+    },
+    "O16": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-07",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2658
+    },
+    "O17": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-07",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 755
+    },
+    "O18": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-07",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1454
+    },
+    "O19": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-07",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1578
+    },
+    "O20": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-07",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 757
+    },
+    "O21": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-15",
+      "obszar": "prawo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 425
+    },
+    "O22": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-15",
+      "obszar": "prawo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 796
+    },
+    "O23": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-15",
+      "obszar": "prawo",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O24": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-15",
+      "obszar": "prawo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 818
+    },
+    "O25": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-15",
+      "obszar": "prawo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 543
+    },
+    "O26": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-13",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 956
+    },
+    "O27": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-13",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 948
+    },
+    "O28": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-13",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1779
+    },
+    "O29": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-13",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1691
+    },
+    "O30": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-13",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2901
+    },
+    "O31": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-06",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 691
+    },
+    "O32": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-06",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 858
+    },
+    "O33": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-06",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2508
+    },
+    "O34": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-06",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 800
+    },
+    "O35": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-06",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 795
+    },
+    "O36": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-03",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1025
+    },
+    "O37": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-03",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O38": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-03",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1350
+    },
+    "O39": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-03",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1554
+    },
+    "O40": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-03",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 888
+    },
+    "O41": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-10",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1444
+    },
+    "O42": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-10",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 982
+    },
+    "O43": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-10",
+      "obszar": "diagnostyka",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O44": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-10",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1661
+    },
+    "O45": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-10",
+      "obszar": "diagnostyka",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 806
+    },
+    "O46": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-04",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1279
+    },
+    "O47": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-04",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O48": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-04",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 500
+    },
+    "O49": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-04",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1058
+    },
+    "O50": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-04",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 579
+    },
+    "O51": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-05",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 729
+    },
+    "O52": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-05",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1641
+    },
+    "O53": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-05",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1696
+    },
+    "O54": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-05",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O55": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-05",
+      "obszar": "obraz i nagrywanie",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 654
+    },
+    "O56": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-12",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1228
+    },
+    "O57": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-12",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 665
+    },
+    "O58": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-12",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 671
+    },
+    "O59": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-12",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2754
+    },
+    "O60": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-12",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1406
+    },
+    "O61": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-01",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 667
+    },
+    "O62": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-01",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1461
+    },
+    "O63": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-01",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 545
+    },
+    "O64": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-01",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1417
+    },
+    "O65": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-01",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2787
+    },
+    "O66": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-02",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 783
+    },
+    "O67": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-02",
+      "obszar": "obliczenia i projekt",
+      "ucieta": true,
+      "num_predict": 3072,
+      "tokeny": 3072
+    },
+    "O68": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-02",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1746
+    },
+    "O69": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-02",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1513
+    },
+    "O70": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-02",
+      "obszar": "obliczenia i projekt",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 705
+    },
+    "O71": {
+      "konfiguracja": "Q4",
+      "zadanie": "K5-11",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1315
+    },
+    "O72": {
+      "konfiguracja": "B4",
+      "zadanie": "K5-11",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 660
+    },
+    "O73": {
+      "konfiguracja": "B8",
+      "zadanie": "K5-11",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 628
+    },
+    "O74": {
+      "konfiguracja": "Q4T",
+      "zadanie": "K5-11",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 2368
+    },
+    "O75": {
+      "konfiguracja": "Q8",
+      "zadanie": "K5-11",
+      "obszar": "sieć i bezpieczeństwo",
+      "ucieta": false,
+      "num_predict": 3072,
+      "tokeny": 1330
+    }
+  }
+}

@@ -1,0 +1,6 @@
+konfiguracja,kategoria,n,poprawne,trafnosc_proc,ci95_dol,ci95_gora,trafnosc_loose_proc,reguly_strict_proc,pola_ok_proc,format_ok_proc,nieodczytanych,ucietych,bledow,sr_tokeny,sr_tokeny_myslenia,sr_czas_s,suma_czas_s
+Q4,K5,0,0,,,,,,,,,0,0,1416.0,0.0,39.2,588.1
+Q4T,K5,0,0,,,,,,,,,6,0,2835.6,1477.5,85.33,1279.9
+Q8,K5,0,0,,,,,,,,,0,0,1387.2,0.0,53.07,796.0
+B4,K5,0,0,,,,,,,,,0,0,738.5,0.0,22.84,342.7
+B8,K5,0,0,,,,,,,,,0,0,711.5,0.0,28.43,426.5

@@ -1,0 +1,84 @@
+{
+  "data_startu": "2026-11-28T22:39:52",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
+  "eksperyment": "E2",
+  "commit_git": "25c11ee",
+  "opis_warunkow": "K5, limit 3072 (W25)",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "top_k": 40,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "repeat_penalty": 1.1,
+    "repeat_last_n": 64,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0
+  },
+  "num_predict": 1024,
+  "num_predict_myslenie": 3072,
+  "num_predict_kategorii": {
+    "K5": 3072
+  },
+  "konfiguracje": {
+    "Q4": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": false
+    },
+    "Q4T": {
+      "model": "qwen3.5:4b",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q4_K_M",
+      "think": true
+    },
+    "Q8": {
+      "model": "qwen3.5:4b-q8_0",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q8_0",
+      "think": false
+    },
+    "B4": {
+      "model": "bielik-4.5b-v3:q4_K_M",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q4_K_M",
+      "think": null
+    },
+    "B8": {
+      "model": "SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q8_0",
+      "think": null
+    }
+  },
+  "pliki_zadan_sha1": {
+    "k5.jsonl": "e3a38fb45e167243099c174b16e7c655d2047cad"
+  },
+  "liczba_zadan": 15,
+  "seed_kolejnosci": 42,
+  "zasilanie_start": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 47.0,
+    "pstate": "P8"
+  },
+  "wznowienia": [],
+  "udzial_gpu": {
+    "Q4": 100.0,
+    "Q4T": 100.0,
+    "Q8": 100.0,
+    "B4": 100.0,
+    "B8": 100.0
+  },
+  "bledy": [],
+  "data_konca": "2026-11-28T23:37:27",
+  "czas_przebiegu_s": 3454.1
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 E1 - Benchmark wydajności lokalnych modeli LLM w Ollamie (stan ustalony, rundy przeplatane).
+E4 - ten sam pomiar dla Q8 i B8: przydział warstw `num_gpu 99` vs domyślny przydział Ollamy.
 Projekt OESK: Qwen 3.5 4B vs Bielik v3 4.5B (Q4_K_M i Q8_0).
 
 Co mierzy (dla każdej konfiguracji i każdej długości promptu):
@@ -26,8 +27,16 @@ Uruchomienie (aktywne .venv, folder oesk, Ollama działa w tle, zasilacz, tryb "
     python benchmark/e1_wydajnosc.py --test     # szybki test: 2 rundy, rozmiar S, bez rozgrzewki
     python benchmark/e1_wydajnosc.py --opis "biuro, otoczenie ~22°C, laptop na biurku"
                                                 # pełny pomiar: 10 rund x 4 konfiguracje x 3 rozmiary
+    python benchmark/e1_wydajnosc.py --e4 --test               # E4: szybki test
+    python benchmark/e1_wydajnosc.py --e4 --rundy 5 --opis "dom, otoczenie ~22°C"
+                                                # E4: Q8, Q8D, B8, B8D (D = przydział domyślny)
 
-Wyniki (folder results/):
+E4 (plan-projektu.md, sekcja 4; test wstępny W1, W8-W9): warianty Q8D i B8D to te same modele bez
+parametru num_gpu, więc Ollama sama szacuje, ile warstw zmieści w VRAM (część zostaje na CPU).
+Wszystkie inne parametry identyczne. Wynik główny: ilorazy num_gpu 99 / domyślny w tej samej rundzie.
+Energia (J/tok) mierzy tylko GPU - przy części warstw na CPU jest zaniżona (CPU nie jest mierzony).
+
+Wyniki (folder results/; E4: przedrostek e4_):
     e1_<data>_pomiary.csv   - jeden wiersz = jeden pomiar
     e1_<data>_surowe.jsonl  - pełne odpowiedzi API (do audytu)
     e1_<data>_meta.json     - wersje, ustawienia, przebieg rozgrzewki, zasilanie, błędy
@@ -54,7 +63,24 @@ from wspolne import (KONFIGURACJE, OPCJE_BAZOWE, BladGenerowania, MonitorGPU, ko
 # prefill/generowania, tylko liczbę tokenów - badamy go w E2.
 KONFIGURACJE_E1 = ["Q4", "B4", "Q8", "B8"]
 
+# E4: wariant "D" = ten sam model bez num_gpu (domyślny przydział warstw Ollamy).
+WARIANTY_DOMYSLNE = {"Q8D": "Q8", "B8D": "B8"}
+KONFIGURACJE_E4 = ["Q8", "Q8D", "B8", "B8D"]
+
 OPCJE = {**OPCJE_BAZOWE, "num_predict": 256}
+
+
+def konfiguracja(kid):
+    baza = WARIANTY_DOMYSLNE.get(kid, kid)
+    return {**KONFIGURACJE[baza], "przydzial_warstw": "domyslny" if kid in WARIANTY_DOMYSLNE else "num_gpu 99"}
+
+
+def opcje(kid, **zmiany):
+    """Opcje zapytania dla konfiguracji; wariant D bez num_gpu (Ollama decyduje sama)."""
+    o = {**OPCJE, **zmiany}
+    if kid in WARIANTY_DOMYSLNE:
+        o.pop("num_gpu", None)
+    return o
 
 # Długość promptu = liczba wpisów w syntetycznym dzienniku zdarzeń.
 # Kalibracja (2026-11-23): Qwen ~45 tok/wpis, Bielik ~41 tok/wpis. Przy L=95 Qwen przekraczał
@@ -112,12 +138,12 @@ def bezpieczne_zapytanie(konf, prompt, opcje):
 # ---------------------------------------------------------------------------
 # Rozgrzewka do równowagi termicznej
 # ---------------------------------------------------------------------------
-def rozgrzewka(konf, monitor, min_s, max_s, okno_temp_s=120, delta_temp=1.0, tolerancja=0.05):
+def rozgrzewka(konf, opcje_konf, monitor, min_s, max_s, okno_temp_s=120, delta_temp=1.0, tolerancja=0.05):
     """Ciągłe obciążenie (bez przerw) aż do stabilizacji temperatury i szybkości generowania."""
     t0 = time.perf_counter()
     historia = []
     while True:
-        s, _, (_, t1, t2), blad = bezpieczne_zapytanie(konf, zbuduj_prompt("M"), OPCJE)
+        s, _, (_, t1, t2), blad = bezpieczne_zapytanie(konf, zbuduj_prompt("M"), opcje_konf)
         probki = monitor.okno(t1, t2)
         h = {
             "t_s": round(t2 - t0, 1),
@@ -149,7 +175,7 @@ def rozgrzewka(konf, monitor, min_s, max_s, okno_temp_s=120, delta_temp=1.0, tol
 # ---------------------------------------------------------------------------
 # Główna pętla pomiarowa
 # ---------------------------------------------------------------------------
-KOLUMNY = ["czas", "runda", "konfiguracja", "model", "rodzina", "kwantyzacja", "rozmiar",
+KOLUMNY = ["czas", "runda", "konfiguracja", "model", "rodzina", "kwantyzacja", "przydzial_warstw", "rozmiar",
            "tokeny_promptu", "tokeny_odpowiedzi", "done_reason",
            "load_ms", "prefill_ms", "prefill_tps", "generowanie_ms", "generowanie_tps",
            "ttft_ms_klient", "calkowity_ms_klient", "calkowity_ms_serwer",
@@ -166,14 +192,14 @@ T_975 = dict(enumerate([12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306,
 MAKS_KOLEJNYCH_BLEDOW = 5  # np. Ollama przestała działać - dalsze pomiary nie mają sensu
 
 
-def wczytaj_i_dogrzej(konf, monitor, temp_rownowagi, maks_powtorzen=3, tolerancja_c=2.0):
+def wczytaj_i_dogrzej(konf, opcje_konf, monitor, temp_rownowagi, maks_powtorzen=3, tolerancja_c=2.0):
     """Zmiana modelu: wyładowanie poprzedniego, wczytanie nowego, zapytanie dogrzewające (nie mierzone).
     W czasie wczytywania GPU stoi bezczynnie i stygnie - dogrzewanie powtarzamy, aż temperatura
     wróci do poziomu równowagi (±tolerancja_c). Zwraca (udział GPU [%], liczba dogrzewań)."""
     wyladuj_wszystkie()
     liczba = 0
     for liczba in range(1, maks_powtorzen + 1):
-        bezpieczne_zapytanie(konf, zbuduj_prompt("S"), {**OPCJE, "num_predict": 128})
+        bezpieczne_zapytanie(konf, zbuduj_prompt("S"), {**opcje_konf, "num_predict": 128})
         temp = monitor.ostatnia().get("temp_c")
         if temp_rownowagi is None or temp is None or temp >= temp_rownowagi - tolerancja_c:
             break
@@ -182,7 +208,9 @@ def wczytaj_i_dogrzej(konf, monitor, temp_rownowagi, maks_powtorzen=3, tolerancj
 
 def main():
     p = argparse.ArgumentParser(description="E1 - benchmark wydajności (OESK)")
-    p.add_argument("--konfiguracje", nargs="+", default=KONFIGURACJE_E1, choices=KONFIGURACJE_E1)
+    p.add_argument("--konfiguracje", nargs="+", default=None, choices=KONFIGURACJE_E1 + list(WARIANTY_DOMYSLNE),
+                   help="domyślnie Q4 B4 Q8 B8 (E1); z --e4: Q8 Q8D B8 B8D")
+    p.add_argument("--e4", action="store_true", help="E4: Q8 i B8 z num_gpu 99 vs przydział domyślny (Q8D, B8D)")
     p.add_argument("--rozmiary", nargs="+", default=list(ROZMIARY), choices=list(ROZMIARY))
     p.add_argument("--rundy", type=int, default=10, help="liczba rund = liczba powtórzeń każdego pomiaru")
     p.add_argument("--rozgrzewka-min-s", type=float, default=180, help="minimalny czas rozgrzewki [s]")
@@ -192,6 +220,9 @@ def main():
     p.add_argument("--ignoruj-limit-mocy", action="store_true",
                    help="uruchom mimo obniżonego limitu mocy GPU (np. celowy test trybu oszczędnego)")
     args = p.parse_args()
+    if args.konfiguracje is None:
+        args.konfiguracje = KONFIGURACJE_E4 if args.e4 else KONFIGURACJE_E1
+    eksperyment = "E4" if any(k in WARIANTY_DOMYSLNE for k in args.konfiguracje) else "E1"
     if args.test:
         args.rozmiary, args.rundy = ["S"], 2
         args.rozgrzewka_min_s = args.rozgrzewka_max_s = 0
@@ -200,20 +231,22 @@ def main():
     folder = Path(__file__).resolve().parent.parent / "results"
     folder.mkdir(exist_ok=True)
     znacznik = datetime.now().strftime("%Y%m%d_%H%M%S") + ("_test" if args.test else "")
-    plik_csv = folder / f"e1_{znacznik}_pomiary.csv"
-    plik_jsonl = folder / f"e1_{znacznik}_surowe.jsonl"
-    plik_meta = folder / f"e1_{znacznik}_meta.json"
+    przedrostek = eksperyment.lower()
+    plik_csv = folder / f"{przedrostek}_{znacznik}_pomiary.csv"
+    plik_jsonl = folder / f"{przedrostek}_{znacznik}_surowe.jsonl"
+    plik_meta = folder / f"{przedrostek}_{znacznik}_meta.json"
 
     try:
         meta = metadane_bazowe()
     except requests.ConnectionError:
         sys.exit("BŁĄD: Ollama nie odpowiada na http://127.0.0.1:11434 - uruchom Ollamę i spróbuj ponownie.")
     meta.update({
-        "eksperyment": "E1", "opcje_modelu": OPCJE, "rozmiary_wpisy": ROZMIARY, "seed_tresci": SEED_TRESCI,
+        "eksperyment": eksperyment, "opcje_modelu": OPCJE,
+        "opcje_konfiguracji": {k: opcje(k) for k in args.konfiguracje}, "rozmiary_wpisy": ROZMIARY, "seed_tresci": SEED_TRESCI,
         "rundy": args.rundy, "opis_warunkow": args.opis,
         "rozgrzewka": {"min_s": args.rozgrzewka_min_s, "max_s": args.rozgrzewka_max_s,
                        "kryterium": "trend temp. ≤1°C w 120 s (średnie 20 s) oraz 3 kolejne zapytania w ±5% tok/s"},
-        "konfiguracje": {k: KONFIGURACJE[k] for k in args.konfiguracje},
+        "konfiguracje": {k: konfiguracja(k) for k in args.konfiguracje},
         "kolejnosc_rund": {}, "bledy": [],
     })
     print(f"Ollama {meta['ollama']} | GPU: {meta['gpu']}")
@@ -238,10 +271,11 @@ def main():
             zapis.writeheader()
 
             # 1. Rozgrzewka do równowagi termicznej (na pierwszej konfiguracji)
-            pierwsza = KONFIGURACJE[args.konfiguracje[0]]
+            pierwsza = konfiguracja(args.konfiguracje[0])
             print(f"=== Rozgrzewka do równowagi termicznej ({args.konfiguracje[0]}) ===")
             wyladuj_wszystkie()
-            historia, ustalony = rozgrzewka(pierwsza, monitor, args.rozgrzewka_min_s, args.rozgrzewka_max_s)
+            historia, ustalony = rozgrzewka(pierwsza, opcje(args.konfiguracje[0]), monitor,
+                                            args.rozgrzewka_min_s, args.rozgrzewka_max_s)
             meta["przebieg_rozgrzewki"] = {"konfiguracja": args.konfiguracje[0], "stan_ustalony": ustalony,
                                            "zapytania": historia}
             zapisz_meta()
@@ -263,9 +297,11 @@ def main():
                 print(f"\n=== Runda {runda}/{args.rundy}: {' -> '.join(kolejnosc)} ===")
 
                 for kid in kolejnosc:
-                    konf = KONFIGURACJE[kid]
-                    gpu, dogrzewania = wczytaj_i_dogrzej(konf, monitor, temp_rownowagi)
-                    if gpu is not None and gpu < 100:
+                    konf, opcje_konf = konfiguracja(kid), opcje(kid)
+                    gpu, dogrzewania = wczytaj_i_dogrzej(konf, opcje_konf, monitor, temp_rownowagi)
+                    if kid in WARIANTY_DOMYSLNE:
+                        print(f"  {kid}: przydział domyślny, {gpu}% modelu na GPU")
+                    elif gpu is not None and gpu < 100:
                         print(f"  UWAGA: {kid} nie mieści się w całości na GPU ({gpu}%) - wyniki nieporównywalne!")
                     rozmiary = list(args.rozmiary)
                     rng.shuffle(rozmiary)
@@ -273,7 +309,7 @@ def main():
                     for rozmiar in rozmiary:
                         prompt = zbuduj_prompt(rozmiar)
                         temp_przed = monitor.ostatnia().get("temp_c")
-                        s, tekst, (t0, t1, t2), blad = bezpieczne_zapytanie(konf, prompt, OPCJE)
+                        s, tekst, (t0, t1, t2), blad = bezpieczne_zapytanie(konf, prompt, opcje_konf)
                         kolejne_bledy = kolejne_bledy + 1 if blad else 0
 
                         probki_calosc = monitor.okno(t0, t2)
@@ -297,7 +333,8 @@ def main():
                         w = {
                             "czas": datetime.now().isoformat(timespec="seconds"), "runda": runda,
                             "konfiguracja": kid, "model": konf["model"], "rodzina": konf["rodzina"],
-                            "kwantyzacja": konf["kwantyzacja"], "rozmiar": rozmiar,
+                            "kwantyzacja": konf["kwantyzacja"], "przydzial_warstw": konf["przydzial_warstw"],
+                            "rozmiar": rozmiar,
                             "tokeny_promptu": s.get("prompt_eval_count"), "tokeny_odpowiedzi": tok_odp,
                             "done_reason": s.get("done_reason"),
                             "load_ms": round(s.get("load_duration", 0) / 1e6, 1),
@@ -423,6 +460,8 @@ def podsumowanie(wiersze):
         status = "OK" if roznica <= 2 else "UWAGA: konfiguracje mierzone w różnych temperaturach"
         print(f"  Rozrzut średnich temperatur między konfiguracjami: {roznica:.1f}°C -> {status}")
 
+    ilorazy_e4(ok)
+
     # Kontrola ucinania promptu: liczba tokenów powinna rosnąć liniowo z liczbą wpisów (wniosek W13).
     for kid in sorted({w["konfiguracja"] for w in ok}):
         tok = {}
@@ -436,6 +475,47 @@ def podsumowanie(wiersze):
             sl = (tok["L"] - tok["S"]) / (ROZMIARY["L"] - ROZMIARY["S"])
             status = "OK" if abs(sl - sm) / sm <= 0.15 else "UWAGA: prompt L prawdopodobnie UCIĘTY!"
             print(f"Kontrola liniowości {kid}: {sm:.1f} tok/wpis (S-M), {sl:.1f} tok/wpis (S-L) -> {status}")
+
+
+def srednia_ci(v):
+    """(średnia, połowa szerokości 95% CI t-Studenta)"""
+    if len(v) < 2:
+        return (v[0] if v else None), None
+    return statistics.fmean(v), T_975.get(len(v) - 1, 1.96) * statistics.stdev(v) / len(v) ** 0.5
+
+
+def ilorazy_e4(ok):
+    """E4: iloraz num_gpu 99 / przydział domyślny dla par pomiarów z tej samej rundy i rozmiaru."""
+    pary = [(x, d) for d, x in WARIANTY_DOMYSLNE.items() if any(w["konfiguracja"] == d for w in ok)]
+    if not pary:
+        return
+    print("\nE4: ilorazy sparowane (ta sama runda i rozmiar), średnia ± połowa 95% CI:")
+    print("  generowanie i prefill: tok/s przy num_gpu 99 / tok/s przy przydziale domyślnym (>1 = 99 szybszy)")
+    print("  TTFT i czas całkowity: przydział domyślny / num_gpu 99 (>1 = domyślny wolniejszy)")
+    miary = [("generowanie_tps", False), ("prefill_tps", False), ("ttft_ms_klient", True),
+             ("calkowity_ms_klient", True)]
+    for x, d in pary:
+        po_kluczu = {(w["konfiguracja"], w["runda"], w["rozmiar"]): w for w in ok}
+        gpu_d = [w["udzial_gpu_proc"] for w in ok if w["konfiguracja"] == d and w["udzial_gpu_proc"] is not None]
+        vram = {k: max((w["vram_max_mib"] or 0) for w in ok if w["konfiguracja"] == k) for k in (x, d)}
+        print(f"  {x} vs {d}: udział GPU w {d} {min(gpu_d, default='?')}-{max(gpu_d, default='?')}%, "
+              f"VRAM maks. {vram[x]:.0f} vs {vram[d]:.0f} MiB")
+        for rozmiar in ["S", "M", "L", "razem"]:
+            opis = []
+            for miara, odwrotny in miary:
+                v = []
+                for (k, runda, r), w in po_kluczu.items():
+                    if k != x or (rozmiar != "razem" and r != rozmiar):
+                        continue
+                    wd = po_kluczu.get((d, runda, r))
+                    if wd and w[miara] and wd[miara]:
+                        v.append(wd[miara] / w[miara] if odwrotny else w[miara] / wd[miara])
+                sr, pol = srednia_ci(v)
+                if sr is not None:
+                    opis.append(f"{miara.split('_')[0]} {sr:.3f}" + (f"±{pol:.3f}" if pol is not None else "")
+                                + f" (n={len(v)})")
+            if opis:
+                print(f"    {rozmiar:<5} " + " | ".join(opis))
 
 
 if __name__ == "__main__":

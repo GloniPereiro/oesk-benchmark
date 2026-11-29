@@ -85,6 +85,17 @@ Czas wczytania modelu w trzech stanach (W3 z testu wstępnego): po restarcie sys
 
 Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile traci użytkownik, który niczego nie stroi (W8–W9).
 
+Metoda (ustalona 2026-11-29, przed pomiarem): skrypt E1 z przełącznikiem `--e4`, konfiguracje Q8, Q8D, B8, B8D. Wariant D to ten sam model bez parametru `num_gpu`: Ollama sama szacuje, ile warstw zmieści w VRAM. Wszystkie pozostałe parametry są identyczne. Reszta jak w E1: rozgrzewka do równowagi termicznej, rundy przeplatane z rotacją kolejności, rozmiary S, M, L.
+
+- **5 rund zamiast 10.** Oczekiwany efekt (~1,8–2,3×, W8–W9) jest o dwa rzędy wielkości większy niż rozrzut ilorazów sparowanych w E1 (±0,4–1,2%), więc 15 par na konfigurację wystarcza.
+- **Wynik główny:** ilorazy `num_gpu 99` / domyślny w tej samej rundzie i rozmiarze dla generowania, prefill, TTFT i czasu całkowitego, a do tego udział modelu na GPU (`/api/ps`) i VRAM.
+- **J/tok tylko orientacyjnie:** mierzymy wyłącznie GPU, a przy przydziale domyślnym część pracy wykonuje CPU.
+
+```powershell
+python benchmark\e1_wydajnosc.py --e4 --test                                   # ~3 min: czy Q8D i B8D są częściowo na CPU
+python benchmark\e1_wydajnosc.py --e4 --rundy 5 --opis "dom, otoczenie ~XX°C"  # ~35-40 min, wyniki: results/e4_<data>_*
+```
+
 ### E5. Boost vs stan ustalony
 
 GPU laptopa utrzymuje ~60 W tylko przez ~30 s, potem ~40 W (W17). E5 zaczyna od ostygniętego GPU (≤50°C), prowadzi 300 s ciągłej generacji i rejestruje szereg czasowy z rozdzielczością 1 s: tok/s, moc, temperaturę i taktowanie. Wynik: wydajność w fazie boost, w stanie ustalonym, procentowy spadek i moment spadku. Skrypt: `benchmark/e5_boost_vs_ustalony.py`. Jest przebieg z 2026-11-23 (`e5_20261123_192938_pierwszy_*`).

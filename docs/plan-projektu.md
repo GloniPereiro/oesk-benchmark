@@ -81,6 +81,8 @@ Uwagi:
 
 Czas wczytania modelu w trzech stanach (W3 z testu wstępnego): po restarcie systemu, z pamięci podręcznej systemu i z modelem w VRAM.
 
+**Nie wykonany** (decyzja 2026-12-02): wymaga restartu systemu przed każdym pomiarem zimnego startu, a nie wpływa na pytanie badawcze (szybkość, zasoby i jakość w pracy z wczytanym modelem). Przeniesiony do sekcji 8.
+
 ### E4. Koszt domyślnego przydziału warstw (Q8 i B8)
 
 Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile traci użytkownik, który niczego nie stroi (W8–W9). **Zrobione** (2026-11-29, `wyniki-e1.md`, E4): przy przydziale domyślnym generowanie Qwen Q8 jest 1,67× wolniejsze, Bielik Q8 1,30× wolniejsze.
@@ -114,6 +116,15 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 - Kontrola wiarygodności: K1 vs leaderboard LLMzSzŁ, K6 vs Polish MT-Bench (orientacyjnie).
 - Rekomendacja dla zastosowań: która konfiguracja do czego (asystent wiedzy, przetwarzanie danych, chatbot).
 
+### W28. Decyzje analizy (2026-12-02, przed policzeniem indeksu i wykresu kompromisu)
+
+- **Oś Y wykresu kompromisu: indeks jakości K1–K5.** Średnia pięciu wyników kategorii z równymi wagami (po 1/5): trafność K1, K2, K3 (wszystkie pola), K4 (strict) oraz średnia ocena sędziego w K5 podzielona przez 3. Skala 0–100%. 95% CI: bootstrap warstwowy po zadaniach (zadania losowane w obrębie każdej kategorii, ten sam zestaw dla wszystkich konfiguracji), 10 000 losowań, seed 42. Uzupełnienie: pięć paneli, po jednym na kategorię, żeby indeks niczego nie ukrywał.
+- **K6 i LanguageTool poza indeksem.** K6 to tylko porównania parami, bez wyniku bezwzględnego konfiguracji, a LanguageTool mierzy inny wymiar (poprawność języka). Oba pokazujemy osobno.
+- **Oś X: średni czas na zadanie w E2**, na tych samych 123 zadaniach K1–K5, w skali logarytmicznej. Obejmuje myślenie Q4T i długość odpowiedzi, czyli koszt odczuwany przez użytkownika. Generowanie tok/s z E1 tego nie pokazuje, bo Q4T ma te same tok/s co Q4. Czasy E2 nie były mierzone w równowadze termicznej z przeplataniem (jak E1), ale różnice między konfiguracjami (do ok. dwóch rzędów wielkości) są dużo większe niż efekt temperatury (~12% w E1, W22).
+- **Front Pareto:** konfiguracje, których żadna inna nie przewyższa jednocześnie pod względem jakości i czasu (na wartościach średnich; nakładanie się CI opisane obok).
+- **Korekta na wielokrotne porównania: Holm w obrębie kategorii.** Rodzina to 5 par (Q4–B4, Q8–B8, Q4–Q8, B4–B8, Q4–Q4T) w K1–K5 i LanguageTool oraz 3 pary w K6. W tabeli podajemy p surowe i skorygowane, a wnioski formułujemy na skorygowanych. Skutek znany przed decyzją: w K5 Q4 vs Q4T p = 0,021 zmienia się na ok. 0,10, czyli tendencję zgodną z K3, a nie wynik istotny.
+- Analiza: `analysis/analiza.py` (jedno polecenie generuje wszystkie wykresy i tabele, czyta wyłącznie przebiegi końcowe, korzysta z tych samych funkcji statystycznych co skrypty pomiarowe).
+
 ## 6. Etapy
 
 | # | Etap | Stan |
@@ -127,8 +138,8 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 | 6 | E2: K5 (wybór 15 pytań przez Bracie) i narzędzie ślepej oceny | ✅ zestaw 15 pytań (`e2_zadania_k5.py`, `k5-pytania.md`) i strona ślepej oceny (`e2_k5_ocena.py`) gotowe 2026-11-28 |
 | 7 | E2: K6 (MT-Bench PL, porównanie parami) i LanguageTool | ✅ K6 zmierzone 2026-11-28: sędzia LLM + walidacja ręczna (W24, `wyniki-e2.md`); ✅ LanguageTool zmierzony 2026-11-29 (W27, poprawka konieczna W27b) |
 | 8 | Pełny przebieg E2 (K2, K3, K5, K6 dopisane do przebiegu `--wznow`), oceny ludzkie K5 i K6 | ✅ K2, K3, K5 i K6 zmierzone i ocenione (K5: osobny przebieg z limitem 3072, W25; ocena: sędzia LLM + walidacja ekspercka, W24 i W26) |
-| 9 | Eksperymenty E3 i E4 | ✅ E4 2026-11-29 (`wyniki-e1.md`); E3 nie wykonany |
-| 10 | Analiza statystyczna i wykresy | |
+| 9 | Eksperymenty E3 i E4 | ✅ E4 2026-11-29 (`wyniki-e1.md`); E3 pominięty (decyzja 2026-12-02, sekcja 8) |
+| 10 | Analiza statystyczna i wykresy | ✅ 2026-12-02: `analysis/analiza.py` (15 wykresów, 11 tabel, 28/28 liczb zgodnych z dokumentacją), decyzje W28, wyniki: `wyniki-analiza.md` |
 | 11 | Raport końcowy, README z instrukcją odtworzenia, publikacja repozytorium (portfolio) | |
 
 ## 7. Zakres (zamrożony 2026-11-24)
@@ -143,6 +154,7 @@ Drugi wyjątek tego samego rodzaju: **W26 (2026-11-29)** — w K5 sędzia LLM z 
 
 Pomysły na rozwinięcie projektu (np. w pracę magisterską), poza obecnym zakresem:
 
+- **E3: zimny, ciepły i gorący start** (czas wczytania modelu po restarcie systemu, z pamięci podręcznej i z VRAM); pominięty 2026-12-02.
 - **Q4T z większym budżetem myślenia** (`num_ctx 8192`, ~7000 tokenów): trafność w zależności od budżetu myślenia; czy myślenie pomaga, czy tylko brakuje mu miejsca.
 - **K1 losowany warstwowo** (egzaminy zawodowe vs matura, gimnazjum, ósma klasa), żeby mierzyć też wiedzę ogólną szkolną.
 - ~~**Ocena K6 przez sędziego LLM**~~ — weszło do projektu w W24 (sekcja 7). Zostaje: ocena pojedynczych odpowiedzi w skali 1–10 metodą Polish MT-Bench, dla bezpośredniego porównania z leaderboardem.

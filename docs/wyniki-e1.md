@@ -130,3 +130,68 @@ W skali logarytmicznej kwantyzacja waży ~5,5× więcej niż wybór modelu.
 - Dla raportu: wartości bezwzględne podawać jako „średnio przy ~80°C, zakres 75–83°C” plus czułość %/°C. Rankingi i ilorazy są wynikiem głównym.
 
 **Decyzja:** przebieg 2 to końcowy wynik E1 dla porównań. Powtórka nie jest potrzebna. Jeśli potrzebne będą lepsze wartości bezwzględne (np. stan w pełni ustalony ~82°C), kolejny przebieg z kryterium: trend ≤1°C w 600 s albo stała rozgrzewka 20 min, oraz z wpisaną temperaturą otoczenia w `--opis`.
+
+---
+
+# Wyniki E4: koszt domyślnego przydziału warstw (2026-11-29 12:24–12:47, dom)
+
+Metoda: `plan-projektu.md`, E4. Skrypt `benchmark/e1_wydajnosc.py --e4 --rundy 5`, pliki `results/e4_20261129_122426_*`. Konfiguracje Q8 i B8 z `num_gpu 99` (100% na GPU) oraz Q8D i B8D: te same modele bez `num_gpu`, czyli z przydziałem warstw wybranym przez Ollamę 0.40.16. Pozostałe parametry są identyczne.
+
+- **Przebieg:** 5 rund × 4 konfiguracje × 3 rozmiary = 60 pomiarów, 0 błędów, każda odpowiedź doszła do 256 tokenów.
+- **Warunki:** rozgrzewka do równowagi termicznej trwała 187 s (68°C, 39,8 W). Otoczenie ~19°C.
+- **Kolejność:** przeplatana z rotacją, jak w E1.
+
+## Przydział domyślny
+
+| | `num_gpu 99` | Przydział domyślny |
+|---|---|---|
+| Qwen Q8: udział modelu na GPU | 100% | **65,5%** (34,5% na CPU) |
+| Qwen Q8: VRAM maks. | 5881 MiB | 4773 MiB (~1,4 GB z 6 GB wolne) |
+| Bielik Q8: udział modelu na GPU | 100% | **79,3%** (20,7% na CPU) |
+| Bielik Q8: VRAM maks. | 5637 MiB | 4703 MiB (~1,4 GB wolne) |
+
+Estymator pamięci Ollamy zostawia ok. 1,4 GB VRAM niewykorzystane, choć cały model się mieści (W2, W8–W9 z testu wstępnego).
+
+## Wyniki (średnia z 5 rund; generowanie z 95% CI)
+
+| Konf. | Rozmiar | Prefill [tok/s] | Generowanie [tok/s] | TTFT [ms] | Całkowity [s] | Moc GPU przy generowaniu [W] | J/tok (tylko GPU) |
+|---|---|---|---|---|---|---|---|
+| Q8 | S | 1237 | 28,08 ± 0,51 | 275 | 9,4 | 39,9 | 1,42 |
+| Q8 | M | 1524 | 28,06 ± 0,32 | 1019 | 10,1 | 39,9 | 1,42 |
+| Q8 | L | 1552 | 27,68 ± 0,36 | 2221 | 11,5 | 39,9 | 1,44 |
+| Q8D | S | 628 | 17,52 ± 0,14 | 496 | 15,1 | 26,4 | 1,51 |
+| Q8D | M | 1085 | 16,97 ± 0,25 | 1444 | 16,5 | 26,8 | 1,58 |
+| Q8D | L | 1146 | 15,76 ± 0,32 | 3010 | 19,3 | 26,3 | 1,67 |
+| B8 | S | 1380 | 26,92 ± 0,29 | 222 | 9,7 | 39,9 | 1,48 |
+| B8 | M | 1136 | 26,46 ± 0,15 | 1227 | 10,9 | 39,9 | 1,51 |
+| B8 | L | 1123 | 26,17 ± 0,26 | 2710 | 12,5 | 40,0 | 1,53 |
+| B8D | S | 840 | 22,17 ± 0,23 | 372 | 11,9 | 35,2 | 1,59 |
+| B8D | M | 948 | 20,57 ± 0,41 | 1467 | 13,9 | 32,5 | 1,58 |
+| B8D | L | 962 | 18,59 ± 0,23 | 3190 | 17,0 | 29,8 | 1,60 |
+
+## Ilorazy sparowane (ta sama runda i rozmiar, 95% CI; n = 5 na rozmiar, 15 łącznie)
+
+Generowanie i prefill: tok/s przy `num_gpu 99` / tok/s przy przydziale domyślnym. TTFT i czas całkowity: przydział domyślny / `num_gpu 99`. Wartość > 1 oznacza, że przydział domyślny jest gorszy.
+
+| Para | Miara | S | M | L | Łącznie |
+|---|---|---|---|---|---|
+| Q8 / Q8D | generowanie | 1,60 ± 0,03 | 1,65 ± 0,03 | 1,76 ± 0,05 | **1,67 ± 0,04** |
+| Q8 / Q8D | prefill | 1,97 ± 0,10 | 1,41 ± 0,03 | 1,36 ± 0,01 | 1,58 ± 0,16 |
+| Q8 / Q8D | TTFT | 1,81 ± 0,06 | 1,42 ± 0,05 | 1,36 ± 0,01 | 1,53 ± 0,12 |
+| Q8 / Q8D | czas całkowity | 1,61 ± 0,03 | 1,63 ± 0,03 | 1,68 ± 0,04 | **1,64 ± 0,02** |
+| B8 / B8D | generowanie | 1,21 ± 0,01 | 1,29 ± 0,02 | 1,41 ± 0,03 | **1,30 ± 0,05** |
+| B8 / B8D | prefill | 1,65 ± 0,11 | 1,20 ± 0,02 | 1,17 ± 0,01 | 1,34 ± 0,13 |
+| B8 / B8D | TTFT | 1,68 ± 0,26 | 1,20 ± 0,04 | 1,18 ± 0,01 | 1,35 ± 0,15 |
+| B8 / B8D | czas całkowity | 1,23 ± 0,01 | 1,28 ± 0,02 | 1,36 ± 0,02 | **1,29 ± 0,03** |
+
+Kontrola warunków: dryf generowania −0,13…+0,44% na rundę. Średnie temperatury: Q8 66,1°C, Q8D 64,0°C, B8 65,7°C, B8D 65,3°C. Warianty D mają chłodniejsze GPU, bo część pracy wykonuje CPU. To cecha konfiguracji, nie skutek kolejności pomiarów. Przy czułości ~1,8% tok/s na °C (W22) chłodniejsze GPU lekko faworyzuje Q8D, więc rzeczywisty koszt u Qwena jest raczej o 2–4% większy. Iloraz Q8 / B8 przy pełnym GPU wynosi 1,054, a w E1 1,051 ± 0,004: E4 replikuje E1.
+
+## Wnioski E4
+
+- **Użytkownik, który niczego nie stroi, traci 23–40% szybkości generowania.** Qwen Q8 generuje 1,67 raza wolniej (16,8 zamiast 27,9 tok/s), Bielik Q8 1,30 raza wolniej (20,4 zamiast 26,5 tok/s). Ok. 1,4 GB VRAM zostaje przy tym niewykorzystane.
+- **Strata rośnie z udziałem warstw na CPU:** 34,5% modelu na CPU u Qwena i 20,7% u Bielika. Część na CPU korzysta z pamięci DDR4 (~51 GB/s zamiast ~336 GB/s VRAM), więc to ona ogranicza szybkość.
+- **Przy domyślnych ustawieniach ranking modeli się odwraca.** Przy pełnym GPU Qwen Q8 jest o 5% szybszy od Bielika Q8 (jak w E1), a przy przydziale domyślnym Bielik Q8 jest o 22% szybszy, bo Ollama zostawia mu na GPU większą część modelu. Porównania szybkości modeli bez kontroli przydziału warstw mierzą estymator pamięci Ollamy, nie modele.
+- **Koszt rośnie z długością kontekstu** (generowanie Qwen: S 1,60 → L 1,76; Bielik: 1,21 → 1,41). Przy każdym tokenie warstwy na CPU czytają rosnący cache KV z wolniejszej pamięci. Prefill traci najwięcej przy krótkich promptach (S: 1,97 i 1,65), bo stały narzut przesyłania danych między CPU a GPU dominuje nad samymi obliczeniami.
+- **Strata jest mniejsza niż w teście wstępnym** (2,3× i 1,8× w W8–W9). Tamten pomiar był w fazie boost (60 W). W stanie ustalonym (40 W) część GPU zwalnia, a część CPU nie, więc udział wolnej części w całkowitym czasie maleje (prawo Amdahla). Wniosek: koszt złego przydziału zależy od budżetu mocy GPU, a test bez rozgrzewki go zawyża.
+- **Energia:** nawet licząc tylko GPU, przydział domyślny zużywa 5–11% więcej energii na token (GPU pracuje przy 26–35 W, ale dłużej). Energia CPU nie jest mierzona, więc rzeczywista różnica jest większa.
+- **Rekomendacja:** dla modeli bliskich limitowi VRAM ustawiać `num_gpu` jawnie (np. `PARAMETER num_gpu 99` w Modelfile albo w opcjach API) i sprawdzać `ollama ps`, czy w kolumnie PROCESSOR jest „100% GPU”. Zapas VRAM jest mały (Qwen Q8: ~260 MiB), więc przy dłuższym kontekście trzeba to sprawdzić ponownie.

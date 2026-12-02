@@ -83,7 +83,7 @@ Czas wczytania modelu w trzech stanach (W3 z testu wstępnego): po restarcie sys
 
 ### E4. Koszt domyślnego przydziału warstw (Q8 i B8)
 
-Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile traci użytkownik, który niczego nie stroi (W8–W9).
+Ustawienia domyślne Ollamy (częściowo na CPU) vs `num_gpu 99`. Pokazuje, ile traci użytkownik, który niczego nie stroi (W8–W9). **Zrobione** (2026-11-29, `wyniki-e1.md`, E4): przy przydziale domyślnym generowanie Qwen Q8 jest 1,67× wolniejsze, Bielik Q8 1,30× wolniejsze.
 
 Metoda (ustalona 2026-11-29, przed pomiarem): skrypt E1 z przełącznikiem `--e4`, konfiguracje Q8, Q8D, B8, B8D. Wariant D to ten sam model bez parametru `num_gpu`: Ollama sama szacuje, ile warstw zmieści w VRAM. Wszystkie pozostałe parametry są identyczne. Reszta jak w E1: rozgrzewka do równowagi termicznej, rundy przeplatane z rotacją kolejności, rozmiary S, M, L.
 
@@ -127,7 +127,7 @@ E5 uruchamiany osobno dla każdego modelu, po min. 10 min bezczynności i ostygn
 | 6 | E2: K5 (wybór 15 pytań przez Bracie) i narzędzie ślepej oceny | ✅ zestaw 15 pytań (`e2_zadania_k5.py`, `k5-pytania.md`) i strona ślepej oceny (`e2_k5_ocena.py`) gotowe 2026-11-28 |
 | 7 | E2: K6 (MT-Bench PL, porównanie parami) i LanguageTool | ✅ K6 zmierzone 2026-11-28: sędzia LLM + walidacja ręczna (W24, `wyniki-e2.md`); ✅ LanguageTool zmierzony 2026-11-29 (W27, poprawka konieczna W27b) |
 | 8 | Pełny przebieg E2 (K2, K3, K5, K6 dopisane do przebiegu `--wznow`), oceny ludzkie K5 i K6 | ✅ K2, K3, K5 i K6 zmierzone i ocenione (K5: osobny przebieg z limitem 3072, W25; ocena: sędzia LLM + walidacja ekspercka, W24 i W26) |
-| 9 | Eksperymenty E3 i E4 | |
+| 9 | Eksperymenty E3 i E4 | ✅ E4 2026-11-29 (`wyniki-e1.md`); E3 nie wykonany |
 | 10 | Analiza statystyczna i wykresy | |
 | 11 | Raport końcowy, README z instrukcją odtworzenia, publikacja repozytorium (portfolio) | |
 

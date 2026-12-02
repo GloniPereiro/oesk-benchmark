@@ -1,0 +1,358 @@
+{
+  "data_startu": "2026-11-29T12:24:26",
+  "ollama": "0.40.16",
+  "python": "3.13.14",
+  "system": "Windows-11-10.0.26200-SP0",
+  "procesor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 596.36, 6144 MiB, [N/A]",
+  "eksperyment": "E4",
+  "opcje_modelu": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_gpu": 99,
+    "top_k": 40,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "repeat_penalty": 1.1,
+    "repeat_last_n": 64,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "num_predict": 256
+  },
+  "opcje_konfiguracji": {
+    "Q8": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "top_k": 40,
+      "top_p": 0.95,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "num_predict": 256
+    },
+    "Q8D": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "top_k": 40,
+      "top_p": 0.95,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "num_predict": 256
+    },
+    "B8": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "top_k": 40,
+      "top_p": 0.95,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "num_predict": 256
+    },
+    "B8D": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "top_k": 40,
+      "top_p": 0.95,
+      "min_p": 0.0,
+      "repeat_penalty": 1.1,
+      "repeat_last_n": 64,
+      "presence_penalty": 0.0,
+      "frequency_penalty": 0.0,
+      "num_predict": 256
+    }
+  },
+  "rozmiary_wpisy": {
+    "S": 3,
+    "M": 30,
+    "L": 70
+  },
+  "seed_tresci": 2026,
+  "rundy": 5,
+  "opis_warunkow": "dom, otoczenie ~19°C, laptop na biurku",
+  "rozgrzewka": {
+    "min_s": 180,
+    "max_s": 900,
+    "kryterium": "trend temp. ≤1°C w 120 s (średnie 20 s) oraz 3 kolejne zapytania w ±5% tok/s"
+  },
+  "konfiguracje": {
+    "Q8": {
+      "model": "qwen3.5:4b-q8_0",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q8_0",
+      "think": false,
+      "przydzial_warstw": "num_gpu 99"
+    },
+    "Q8D": {
+      "model": "qwen3.5:4b-q8_0",
+      "rodzina": "Qwen",
+      "kwantyzacja": "Q8_0",
+      "think": false,
+      "przydzial_warstw": "domyslny"
+    },
+    "B8": {
+      "model": "SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q8_0",
+      "think": null,
+      "przydzial_warstw": "num_gpu 99"
+    },
+    "B8D": {
+      "model": "SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0",
+      "rodzina": "Bielik",
+      "kwantyzacja": "Q8_0",
+      "think": null,
+      "przydzial_warstw": "domyslny"
+    }
+  },
+  "kolejnosc_rund": {
+    "1": [
+      "Q8",
+      "Q8D",
+      "B8",
+      "B8D"
+    ],
+    "2": [
+      "Q8D",
+      "B8",
+      "B8D",
+      "Q8"
+    ],
+    "3": [
+      "B8",
+      "B8D",
+      "Q8",
+      "Q8D"
+    ],
+    "4": [
+      "B8D",
+      "Q8",
+      "Q8D",
+      "B8"
+    ],
+    "5": [
+      "Q8",
+      "Q8D",
+      "B8",
+      "B8D"
+    ]
+  },
+  "bledy": [],
+  "zasilanie_start": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 60.0,
+    "pstate": "P8"
+  },
+  "przebieg_rozgrzewki": {
+    "konfiguracja": "Q8",
+    "stan_ustalony": true,
+    "zapytania": [
+      {
+        "t_s": 13.5,
+        "generowanie_tps": 28.24,
+        "moc_w": 39.77,
+        "temp_c": 65.0,
+        "zegar_mhz": 463.4,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 23.7,
+        "generowanie_tps": 27.83,
+        "moc_w": 39.95,
+        "temp_c": 66.0,
+        "zegar_mhz": 452.67,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 33.8,
+        "generowanie_tps": 28.3,
+        "moc_w": 39.86,
+        "temp_c": 67.0,
+        "zegar_mhz": 486.44,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 43.9,
+        "generowanie_tps": 28.1,
+        "moc_w": 39.86,
+        "temp_c": 67.0,
+        "zegar_mhz": 469.64,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 54.1,
+        "generowanie_tps": 28.03,
+        "moc_w": 39.99,
+        "temp_c": 67.0,
+        "zegar_mhz": 457.6,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 64.3,
+        "generowanie_tps": 27.93,
+        "moc_w": 39.85,
+        "temp_c": 68.0,
+        "zegar_mhz": 446.56,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 74.5,
+        "generowanie_tps": 27.91,
+        "moc_w": 39.98,
+        "temp_c": 68.0,
+        "zegar_mhz": 443.71,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 84.7,
+        "generowanie_tps": 27.87,
+        "moc_w": 40.08,
+        "temp_c": 68.0,
+        "zegar_mhz": 458.44,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 94.9,
+        "generowanie_tps": 27.87,
+        "moc_w": 39.87,
+        "temp_c": 68.0,
+        "zegar_mhz": 490.43,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 105.1,
+        "generowanie_tps": 27.86,
+        "moc_w": 40.03,
+        "temp_c": 68.0,
+        "zegar_mhz": 463.93,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 115.4,
+        "generowanie_tps": 27.8,
+        "moc_w": 39.95,
+        "temp_c": 68.0,
+        "zegar_mhz": 446.76,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 125.6,
+        "generowanie_tps": 27.8,
+        "moc_w": 39.74,
+        "temp_c": 68.0,
+        "zegar_mhz": 464.91,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 135.9,
+        "generowanie_tps": 27.75,
+        "moc_w": 39.83,
+        "temp_c": 68.0,
+        "zegar_mhz": 449.7,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": null,
+        "blad": null
+      },
+      {
+        "t_s": 146.1,
+        "generowanie_tps": 27.82,
+        "moc_w": 39.94,
+        "temp_c": 68.0,
+        "zegar_mhz": 462.18,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 2.5,
+        "blad": null
+      },
+      {
+        "t_s": 156.3,
+        "generowanie_tps": 27.85,
+        "moc_w": 39.79,
+        "temp_c": 68.0,
+        "zegar_mhz": 469.11,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.57,
+        "blad": null
+      },
+      {
+        "t_s": 166.5,
+        "generowanie_tps": 27.94,
+        "moc_w": 40.1,
+        "temp_c": 68.0,
+        "zegar_mhz": 445.4,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 1.06,
+        "blad": null
+      },
+      {
+        "t_s": 176.7,
+        "generowanie_tps": 27.88,
+        "moc_w": 39.97,
+        "temp_c": 68.0,
+        "zegar_mhz": 465.76,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 0.71,
+        "blad": null
+      },
+      {
+        "t_s": 186.9,
+        "generowanie_tps": 27.89,
+        "moc_w": 39.31,
+        "temp_c": 68.0,
+        "zegar_mhz": 486.04,
+        "zegar_pamieci_mhz": 5501.0,
+        "zmiana_temp_120s": 0.51,
+        "blad": null
+      }
+    ],
+    "moc_ustalona_w": 39.79333333333333,
+    "temp_rownowagi_c": 68.0
+  },
+  "zasilanie_koniec": {
+    "limit_w": "[N/A]",
+    "limit_domyslny_w": 60.0,
+    "limit_max_w": 65.0,
+    "temp_c": 65.0,
+    "pstate": "P3"
+  },
+  "data_konca": "2026-11-29T12:47:30"
+}

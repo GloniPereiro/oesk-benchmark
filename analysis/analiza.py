@@ -92,7 +92,9 @@ KV_NA_TOKEN_B = {"Q4": 32_768, "Q8": 32_768, "B4": 61_440, "B8": 61_440}
 STAN_REK_B = {"Q4": 2 * 24 * 32 * 128 * 128 * 4, "Q8": 2 * 24 * 32 * 128 * 128 * 4, "B4": 0, "B8": 0}
 ZEGAR_PAMIECI_MHZ = 5501   # nvidia-smi clocks.mem: stały we wszystkich pomiarach E1 i E4
 SZYNA_BIT = 192
-# GDDR6: nvidia-smi podaje połowę efektywnej szybkości transmisji (5501 MHz = 11 Gb/s na pin).
+# GDDR6: nvidia-smi podaje połowę efektywnej szybkości transmisji (5501 MHz = 11 Gb/s na pin = 264 GB/s).
+# Potwierdzone: Max Clocks Memory 6001 MHz = 12 Gb/s = 288 GB/s (dane katalogowe wariantu 65 W);
+# w obliczeniach CUDA sterownik trzyma pamięć na 5501 MHz, więc limitem jest 264 GB/s.
 PRZEPUSTOWOSC_B_S = ZEGAR_PAMIECI_MHZ * 1e6 * 2 * SZYNA_BIT / 8
 KONTEKST_E5 = 600          # E5: krótki prompt + średnio połowa z 1024 generowanych tokenów
 

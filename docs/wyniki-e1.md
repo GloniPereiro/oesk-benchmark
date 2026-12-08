@@ -1,5 +1,7 @@
 # Wyniki E1: przebieg 1 (2026-11-23 20:13–20:44)
 
+> **Jak czytać ten plik.** Plik zawiera trzy przebiegi w kolejności chronologicznej. Przebieg 1 (ta sekcja) to pilotaż odrzucony z powodu błędu systematycznego (W20). **Wynik końcowy E1 to przebieg 2** (sekcja „Wyniki E1: przebieg 2, skrypt v2” niżej), a na końcu pliku są wyniki E4. Zestawienie i interpretacja: [raport.md](raport.md).
+
 Pliki: `results/e1_20261123_201327_*`. 4 konfiguracje × 3 rozmiary × 10 pomiarów = 120. Wszystkie odpowiedzi doszły do 256 tokenów (`done_reason=length`), błędów nie było, GPU w 100%, moc ~40 W (stan ustalony).
 
 **Status: przebieg pilotażowy, nie wynik końcowy.** Został uruchomiony starszą wersją skryptu, bez poprawek W18 i W19 (patrz W20). Przyczyna: poprawiony skrypt został zapisany w `Claude outputs/e1_wydajnosc.py` i nie trafił do `benchmark/`. **Wynik końcowy: przebieg 2 (na końcu dokumentu).**

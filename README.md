@@ -7,6 +7,16 @@ Benchmark wydajności i jakości dwóch małych modeli językowych uruchamianych
 
 Projekt na przedmiot „Ocena efektywności systemów komputerowych”.
 
+## Dla prowadzącego
+
+| Co | Gdzie |
+|---|---|
+| Film z omówieniem projektu | przekazany osobno (nie jest częścią repozytorium) |
+| Raport końcowy: metodyka, wyniki, wnioski, ograniczenia | [docs/raport.md](docs/raport.md) |
+| Wykresy i tabele z raportu | [analysis/wykresy/](analysis/wykresy/), [analysis/tabele/](analysis/tabele/) |
+| Wyniki surowe i opis plików | [results/README.md](results/README.md) |
+| Odtworzenie projektu krok po kroku | [sekcja poniżej](#odtworzenie-krok-po-kroku) |
+
 > **English summary.** A reproducible benchmark of two small local LLMs (Qwen 3.5 4B and the Polish Bielik v3 4.5B) in Ollama on a 6 GB laptop GPU. It covers speed, VRAM and energy with thermally controlled, interleaved runs, and quality on 141 Polish tasks: exam knowledge, reasoning, data extraction to JSON, instruction following, domain questions on CCTV and networking, and conversation. Open answers are graded by a validated LLM judge. The best overall trade-off is Qwen Q4_K_M without thinking. Q8_0 adds no quality. In sustained use the laptop is limited by GPU power, not memory bandwidth.
 
 ![Kompromis jakość–czas](analysis/wykresy/01_kompromis_jakosc_czas.png)
@@ -72,9 +82,9 @@ benchmark/            skrypty pomiarowe i oceny
   e2_zadania_k2.py, e2_generuj_k3.py, e2_zadania_k5.py, e2_przygotuj_k6.py   zestawy zadań
   e2_k5_ocena.py, e2_k6_porownanie.py   strony ślepej oceny i statystyka K5, K6
   e2_sedzia_k5.py, e2_sedzia.py         sędzia LLM (Gemini API) dla K5 i K6
-  e2_languagetool.py    błędy językowe
+  e2_languagetool.py, test_e2_languagetool.py   błędy językowe i testy przygotowania tekstu
 data/e2/              zadania (K1: tylko identyfikatory pytań, patrz „Licencje danych”)
-results/              wyniki surowe wszystkich przebiegów (CSV, JSONL, meta JSON)
+results/              wyniki surowe wszystkich przebiegów (CSV, JSONL, meta JSON), opis w results/README.md
 analysis/
   analiza.py            wszystkie wykresy i tabele jednym poleceniem
   rozmiary_gguf.py      rozmiary wag i architektura z nagłówków GGUF (roofline)

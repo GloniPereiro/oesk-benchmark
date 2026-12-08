@@ -15,3 +15,6 @@ data/e2/k1.jsonl
 
 # Kopia MT-Bench PL (pobierana przez e2_przygotuj_k6.py; wybrane 16 rozmów jest w data/e2/k6.jsonl)
 data/mt_bench_polish/
+
+# Film na zaliczenie i pliki montażu (duże, przekazywane osobno)
+FILM/

@@ -2,7 +2,7 @@
 # To build a new Modelfile based on this, replace FROM with:
 # FROM SpeakLeash/bielik-4.5b-v3.0-instruct:Q8_0
 
-FROM C:\Users\Wuemik\oesk\models\Bielik-4.5B-v3.0-Instruct.Q4_K_M.gguf
+FROM ./Bielik-4.5B-v3.0-Instruct.Q4_K_M.gguf
 TEMPLATE "{{ if .Messages }}{{ range .Messages }}<|im_start|> {{ .Role }}
 {{ .Content }}<|im_end|>
 {{ end }}{{ else }}{{ if .System }}<|im_start|> system
